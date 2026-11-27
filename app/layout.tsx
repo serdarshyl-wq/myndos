@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
-import { satoshi } from "@/lib/fonts";
+import { satoshi, zodiak } from "@/lib/fonts";
 import { INTRO_SKIP_SCRIPT } from "@/lib/intro";
 import "./globals.css";
 
@@ -14,7 +14,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // The skip script sets data-intro before hydration.
     <html
       lang="en"
-      className={`${satoshi.variable} h-full antialiased`}
+      className={`${satoshi.variable} ${zodiak.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

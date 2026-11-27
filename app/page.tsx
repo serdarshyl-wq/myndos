@@ -1,5 +1,11 @@
+import About from "@/components/sections/About";
 import IntroHero from "@/components/sections/IntroHero";
 
 export default function Home() {
-  return <IntroHero />;
+  return (
+    <main>
+      <IntroHero />
+      <About />
+    </main>
+  );
 }

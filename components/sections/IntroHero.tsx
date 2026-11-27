@@ -75,7 +75,12 @@ export default function IntroHero() {
 
   return (
     <LazyMotion features={domAnimation} strict>
-      <section ref={hero} className="relative h-svh overflow-hidden bg-bone">
+      {/* Sticky: the hero holds still while About rises over it from below.
+          Reduced motion: no pin, it scrolls away like any section. */}
+      <section
+        ref={hero}
+        className="relative top-0 h-svh overflow-hidden bg-bone motion-safe:sticky"
+      >
         {/* The intro outro grows this frame from a rounded centre rectangle. */}
         <div ref={media} className="absolute inset-0 overflow-hidden">
           {/* Taller than the screen and pinned to the top: the bottom of the photo

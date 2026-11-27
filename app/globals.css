@@ -11,6 +11,7 @@
   --color-bone: #ede6d6;
   --color-obsidian: #2a2725;
   --font-satoshi: var(--satoshi);
+  --font-zodiak: var(--zodiak);
   --animate-scroll-cue: scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 
   @keyframes scroll-cue {
@@ -27,6 +28,14 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* No visible scrollbar; the page still scrolls (wheel, touch, keys). */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
 }
 
 /* data-intro="skip": set in <head> on reload / reduced motion, or after the intro. */

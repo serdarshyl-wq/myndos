@@ -35,6 +35,24 @@ export const HERO_ENTER_LINES = { duration: 1, stagger: 0.12, ease: "power4.out"
 export const LINK_LINE = { duration: 0.5, ease: "power3.inOut" };
 export const LINK_LINE_LAG = 0.15; // s the new underline starts after the old one leaves
 
+// About entrance, replayed each time its content scrolls into view (and rewound
+// once it is fully off screen). at = seconds after the heading starts.
+export const ABOUT_REVEAL = {
+  start: "top 75%", // scrolling down: content top reaches 75 % of the screen
+  end: "bottom 25%", // scrolling back up: content bottom comes back above 25 %
+  heading: { scale: 0.6, tween: { duration: 1.2, ease: "expo.out" } },
+  cards: {
+    at: 0.1,
+    scale: 0.7,
+    yPercent: 15,
+    tween: { duration: 1.2, ease: "expo.out", stagger: 0.08 },
+  },
+  slider: { at: 0.2, tween: { duration: 1.2, ease: "power2.out" } },
+};
+
+// About slider: a new photo every 2 s, sliding in from the right (0.9 s, see Slider).
+export const SLIDER_INTERVAL = 2000; // ms
+
 // Hero
 // TODO: real WhatsApp number, international format without "+" or spaces (wa.me/905xxxxxxxxx).
 export const WHATSAPP_URL = "https://wa.me/";
