@@ -13,6 +13,7 @@
   --font-satoshi: var(--satoshi);
   --font-zodiak: var(--zodiak);
   --animate-scroll-cue: scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-marquee: marquee 40s linear infinite;
 
   @keyframes scroll-cue {
     from {
@@ -20,6 +21,13 @@
     }
     to {
       transform: translateY(100%);
+    }
+  }
+
+  /* The strip is two identical halves: one half's width closes the loop. */
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
     }
   }
 }
@@ -63,6 +71,21 @@ html[data-intro="skip"] [data-intro-root] {
   [data-story="slot"] img {
     display: block;
   }
+}
+
+/* Section 3 window. --tour-open runs 0 -> 1 with the scroll (useTourIntro).
+   The frame is the window: a full-screen box scaled down to --tour-scale. The
+   media inside is scaled by the inverse, so it stays put at full size while
+   the window opens. The radius is divided by the scale to show at its real
+   size, and closes as the window opens. */
+[data-tour="frame"] {
+  --tour-open: 0;
+  --tour-window: calc(var(--tour-scale) + (1 - var(--tour-scale)) * var(--tour-open));
+  transform: scale(var(--tour-window));
+  border-radius: calc(var(--tour-radius) * (1 - var(--tour-open)) / var(--tour-window));
+}
+[data-tour="media"] {
+  transform: scale(calc(1 / var(--tour-window)));
 }
 
 /* The intro logo flies into this spot; the real one appears when it lands. */
