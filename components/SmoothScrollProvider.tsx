@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { registerLenis } from "@/lib/scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,10 +18,13 @@ export default function SmoothScrollProvider({
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
+    // Every load starts at the top; ScrollTrigger must not restore either.
+    ScrollTrigger.clearScrollMemory("manual");
     if (reducedMotion) return;
 
     const lenis = new Lenis();
     lenis.on("scroll", ScrollTrigger.update);
+    registerLenis(lenis);
 
     // One RAF loop: GSAP's ticker drives Lenis (ticker time is in seconds).
     const raf = (time: number) => lenis.raf(time * 1000);
@@ -31,6 +35,7 @@ export default function SmoothScrollProvider({
     return () => {
       gsap.ticker.remove(raf);
       gsap.ticker.lagSmoothing(500, 33);
+      registerLenis(null);
       lenis.destroy();
     };
   }, [reducedMotion]);

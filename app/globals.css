@@ -30,6 +30,11 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* First visit: no scrolling until the intro and hero entrance end (lib/scroll.ts). */
+html[data-scroll-lock] {
+  overflow: hidden;
+}
+
 /* No visible scrollbar; the page still scrolls (wheel, touch, keys). */
 html {
   scrollbar-width: none;
@@ -48,6 +53,15 @@ html[data-intro="skip"] [data-intro-root] {
 @media (prefers-reduced-motion: reduce) {
   [data-enter] {
     transform: none !important;
+  }
+
+  /* No pinned story: About part 2 sits below part 1, with its own thumbnail. */
+  [data-story="part2"] {
+    position: relative;
+    height: 40vw;
+  }
+  [data-story="slot"] img {
+    display: block;
   }
 }
 

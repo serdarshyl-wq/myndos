@@ -12,6 +12,7 @@ import {
 } from "@/lib/constants";
 import type { HeroEnter } from "@/hooks/useHeroEnter";
 import { finishIntro } from "@/lib/intro";
+import { unlockScroll } from "@/lib/scroll";
 
 type Refs = {
   backdrop: RefObject<HTMLElement | null>; // bone layer with line + counter
@@ -44,6 +45,8 @@ export function useIntroOutro(
     const box = mediaZoom.current.getBoundingClientRect();
     const originY = ((innerHeight / 2 - box.top) / box.height) * 100;
     const { at, duration, ease, inset, radius, zoom } = HERO_MEDIA;
+    // Scrolling stays locked until both parts of the hero entrance are done.
+    let links: gsap.core.Timeline | undefined;
 
     gsap
       .timeline({
@@ -82,9 +85,13 @@ export function useIntroOutro(
         { scale: 1, duration, ease },
         at,
       )
-      .call(enter.links, undefined, INTRO_OUTRO_DURATION * HERO_ENTER_AT)
+      .call(() => (links = enter.links()), undefined, INTRO_OUTRO_DURATION * HERO_ENTER_AT)
       // The light text lines would vanish on the bone ground: wait for the photo.
-      .call(enter.lines, undefined, at + duration)
+      .call(
+        () => void Promise.all([links, enter.lines()]).then(unlockScroll),
+        undefined,
+        at + duration,
+      )
       // A clip-path left on the frame keeps it on a slower paint path.
       .set(media.current, { clearProps: "clipPath" });
   });

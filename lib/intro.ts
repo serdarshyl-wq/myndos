@@ -1,7 +1,9 @@
-import { INTRO_SKIP_ON_RELOAD } from "@/lib/constants";
-
-// Runs in <head> before first paint, so a reload never flashes the intro.
-export const INTRO_SKIP_SCRIPT = `try{var n=performance.getEntriesByType("navigation")[0];if((${INTRO_SKIP_ON_RELOAD}&&n&&n.type==="reload")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="skip"}catch(e){}`;
+// Runs in <head> before first paint:
+// - every load starts at the top (no scroll restoration on F5);
+// - a reload or reduced motion skips the intro, so a reload never flashes it;
+// - a first visit locks scrolling until the intro and hero entrance finish
+//   (see lib/scroll.ts).
+export const INTRO_SKIP_SCRIPT = `try{history.scrollRestoration="manual"}catch(e){}try{var d=document.documentElement,n=performance.getEntriesByType("navigation")[0];if((n&&n.type==="reload")||matchMedia("(prefers-reduced-motion: reduce)").matches)d.dataset.intro="skip";else d.setAttribute("data-scroll-lock","")}catch(e){}`;
 
 export const introSkipped = () =>
   document.documentElement.dataset.intro === "skip";

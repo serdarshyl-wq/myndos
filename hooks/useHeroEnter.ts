@@ -10,7 +10,11 @@ import {
 } from "@/lib/constants";
 import { introSkipped } from "@/lib/intro";
 
-export type HeroEnter = { links: () => void; lines: () => void };
+// Each part returns its animation, which can be awaited (GSAP tweens are thenable).
+export type HeroEnter = {
+  links: () => gsap.core.Timeline;
+  lines: () => gsap.core.Tween;
+};
 
 // Brings in the hero's links (letters + underlines) and its text lines, which
 // all start hidden. The intro outro calls the two parts at their own moments;
@@ -20,7 +24,7 @@ export function useHeroEnter(scope: RefObject<HTMLElement | null>): HeroEnter {
   const reduced = useReducedMotion();
   const { contextSafe } = useGSAP({ scope });
 
-  const links = contextSafe(() => {
+  const links = contextSafe(() =>
     gsap
       .timeline()
       .fromTo(
@@ -34,16 +38,16 @@ export function useHeroEnter(scope: RefObject<HTMLElement | null>): HeroEnter {
         { scaleX: 0 },
         { scaleX: 1, transformOrigin: "0% 50%", ...HERO_ENTER_LINK_LINES },
         0,
-      );
-  });
+      ),
+  ) as HeroEnter["links"];
 
-  const lines = contextSafe(() => {
+  const lines = contextSafe(() =>
     gsap.fromTo(
       '[data-enter="hero-line"]',
       { y: 0, yPercent: 100 },
       { yPercent: 0, ...HERO_ENTER_LINES },
-    );
-  });
+    ),
+  ) as HeroEnter["lines"];
 
   useGSAP(
     () => {

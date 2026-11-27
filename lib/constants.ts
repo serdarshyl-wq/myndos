@@ -1,8 +1,6 @@
 // Intro
 export const INTRO_MIN_DURATION = 1.2; // s, from 0 to 100 when the files are already in
 export const INTRO_HOLD_AT = 90; // the counter waits here until the files are in
-// TEMPORARY: false while the intro is being tuned, so F5 replays it. Set back to true.
-export const INTRO_SKIP_ON_RELOAD = false;
 
 export const INTRO_OUTRO_DELAY = 0.4; // s at 100 before the backdrop leaves
 export const INTRO_OUTRO_DURATION = 1.1; // s, backdrop wipe and logo move

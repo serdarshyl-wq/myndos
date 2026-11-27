@@ -1,10 +1,8 @@
-"use client";
-
-import { useRef, type ReactNode } from "react";
+import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { STORY_TRIGGER_ID } from "@/hooks/useAboutStory";
 import { ABOUT_REVEAL } from "@/lib/constants";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -19,18 +17,10 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // The hidden start is set here, not in CSS: the content sits more than a
 // screen below the hero on load, so it is never seen before this runs, and
 // without JS or with reduced motion everything simply shows in place.
-export default function AboutReveal({
-  className,
-  style,
-  children,
-}: {
-  className?: string;
-  style?: React.CSSProperties;
-  children: ReactNode;
-}) {
-  const root = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-
+export function useAboutReveal(
+  root: RefObject<HTMLElement | null>,
+  reduced: boolean,
+) {
   useGSAP(
     () => {
       if (reduced) return;
@@ -52,18 +42,32 @@ export default function AboutReveal({
         .from('[data-reveal="slider"]', { autoAlpha: 0, ...slider.tween }, slider.at);
 
       const replay = () => reveal.restart();
-      const rewind = () => reveal.pause(0);
+      // Never rewind while the story is pinned: that would hide the slider
+      // the story is carrying (and the stage is on screen anyway).
+      const rewind = () => {
+        if (ScrollTrigger.getById(STORY_TRIGGER_ID)?.isActive) return;
+        reveal.pause(0);
+      };
+      // While pinned the stage sits in a pin-spacer as tall as stage + pin
+      // distance; measuring on the stage itself would call it "gone" mid-pin.
+      const parent = root.current?.parentElement;
+      const trigger = parent?.classList.contains("pin-spacer") ? parent : root.current;
       // Play: well inside the screen, scrolling down or back up.
       ScrollTrigger.create({
-        trigger: root.current,
+        trigger,
         start,
         end,
         onEnter: replay,
         onEnterBack: replay,
+        // Loaded (or resized) with the content already in range and the
+        // entrance never played: show it finished rather than leave it hidden.
+        onRefresh: (self) => {
+          if (self.isActive && reveal.progress() === 0) reveal.progress(1);
+        },
       });
       // Rewind: only when the content has left the screen entirely.
       ScrollTrigger.create({
-        trigger: root.current,
+        trigger,
         start: "top bottom",
         end: "bottom top",
         onLeave: rewind,
@@ -71,11 +75,5 @@ export default function AboutReveal({
       });
     },
     { scope: root, dependencies: [reduced], revertOnUpdate: true },
-  );
-
-  return (
-    <div ref={root} className={className} style={style}>
-      {children}
-    </div>
   );
 }

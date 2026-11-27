@@ -18,7 +18,7 @@ export default function Slider({
   label,
   className = "",
   style,
-  reveal,
+  attrs,
 }: {
   slides: Photo[];
   interval: number; // ms
@@ -26,7 +26,7 @@ export default function Slider({
   label: string;
   className?: string;
   style?: React.CSSProperties;
-  reveal?: string; // data-reveal hook for a parent's entrance animation
+  attrs?: Record<`data-${string}`, string>; // hooks for a parent's animations
 }) {
   const root = useRef<HTMLDivElement>(null);
   const [{ active, previous }, setState] = useState({ active: 0, previous: -1 });
@@ -73,7 +73,7 @@ export default function Slider({
       role="group"
       aria-roledescription="carousel"
       aria-label={label}
-      data-reveal={reveal}
+      {...attrs}
       className={`overflow-hidden ${className}`}
       style={style}
     >

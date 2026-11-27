@@ -1,5 +1,6 @@
 import Image from "next/image";
-import AboutReveal from "@/components/ui/AboutReveal";
+import AboutStage from "@/components/ui/AboutStage";
+import AboutText from "@/components/ui/AboutText";
 import Clouds from "@/components/ui/Clouds";
 import Slider from "@/components/ui/Slider";
 import {
@@ -9,76 +10,83 @@ import {
   ABOUT_SLIDER,
   ABOUT_SLIDES,
   CARD_ROTATE,
+  cardSide,
   vwBox,
 } from "@/lib/about";
 import { SLIDER_INTERVAL } from "@/lib/constants";
 
-// Section 2, part 1. Starts below the hero (nothing of it shows on first
-// paint) and rises over the sticky hero on scroll, its band of fog first and
-// the content after it, so fog and section are one surface and the photos are
-// never covered.
+// Section 2. Starts below the hero (nothing of it shows on first paint) and
+// rises over the sticky hero on scroll, its band of fog first. Its stage then
+// pins: part 1 (cards round a slider) turns into part 2 (the sentence), with
+// the slider carried across.
 export default function About() {
   const { lines, box, size } = ABOUT_HEADING;
 
   return (
     <section aria-labelledby="about-heading" className="relative z-30">
       <Clouds />
-      <AboutReveal
-        // -mt-0.5 tucks the content 2 px under the fog: at sub-pixel scroll
+      <AboutStage
+        // -mt-0.5 tucks the stage 2 px under the fog: at sub-pixel scroll
         // positions a gap would otherwise show the hero as a thin line.
         className="relative -mt-0.5 overflow-x-clip bg-bone text-obsidian"
-        style={{ height: `${ABOUT_HEIGHT}vw` }}
       >
-        <h2
-          id="about-heading"
-          data-reveal="heading"
-          className="absolute text-center font-zodiak leading-[1.2] font-normal"
-          style={{
-            left: `${box.left}vw`,
-            top: `${box.top}vw`,
-            width: `${box.width}vw`,
-            fontSize: `${size}vw`,
-          }}
-        >
-          {lines.map((line) => (
-            <span key={line} className="block whitespace-nowrap">
-              {line}
-            </span>
-          ))}
-        </h2>
-
-        {ABOUT_CARDS.map((card) => (
-          // Outer box: position and tilt only, never animated. The entrance
-          // scales the inner box from its bottom edge; on the tilted box itself
-          // that would move the pivot of the tilt and make the card jump.
-          <div
-            key={card.src}
-            className="absolute"
-            style={{ ...vwBox(card.box), transform: `rotate(${card.flip ? -CARD_ROTATE : CARD_ROTATE}deg)` }}
+        {/* Part 1. At least a full screen tall, as the pinned stage. */}
+        <div className="relative" style={{ height: `max(${ABOUT_HEIGHT}vw, 100svh)` }}>
+          <h2
+            id="about-heading"
+            data-reveal="heading"
+            data-story="heading"
+            className="absolute text-center font-zodiak leading-[1.2] font-normal"
+            style={{
+              left: `${box.left}vw`,
+              top: `${box.top}vw`,
+              width: `${box.width}vw`,
+              fontSize: `${size}vw`,
+            }}
           >
-            <div data-reveal="card" className="absolute inset-0 overflow-hidden rounded-2xl">
-              <Image
-                src={card.src}
-                alt={card.alt}
-                fill
-                unoptimized
-                sizes={`${card.box.width}vw`}
-                className="object-cover"
-              />
-            </div>
-          </div>
-        ))}
+            {lines.map((line) => (
+              <span key={line} className="block whitespace-nowrap">
+                {line}
+              </span>
+            ))}
+          </h2>
 
-        <Slider
-          slides={ABOUT_SLIDES}
-          interval={SLIDER_INTERVAL}
-          sizes={`${ABOUT_SLIDER.width}vw`}
-          label="Villa exteriors"
-          className="absolute rounded-2xl"
-          style={vwBox(ABOUT_SLIDER)}
-          reveal="slider"
-        />
-      </AboutReveal>
+          {ABOUT_CARDS.map((card) => (
+            // Outer box: position and tilt, and the part 2 exit to the side.
+            // The entrance scales the inner box from its bottom edge; on the
+            // tilted box itself that would move the pivot of the tilt.
+            <div
+              key={card.src}
+              data-story={`card-${cardSide(card)}`}
+              className="absolute"
+              style={{ ...vwBox(card.box), transform: `rotate(${card.flip ? -CARD_ROTATE : CARD_ROTATE}deg)` }}
+            >
+              <div data-reveal="card" className="absolute inset-0 overflow-hidden rounded-2xl">
+                <Image
+                  src={card.src}
+                  alt={card.alt}
+                  fill
+                  unoptimized
+                  sizes={`${card.box.width}vw`}
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          ))}
+
+          <Slider
+            slides={ABOUT_SLIDES}
+            interval={SLIDER_INTERVAL}
+            sizes="90vw"
+            label="Villa exteriors"
+            className="absolute z-20 rounded-2xl"
+            style={vwBox(ABOUT_SLIDER)}
+            attrs={{ "data-reveal": "slider", "data-story": "slider" }}
+          />
+        </div>
+
+        <AboutText />
+      </AboutStage>
     </section>
   );
 }

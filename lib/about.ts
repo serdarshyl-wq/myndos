@@ -64,6 +64,47 @@ export const ABOUT_CARDS: Card[] = [
   },
 ];
 
+// The left / right half a card belongs to: it leaves to that side in part 2.
+export const cardSide = ({ box }: Card) =>
+  box.left + box.width / 2 < 50 ? "left" : "right";
+
+// About, part 2: a large Satoshi sentence that opens line by line (the intro
+// logo's wave), the slider shrunk into a thumbnail at the start of its first
+// line, a rule that fills as the text opens, and a short note under it.
+// Positions in vw from the top of the pinned stage (= the screen).
+export const STORY_TEXT = {
+  lines: [
+    "Twenty-four homes in",
+    "local stone and lime,",
+    "turned to the islands",
+    "and the long evening light.",
+  ],
+  note: "Each villa follows the slope it stands on: two floors stepping down to a terrace and an infinity pool that face the sea.",
+  box: { left: 18.1, top: 12.5, width: 79 },
+  size: 4.4, // vw
+  thumb: { width: 8.9, height: 4.3 }, // the slider's landing slot, vw
+  rule: { top: 31, width: 79 },
+  noteBox: { top: 32.6, width: 18.5 },
+  noteSize: 0.9, // vw
+};
+
+// Scroll story, in timeline units (the pin turns them into scroll distance).
+export const STORY = {
+  pin: "+=475%", // scroll distance the stage stays pinned
+  big: { left: 5, top: 5, width: 90, height: 90 }, // slider at full size, % of the screen
+  out: { at: 0, duration: 1 }, // cards leave, heading fades
+  grow: { at: 0.2, duration: 1.2 }, // slider grows to `big`
+  // Slider drops into its slot: quicker than the grow, not abrupt.
+  shrink: { at: 1.9, duration: 1.4, ease: "power2.inOut" },
+  // Share of the shrink after which the text starts. With the shrink's
+  // power2.inOut ease, 0.6 is where the slider is ~30 % of the screen wide
+  // (measured at 1920 px).
+  textAt: 0.6,
+  line: { gap: 0.3, duration: 0.6, stagger: 0.012 }, // per line of the sentence
+  note: { duration: 0.6 },
+  hold: 0.3, // still frame at the end before the pin releases
+};
+
 // Inline style for a box in vw.
 export const vwBox = ({ left, top, width, height }: Box) => ({
   left: `${left}vw`,
