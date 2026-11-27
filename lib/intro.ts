@@ -6,4 +6,14 @@ export const INTRO_SKIP_SCRIPT = `try{var n=performance.getEntriesByType("naviga
 export const introSkipped = () =>
   document.documentElement.dataset.intro === "skip";
 
+// Hides the intro layer and shows the hero logo (see globals.css); it also
+// keeps the intro from replaying after client-side navigation.
+export const finishIntro = () => {
+  document.documentElement.dataset.intro = "skip";
+};
+
 export const fontsReady = () => document.fonts.ready;
+
+// decode() waits for the download too; a failed image must not hold the intro.
+export const imageReady = (img: HTMLImageElement | null) =>
+  img ? img.decode().catch(() => undefined) : Promise.resolve();

@@ -20,7 +20,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SKIP_SCRIPT }} />
         <noscript>
-          <style>{"[data-intro-root]{display:none}"}</style>
+          <style>
+            {"[data-intro-root]{display:none}[data-hero-logo]{visibility:visible!important}"}
+          </style>
         </noscript>
       </head>
       <body className="min-h-full flex flex-col">
