@@ -6,7 +6,12 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Chars from "@/components/ui/Chars";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { LINK_LINE, WAVE_EASE, WAVE_LINK } from "@/lib/constants";
+import {
+  LINK_LINE,
+  LINK_LINE_LAG,
+  WAVE_EASE,
+  WAVE_LINK,
+} from "@/lib/constants";
 
 gsap.registerPlugin(useGSAP);
 
@@ -14,6 +19,7 @@ type Props = {
   href: string;
   label: string;
   external?: boolean; // opens in a new tab, plain <a>
+  enter?: string; // data-enter group: the label starts hidden for a page entrance
   className?: string;
 };
 
@@ -25,6 +31,7 @@ export default function WaveLink({
   href,
   label,
   external = false,
+  enter,
   className = "",
 }: Props) {
   const root = useRef<HTMLAnchorElement>(null);
@@ -41,13 +48,24 @@ export default function WaveLink({
           { scaleX: 0, transformOrigin: "100% 50%", ...LINK_LINE },
           0,
         )
+        // Started together the two lines always add up to one full line and the
+        // motion is invisible; the short lag opens a gap that runs left to right.
         .fromTo(
           '[data-line="hover"]',
           { scaleX: 0 },
           { scaleX: 1, transformOrigin: "0% 50%", ...LINK_LINE },
+          LINK_LINE_LAG,
+        )
+        // Both rows move by the same 110 % with the same ease, timing and
+        // stagger, so each new letter pushes its old twin out of the top.
+        // immediateRender off: the paused timeline must not reveal a label
+        // that is still waiting for its page entrance.
+        .fromTo(
+          '[data-char="out"]',
+          { y: 0, yPercent: 0 },
+          { yPercent: -110, ease: WAVE_EASE, ...WAVE_LINK, immediateRender: false },
           0,
         )
-        .to('[data-char="out"]', { yPercent: -110, ease: "power3.in", ...WAVE_LINK }, 0)
         .fromTo(
           '[data-char="in"]',
           { y: 0, yPercent: 110 },
@@ -75,14 +93,19 @@ export default function WaveLink({
       {/* Clips the letters at the top and bottom of their own line. */}
       <span className="relative block overflow-hidden">
         <span className="block">
-          <Chars text={label} name="out" />
+          <Chars text={label} name="out" enter={enter} />
         </span>
         <span className="absolute inset-0">
           <Chars text={label} name="in" below />
         </span>
       </span>
       <span aria-hidden className="relative mt-[0.45em] block h-px">
-        <span data-line="rest" className="absolute inset-0 bg-current" />
+        <span
+          data-line="rest"
+          data-enter={enter ? `${enter}-line` : undefined}
+          className="absolute inset-0 origin-left bg-current"
+          style={enter ? { transform: "scaleX(0)" } : undefined}
+        />
         <span
           data-line="hover"
           className="absolute inset-0 bg-current"

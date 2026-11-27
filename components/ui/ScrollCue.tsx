@@ -4,11 +4,12 @@ export default function ScrollCue() {
   return (
     <div
       aria-hidden
-      className="flex flex-col items-center gap-3 font-satoshi text-sm leading-none font-medium uppercase tracking-[0.3em]"
+      className="flex flex-col items-center gap-3 font-satoshi text-sm leading-none font-semibold uppercase tracking-[0.3em]"
     >
       <span className="pl-[0.3em]">Scroll</span>
-      <span className="relative h-10 w-px overflow-hidden bg-bone/30">
-        <span className="absolute inset-0 bg-bone motion-safe:animate-scroll-cue" />
+      {/* bg-current: the line follows the text colour set by the parent. */}
+      <span className="relative h-10 w-0.5 overflow-hidden bg-current/30">
+        <span className="absolute inset-0 bg-current motion-safe:animate-scroll-cue" />
       </span>
     </div>
   );

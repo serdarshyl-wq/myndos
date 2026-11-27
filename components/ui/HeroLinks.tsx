@@ -9,12 +9,18 @@ const linkClass =
 export default function HeroLinks() {
   return (
     <div className="flex gap-10">
-      <WaveLink href={VILLAS_HREF} label="Explore villas" className={linkClass} />
+      <WaveLink
+        href={VILLAS_HREF}
+        label="Explore villas"
+        enter="hero-link"
+        className={linkClass}
+      />
       {/* TODO: copy */}
       <WaveLink
         href={WHATSAPP_URL}
         label="Book a viewing"
         external
+        enter="hero-link"
         className={linkClass}
       />
     </div>

@@ -13,16 +13,32 @@ export const WAVE_EASE = "back.out(1.6)";
 export const WAVE_INTRO = { duration: 1, stagger: 0.07 };
 // Same shape, quicker: a link label has up to ~15 letters and answers a hover.
 export const WAVE_LINK = { duration: 0.6, stagger: 0.025 };
+// Hero photo during the intro outro: starts as a rounded rectangle in the
+// middle (inset per side, so 20 = 60 % of the screen) and grows to full
+// screen while the photo inside zooms out a little.
+export const HERO_MEDIA = {
+  at: 0.2, // s into the outro
+  duration: 1.4,
+  ease: "power3.inOut",
+  inset: 20, // % per side
+  radius: 32, // px
+  zoom: 1.15, // starting scale of the photo, ends at 1
+};
+
+// Hero entrance after the intro. Links: the logo's wave, one run across both
+// labels. Text lines: each rises out of its own row.
+export const HERO_ENTER_AT = 0.6; // share of the intro outro after which it starts
+export const HERO_ENTER_LINKS = { duration: 1, stagger: 0.03 };
+// Underlines draw in from the left, one link after the other.
+export const HERO_ENTER_LINK_LINES = { duration: 1, stagger: 0.15, ease: "power3.inOut" };
+export const HERO_ENTER_LINES = { duration: 1, stagger: 0.12, ease: "power4.out" };
 export const LINK_LINE = { duration: 0.5, ease: "power3.inOut" };
+export const LINK_LINE_LAG = 0.15; // s the new underline starts after the old one leaves
 
 // Hero
 // TODO: real WhatsApp number, international format without "+" or spaces (wa.me/905xxxxxxxxx).
 export const WHATSAPP_URL = "https://wa.me/";
 export const VILLAS_HREF = "/villas";
-
-// Same values as --color-bone / --color-obsidian in globals.css; GSAP needs them in JS.
-export const COLOR_BONE = "#ede6d6";
-export const COLOR_OBSIDIAN = "#2a2725";
 
 export const LOGO_TEXT = "MYNDOS";
 // Soft dark shadow under the light hero title. In em so it scales with the

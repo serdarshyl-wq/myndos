@@ -34,6 +34,14 @@ html[data-intro="skip"] [data-intro-root] {
   display: none;
 }
 
+/* Entrance elements start below their rows; with reduced motion nothing
+   animates, so they sit in place from the first paint. */
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] {
+    transform: none !important;
+  }
+}
+
 /* The intro logo flies into this spot; the real one appears when it lands. */
 html:not([data-intro="skip"]) [data-hero-logo] {
   visibility: hidden;

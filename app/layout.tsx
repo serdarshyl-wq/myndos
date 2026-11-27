@@ -21,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: INTRO_SKIP_SCRIPT }} />
         <noscript>
           <style>
-            {"[data-intro-root]{display:none}[data-hero-logo]{visibility:visible!important}"}
+            {"[data-intro-root]{display:none}[data-hero-logo]{visibility:visible!important}[data-enter]{transform:none!important}"}
           </style>
         </noscript>
       </head>
