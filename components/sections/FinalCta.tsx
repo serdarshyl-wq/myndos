@@ -30,7 +30,7 @@ export default function FinalCta() {
         >
           <div data-cta="media" className="absolute inset-0 will-change-transform">
             <Image src={image.src} alt={image.alt} fill unoptimized sizes="100vw" className="object-cover" />
-            {/* Darkens the bottom right corner a little, so the small text
+            {/* Darkens the bottom right corner a little, so the small text 
                 reads over whatever lies there in the photograph. */}
             <div
               aria-hidden
