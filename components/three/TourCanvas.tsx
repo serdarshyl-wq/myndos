@@ -5,9 +5,10 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useTourScene } from "@/hooks/useTourScene";
 import { TOUR_SCENE } from "@/lib/tour";
 
-// The 3D tour's canvas, laid exactly over the tour_start render. It stays
-// transparent until the scene has drawn its first frame, then fades in over
-// the render. Reduced motion: not rendered, and three.js is never loaded.
+// The 3D tour's canvas, under the section's opening photograph. It stays
+// transparent until the scene has drawn its first frame, then fades in (seen
+// only if the photograph has already gone). Reduced motion: not rendered, and
+// three.js is never loaded.
 export default function TourCanvas() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const reduced = useReducedMotion();

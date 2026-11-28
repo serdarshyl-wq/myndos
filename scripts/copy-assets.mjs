@@ -49,13 +49,6 @@ await writeFile(path.join(site, "lib/tourManifest.json"), `${JSON.stringify(mani
 
 const GROUPS = [
   {
-    from: "renders/tour_start/web",
-    to: "public/assets/tour",
-    files: [1920, 2560, 3840].flatMap((width) =>
-      ["avif", "webp"].map((ext) => `tour_start_day_${width}.${ext}`),
-    ),
-  },
-  {
     from: "web/assets",
     to: "public/assets/tour",
     files: [...new Set(Object.values(tiers).flatMap((tier) => Object.values(tier)))],

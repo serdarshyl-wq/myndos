@@ -87,6 +87,11 @@ html[data-intro="skip"] [data-intro-root] {
 [data-tour="media"] {
   transform: scale(calc(1 / var(--tour-window)));
 }
+/* The opening photograph fades as --tour-hero-out runs 0 -> 1 (useTourIntro),
+   but only once the 3D scene under it has drawn: until then it stays. */
+[data-tour="media"]:has(canvas[data-ready]) [data-tour="hero"] {
+  opacity: calc(1 - var(--tour-hero-out, 0));
+}
 
 /* The intro logo flies into this spot; the real one appears when it lands. */
 html:not([data-intro="skip"]) [data-hero-logo] {

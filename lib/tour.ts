@@ -1,20 +1,11 @@
-// Section 3: the tour_start render grows to full screen and hands over to the
-// 3D villa tour.
+// Section 3: a photograph of the villa grows to full screen and hands over to
+// the 3D villa tour.
 
-// The render is the tour's first frame, shot from the same camera as the 3D
-// scene. Encoded by the pipeline at three widths; scripts/copy-assets.mjs
-// copies the files in as they are.
-const WIDTHS = [1920, 2560, 3840];
-const srcSet = (ext: string) =>
-  WIDTHS.map((width) => `/assets/tour/tour_start_day_${width}.${ext} ${width}w`).join(", ");
-
+// The section's opening picture, at its original resolution. It covers the 3D
+// scene until it fades out at the first stop (TOUR_TIMING.heroOut).
 export const TOUR_IMAGE = {
-  avif: srcSet("avif"),
-  webp: srcSet("webp"),
-  src: "/assets/tour/tour_start_day_1920.webp",
-  width: 3840,
-  height: 2160,
-  alt: "A Myndos villa seen from the hillside at golden hour: a stone ground floor, a white upper floor, a roof terrace and a pool terrace among olive trees, with the sea behind.",
+  src: "/images/s3_hero.webp",
+  alt: "Aerial view of a Myndos villa at golden hour: stone walls, a white upper floor, a roof terrace and an infinity pool on a hillside of olive trees above the sea.",
 };
 
 export const TOUR_MARQUEE = {
@@ -45,6 +36,9 @@ export const TOUR_TIMING = {
   room: 1.95,
   back: 0.8,
   roomEase: "sine.inOut",
+  // At the first stop, after its rest, the opening picture fades out over this
+  // much scroll, uncovering the 3D scene; only then does the camera set off.
+  heroOut: 0.5,
 };
 
 type TourStop = {
@@ -95,13 +89,14 @@ export const TOUR_PATH: TourStop[] = [
 // room fills the screen and closes on the way out.
 // end: the length of the pin.
 export function tourSchedule() {
-  const { hold, leg, dive, room, back } = TOUR_TIMING;
+  const { hold, leg, dive, room, back, heroOut } = TOUR_TIMING;
   let at = TOUR_INTRO.grow;
   const stops = TOUR_PATH.map((stop, i) => {
     const arrive = at;
     const inside = arrive + dive;
     const out = inside + room;
-    const depart = stop.room ? out + back : arrive + hold;
+    // The first stop waits for the opening picture to fade out.
+    const depart = stop.room ? out + back : arrive + hold + (i === 0 ? heroOut : 0);
     const text = stop.room
       ? { open: inside, close: out }
       : { open: arrive + TOUR_TEXT.settle - TOUR_TEXT.in, close: depart };

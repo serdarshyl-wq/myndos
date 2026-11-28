@@ -26,7 +26,7 @@ export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: bool
       if (reduced || !root) return;
       const q = gsap.utils.selector(root);
       const { grow, ease, marqueeOut } = TOUR_INTRO;
-      const { leg, travelEase, dive, room, back, roomEase } = TOUR_TIMING;
+      const { leg, travelEase, dive, room, back, roomEase, heroOut } = TOUR_TIMING;
       const { stops, end } = tourSchedule();
       const last = stops.length - 1;
       const view: TourView = { travel: 0, dive: 0, room: 0 };
@@ -51,7 +51,14 @@ export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: bool
         )
         .to(q('[data-tour="marquee"]'), { autoAlpha: 0, duration: grow * marqueeOut }, 0)
         // The last stop's rest: the timeline ends with it.
-        .to({}, { duration: end - stops[last].arrive }, stops[last].arrive);
+        .to({}, { duration: end - stops[last].arrive }, stops[last].arrive)
+        // The photograph gives way to the 3D scene; then the camera sets off.
+        .fromTo(
+          q('[data-tour="hero"]'),
+          { "--tour-hero-out": 0 },
+          { "--tour-hero-out": 1, duration: heroOut },
+          stops[0].depart - heroOut,
+        );
 
       stops.forEach(({ arrive, inside, out, depart }, i) => {
         if (TOUR_PATH[i].room) {

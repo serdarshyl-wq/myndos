@@ -1,16 +1,17 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import TourCanvas from "@/components/three/TourCanvas";
 import Marquee from "@/components/ui/Marquee";
 import TourStage from "@/components/ui/TourStage";
 import TourStops from "@/components/ui/TourStops";
 import { TOUR_IMAGE, TOUR_INTRO, TOUR_MARQUEE } from "@/lib/tour";
 
-// Section 3. The render of the villa fills the screen but shows only through a
-// small window in the middle, in front of a marquee. Once the stage fills the
+// Section 3. A photograph of the villa fills the screen but shows only through
+// a small window in the middle, in front of a marquee. Once the stage fills the
 // screen it pins: the window opens to the full screen (the picture itself never
-// moves) while the marquee fades. The 3D scene loads as the section comes near
-// and fades in over the render, from the same camera, whenever it is ready;
-// the camera then tours the villa, with a title and a short text at each stop.
+// moves) while the marquee fades. The 3D scene loads under the photograph as
+// the section comes near; when the camera sets off the photograph fades out
+// and the camera tours the villa, with a title and a short text at each stop.
 // Reduced motion / no JS: the small window and the still strip, nothing else.
 export default function TourSection() {
   const { text, separator, repeat, size } = TOUR_MARQUEE;
@@ -40,22 +41,17 @@ export default function TourSection() {
           style={{ "--tour-scale": scale, "--tour-radius": `${radius}px` } as CSSProperties}
         >
           <div data-tour="media" className="absolute inset-0 will-change-transform">
-            <picture>
-              <source type="image/avif" srcSet={TOUR_IMAGE.avif} sizes="100vw" />
-              <source type="image/webp" srcSet={TOUR_IMAGE.webp} sizes="100vw" />
-              {/* The pipeline's own AVIF + WebP set, served as it is:
-                  next/image (unoptimized) cannot offer two formats. */}
-              <img
-                src={TOUR_IMAGE.src}
-                alt={TOUR_IMAGE.alt}
-                width={TOUR_IMAGE.width}
-                height={TOUR_IMAGE.height}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 size-full object-cover"
-              />
-            </picture>
             <TourCanvas />
+            {/* Over the 3D scene until the camera sets off (globals.css). */}
+            <Image
+              src={TOUR_IMAGE.src}
+              alt={TOUR_IMAGE.alt}
+              fill
+              unoptimized
+              sizes="100vw"
+              data-tour="hero"
+              className="object-cover"
+            />
             <TourStops />
           </div>
         </div>
