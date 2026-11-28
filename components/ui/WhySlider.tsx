@@ -1,0 +1,53 @@
+import type { CSSProperties } from "react";
+import Image from "next/image";
+import WhyCaption from "@/components/ui/WhyCaption";
+import WhyDetails from "@/components/ui/WhyDetails";
+import WhyStage from "@/components/ui/WhyStage";
+import { WHY_SLIDES } from "@/lib/constants";
+import { WHY_COLUMN_LEFT, WHY_DETAIL, WHY_SLIDER, WHY_WINDOW } from "@/lib/why";
+
+// The server places the first card full screen behind its square window and
+// the others just below the screen at the bottom right; from then on
+// useWhySlider places them all.
+const { big, small } = WHY_SLIDER;
+const BELOW: CSSProperties = {
+  left: WHY_COLUMN_LEFT,
+  top: `calc(100svh + ${big.inset}rem)`,
+  width: `${small.width * 100}vw`,
+  aspectRatio: small.aspect,
+  borderRadius: small.radius,
+};
+const WINDOW = {
+  inset: 0,
+  "--why-side": WHY_WINDOW.side,
+  "--why-radius": `${WHY_WINDOW.radius}px`,
+} as CSSProperties;
+
+// Section 5 part 2: the slider. Cards over the details; the caption over all.
+// Reduced motion: not shown (WhyStack instead).
+export default function WhySlider() {
+  return (
+    <WhyStage className="relative h-svh overflow-hidden bg-bone motion-reduce:hidden">
+      {WHY_SLIDES.map((slide, i) => (
+        <WhyDetails
+          key={slide.image}
+          index={i}
+          className="pointer-events-none absolute inset-y-0 flex flex-col justify-center"
+          style={{ left: WHY_COLUMN_LEFT, width: WHY_DETAIL.width }}
+        />
+      ))}
+      {WHY_SLIDES.map((slide, i) => (
+        <div
+          key={slide.image}
+          data-why="card"
+          data-window={i === 0 ? "" : undefined}
+          className="absolute z-10 overflow-hidden"
+          style={i === 0 ? WINDOW : BELOW}
+        >
+          <Image src={slide.image} alt={slide.alt} fill unoptimized sizes="45vw" className="object-cover" />
+        </div>
+      ))}
+      <WhyCaption />
+    </WhyStage>
+  );
+}

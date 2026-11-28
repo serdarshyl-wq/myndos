@@ -25,3 +25,16 @@ export function scrollToY(y: number, duration: number) {
   if (lenis) lenis.scrollTo(y, { duration });
   else window.scrollTo({ top: y, behavior: "smooth" });
 }
+
+// Holds the page at y, with wheel and touch scrolling stopped (Lenis blocks
+// them while stopped), until releaseScroll. Section 5's slider takes the wheel
+// meanwhile.
+export function holdScroll(y: number) {
+  if (!lenis) return;
+  lenis.scrollTo(y, { immediate: true, force: true });
+  lenis.stop();
+}
+
+export function releaseScroll() {
+  lenis?.start();
+}

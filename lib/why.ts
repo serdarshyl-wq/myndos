@@ -5,64 +5,63 @@ export const WHY = {
   sentenceSize: 6.2, // vw
 };
 
-// Part 2 opens on this photograph, at its original resolution.
-export const WHY_HARBOUR = {
-  src: "/images/s5-harbour.webp",
-  alt: "A harbour taverna at sunset: tables laid with linen and carafes on the stone quay, wooden fishing boats moored alongside, islands across the water.",
-};
-
-// Part 2: the photograph fills the screen but shows only through a square
-// window in the middle. Once the stage fills the screen it pins: the window
-// opens to the full screen, rests, then closes in to a card in the middle with
-// the details beside it. The picture itself never moves. In screens of scroll.
+// Part 2: the first slide's photograph fills the screen but shows only
+// through a square window in the middle. Once the stage fills the screen it
+// pins and, with the scroll, the window opens to the full screen; the picture
+// itself never moves. There the stage holds the scroll and the slider takes
+// the wheel (WHY_SLIDER). In screens of scroll.
 export const WHY_WINDOW = {
   side: "min(50svh, 80vw)", // the square's side, a CSS length
   radius: 16, // px, gone at full screen
   grow: 1, // the window opens to the full screen
   ease: "none",
-  hold: 0.6, // full screen, with the caption
-  shrink: 1, // the window closes in to the card
-  shrinkEase: "sine.inOut",
+  hold: 0.25, // the stage stays pinned this much longer; the slider holds the scroll in it
 };
 
-// The card the photograph becomes: its edges' distance from the screen's.
-export const WHY_CARD = {
-  x: "27.5vw", // left and right
-  y: "2rem", // top and bottom
-  radius: 24, // px
+// The slider. Each wheel move (or swipe, or arrow key) is one step: from the
+// full screen to the first slide, then from slide to slide. The big card in
+// the middle moves to the small card at its top left, the small card at the
+// bottom right grows into the big one, and the next slide's small card comes
+// up from below the screen; the small card at the top left leaves upwards.
+// Past the last slide, or back before the full screen, the page scrolls again.
+// Sizes are shares of the stage's width unless noted.
+export const WHY_SLIDER = {
+  big: { left: 0.275, width: 0.45, inset: 2, radius: 24 }, // inset: rem from top and bottom; radius: px
+  small: { width: 0.086, aspect: 164 / 170, gap: 0.015, radius: 14 }, // gap: from the big card
+  duration: 1.2, // s, every card's move
+  ease: "power3.inOut",
+  incoming: 0.3, // s, the card coming onto the screen starts this much later
+  textDelay: 0.5, // s, the new rows start this much after the old ones leave
+  wheelGap: 160, // ms of quiet wheel before the next step is taken
+  swipe: 40, // px of finger travel for a step
 };
 
-// Beside the card: the details (lib/constants.ts: WHY_HARBOUR_DETAIL) and, at
-// the bottom, a small card of the next photograph that comes up from below the
-// screen over the last `miniShare` of the shrink.
+// Rows of text (the caption and the details) rise out from under their own
+// lines one after the other and leave upwards the same way, in time rather
+// than with the scroll; backwards on the way back.
+export const WHY_ROWS = {
+  line: 0.9, // s, each row
+  stagger: 0.25, // s, between one row and the next
+  ease: "power3.out",
+  close: 1.6, // going back runs this many times faster
+};
+
+// The caption over the full-screen photograph, at the bottom left.
+export const WHY_CAPTION = {
+  bottom: "10svh", // from the bottom of the screen; left: 2rem
+  labelSize: 0.7, // rem
+  titleSize: 6.6, // vw
+};
+
+// The details beside the big card (lib/constants.ts: WHY_SLIDES).
 export const WHY_DETAIL = {
-  left: "74vw", // the column's left edge
   width: "20vw",
   labelSize: 0.62, // rem
   titleSize: 2.75, // vw
   textSize: 0.72, // vw
   tagSize: 0.58, // rem
-  miniWidth: "8.6vw",
-  miniRadius: 14, // px
-  miniShare: 0.5,
 };
 
-export const WHY_NEXT = {
-  src: "/images/s5-myndos.webp",
-  alt: "The stone walls of the ancient harbour of Myndos, half under clear water at sunset, islands beyond.",
-};
-
-// The text at the bottom left once the window is fully open: the label, then
-// each line of the title, rises out from under its own row; it leaves upwards
-// the same way as the window closes in. It plays in time, not with the scroll.
-// The details beside the card come and go the same way, starting as the
-// small card starts to come up.
-export const WHY_CAPTION = {
-  bottom: "10svh", // from the bottom of the screen; left: 2rem
-  labelSize: 0.7, // rem
-  titleSize: 6.6, // vw
-  line: 0.9, // s, each row rising
-  stagger: 0.25, // s, between one row and the next
-  ease: "power3.out",
-  close: 1.6, // closing runs the opening backwards, this many times faster
-};
+// Their column starts where the small card at the bottom right does.
+const { big, small } = WHY_SLIDER;
+export const WHY_COLUMN_LEFT = `${(big.left + big.width + small.gap) * 100}vw`;

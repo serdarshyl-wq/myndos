@@ -3,7 +3,7 @@ import { HERO_TITLE_SHADOW, WHY_HARBOUR_LABEL, WHY_HARBOUR_LINES } from "@/lib/c
 import { WHY_CAPTION } from "@/lib/why";
 
 // Section 5 part 2: the label and title at the bottom left of the harbour
-// photograph while it fills the screen (useWhyWindow). Reduced motion: not
+// photograph while it fills the screen (useWhySlider). Reduced motion: not
 // shown, as the photograph never fills the screen.
 export default function WhyCaption() {
   const { bottom, labelSize, titleSize } = WHY_CAPTION;

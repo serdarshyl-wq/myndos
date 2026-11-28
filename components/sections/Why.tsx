@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
 import Clouds from "@/components/ui/Clouds";
 import FogRise from "@/components/ui/FogRise";
-import WhyHarbour from "@/components/ui/WhyHarbour";
+import WhySlider from "@/components/ui/WhySlider";
+import WhyStack from "@/components/ui/WhyStack";
 import { WHY_LABEL, WHY_LINES } from "@/lib/constants";
 import { FOG_PULL_FULL } from "@/lib/fog";
 import { WHY } from "@/lib/why";
@@ -11,7 +12,8 @@ import { WHY } from "@/lib/why";
 // by its fog band plus one screen, so that its text lands on the screen just
 // as that pin ends. The fog comes up most of the way in one smooth move, then
 // follows the scroll (FogRise). Part 2 follows in the normal scroll: a window
-// on the harbour that pins, opens and closes in to a card (WhyHarbour).
+// on the harbour that pins and opens, then a slider of three cards that takes
+// the wheel (WhySlider; with reduced motion, WhyStack).
 // Reduced motion: no fog and no pin, so no overlap; the section simply follows.
 export default function Why() {
   return (
@@ -43,7 +45,8 @@ export default function Why() {
           </h2>
         </div>
 
-        <WhyHarbour />
+        <WhySlider />
+        <WhyStack />
       </FogRise>
     </section>
   );

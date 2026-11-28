@@ -129,11 +129,31 @@ export const WHY_LINES = ["Made to be lived in,", "not looked at."];
 export const WHY_HARBOUR_LABEL = "Gümüşlük harbour";
 export const WHY_HARBOUR_LINES = ["Dinner where", "the boats come in."];
 
-// Beside the harbour photograph once it has become a card: a label, a title
-// (one entry per line), a short text and a line of tags.
-export const WHY_HARBOUR_DETAIL = {
-  label: "The harbour",
-  lines: ["Supper at", "the water's edge."],
-  text: "Fishing boats tie up beside the tables and dinner runs on until the light is gone. Gümüşlük keeps the slow pace of a fishing village.",
-  tags: ["Fish tavernas", "Fishing boats", "Sunset over the islands"],
-};
+// Section 5 part 2: the slides, one card each, in order. Beside the big card:
+// a label, a title (one entry per line), a short text and a line of tags.
+export const WHY_SLIDES = [
+  {
+    image: "/images/s5-harbour.webp",
+    alt: "A harbour taverna at sunset: tables laid with linen and carafes on the stone quay, wooden fishing boats moored alongside, islands across the water.",
+    label: "The harbour",
+    lines: ["Supper at", "the water's edge."],
+    text: "Fishing boats tie up beside the tables and dinner runs on until the light is gone. Gümüşlük keeps the slow pace of a fishing village.",
+    tags: ["Fish tavernas", "Fishing boats", "Sunset over the islands"],
+  },
+  {
+    image: "/images/s5-myndos.webp",
+    alt: "The stone walls of the ancient harbour of Myndos, half under clear water at sunset, islands beyond.",
+    label: "Old Myndos",
+    lines: ["Walls older", "than the village."],
+    text: "The harbour walls of ancient Myndos still run out under the water at the edge of the bay. Swim over them in the morning, when the sea is at its clearest.",
+    tags: ["Ancient harbour", "Clear water", "Morning swims"],
+  },
+  {
+    image: "/images/s5-path.webp",
+    alt: "A stone path between dry-stone walls and old olive trees, leading down the hillside to the sea and a rocky cove.",
+    label: "The hillside",
+    lines: ["Old paths", "down to the sea."],
+    text: "Dry-stone walls and old olive trees line the paths that wind down the hill to small coves. Taken slowly, they fill an afternoon.",
+    tags: ["Olive groves", "Stone paths", "Quiet coves"],
+  },
+];
