@@ -1,6 +1,6 @@
 // Final CTA: a photograph shows through a window in the middle of
-// the screen; once the section has nearly filled the screen the window opens
-// to the full screen by itself, in time rather than with the scroll. The
+// the screen; as soon as the section comes onto the screen (the first scroll
+// after the slider above) the window opens to the full screen by itself, in time rather than with the scroll. The
 // picture itself never moves. A large title sits at its bottom left; at its
 // bottom right, a short text over the link, their bottom edge on the title's
 // baseline. On a narrow screen the text and the link follow under the title.
@@ -16,7 +16,9 @@ export const CTA = {
   link: "Book a viewing →",
   scale: 0.45, // the window starts at 45 % of the screen
   radius: 16, // px, as seen at the start; gone at full screen
-  openAt: 0.9, // share of the screen the section fills when the window opens
+  // Share of the screen the section fills when the window opens: 0 = as soon
+  // as its top comes onto the screen, so it has opened by the time it fills it.
+  openAt: 0,
   duration: 1.4, // s
   ease: "power3.inOut",
   close: 1.4, // going back up runs the opening backwards, this many times faster
