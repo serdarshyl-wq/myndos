@@ -128,3 +128,12 @@ export const WHY_LINES = ["Made to be lived in,", "not looked at."];
 // (one entry per line).
 export const WHY_HARBOUR_LABEL = "Gümüşlük harbour";
 export const WHY_HARBOUR_LINES = ["Dinner where", "the boats come in."];
+
+// Beside the harbour photograph once it has become a card: a label, a title
+// (one entry per line), a short text and a line of tags.
+export const WHY_HARBOUR_DETAIL = {
+  label: "The harbour",
+  lines: ["Supper at", "the water's edge."],
+  text: "Fishing boats tie up beside the tables and dinner runs on until the light is gone. Gümüşlük keeps the slow pace of a fishing village.",
+  tags: ["Fish tavernas", "Fishing boats", "Sunset over the islands"],
+};
