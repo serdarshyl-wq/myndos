@@ -21,7 +21,7 @@ export function useSurroundings(stage: RefObject<HTMLElement | null>, reduced: b
       const photos = q('[data-surround="photo"]');
       const [card] = q('[data-surround="card"]');
       if (!photos.length || !card) return;
-      const { pin, hold, ease } = SURROUNDINGS;
+      const { pin, hold, ease, cardEase, lag } = SURROUNDINGS;
       const move = 1 - 2 * hold;
       // From the right half to the left one, whose margin mirrors the right
       // one: the width of a half plus the gap.
@@ -47,14 +47,14 @@ export function useSurroundings(stage: RefObject<HTMLElement | null>, reduced: b
             trigger: spacer,
             start: "top top",
             end: `+=${pin * 100}%`,
-            scrub: true,
+            scrub: lag,
             invalidateOnRefresh: true,
           },
         })
         .fromTo(photos, { x: 0 }, { x: () => -across() }, hold)
         .fromTo(q('[data-surround="photo-out"]'), { y: 0, yPercent: 0 }, { yPercent: 100 }, hold)
         .fromTo(q('[data-surround="photo-in"]'), { y: 0, yPercent: -100 }, { yPercent: 0 }, hold)
-        .fromTo(card, { y: 0, yPercent: 110 }, { yPercent: 0 }, hold)
+        .fromTo(card, { y: 0, yPercent: 110 }, { yPercent: 0, ease: cardEase }, hold)
         .to({}, { duration: hold });
     },
     { scope: stage, dependencies: [reduced], revertOnUpdate: true },
