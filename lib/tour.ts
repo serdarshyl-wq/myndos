@@ -76,7 +76,7 @@ export const TOUR_PATH: TourStop[] = [
     ],
     room: room("bedroom", { width: 3.8, height: 3, centre: 5.1 }),
   },
-  { camera: "cam_rooftop" },
+  { camera: "cam_rooftop", room: room("s3-rooftop") },
   // Closing: out over the pool and round to the whole villa.
   { camera: "cam_review_front_left" },
 ];
