@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Header from "@/components/Header";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import { satoshi, zodiak } from "@/lib/fonts";
 import { INTRO_SKIP_SCRIPT } from "@/lib/intro";
@@ -21,12 +22,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: INTRO_SKIP_SCRIPT }} />
         <noscript>
           <style>
-            {"[data-intro-root]{display:none}[data-hero-logo]{visibility:visible!important}[data-enter]{transform:none!important}[data-story=part2]{position:relative!important;height:40vw}[data-story=slot] img{display:block!important}"}
+            {"[data-intro-root]{display:none}[data-hero-logo],[data-header-logo]{visibility:visible!important}header{transform:none!important}[data-enter]{transform:none!important}[data-story=part2]{position:relative!important;height:40vw}[data-story=slot] img{display:block!important}"}
           </style>
         </noscript>
       </head>
       <body className="min-h-full flex flex-col">
-        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <SmoothScrollProvider>
+          <Header />
+          {children}
+        </SmoothScrollProvider>
       </body>
     </html>
   );
