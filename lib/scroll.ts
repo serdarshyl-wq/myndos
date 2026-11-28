@@ -18,3 +18,10 @@ export function unlockScroll() {
   document.documentElement.removeAttribute("data-scroll-lock");
   lenis?.start();
 }
+
+// Moves the page to y: with Lenis' own smooth scroll when it runs, else the
+// browser's.
+export function scrollToY(y: number, duration: number) {
+  if (lenis) lenis.scrollTo(y, { duration });
+  else window.scrollTo({ top: y, behavior: "smooth" });
+}

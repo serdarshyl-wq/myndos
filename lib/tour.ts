@@ -131,6 +131,14 @@ export const TOUR_TEXT = {
   out: 0.15, // both sink back as the camera leaves
 };
 
+// The skip button: it appears as the tour starts and goes at its last stop;
+// a press scrolls to the final frame over `duration` seconds.
+export const TOUR_SKIP = {
+  label: "Skip tour",
+  duration: 1.5, // s
+  fade: 0.2, // screens of scroll over which it appears and goes
+};
+
 export const TOUR_SCENE = {
   loadAhead: 1, // screens before the stage at which three.js and the files start loading
   fade: 0.8, // s, the canvas fading in over the render once its first frame is drawn

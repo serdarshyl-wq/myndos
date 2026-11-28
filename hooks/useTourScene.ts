@@ -14,14 +14,17 @@ export function useTourScene(canvas: RefObject<HTMLCanvasElement | null>, reduce
     if (reduced || !el) return;
     let cancelled = false;
     let scene: TourScene | undefined;
-    const resize = () => scene?.resize();
+    // The canvas' own size, not the window's: while the stage is pinned it
+    // keeps its old size for a moment after a window resize, until
+    // ScrollTrigger lays the pin out again.
+    const sized = new ResizeObserver(() => scene?.resize());
 
     const load = async () => {
       const { createTourScene } = await import("@/lib/three/tourScene");
       const created = await createTourScene(el, tourTier());
       if (cancelled) return created.dispose();
       scene = created;
-      addEventListener("resize", resize);
+      sized.observe(el);
       onTourView(created.setView);
       el.dataset.ready = "";
     };
@@ -41,7 +44,7 @@ export function useTourScene(canvas: RefObject<HTMLCanvasElement | null>, reduce
     return () => {
       cancelled = true;
       near.disconnect();
-      removeEventListener("resize", resize);
+      sized.disconnect();
       onTourView(null);
       scene?.dispose();
       delete el.dataset.ready;

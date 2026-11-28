@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import TourCanvas from "@/components/three/TourCanvas";
 import Marquee from "@/components/ui/Marquee";
+import SkipTour from "@/components/ui/SkipTour";
 import TourStage from "@/components/ui/TourStage";
 import TourStops from "@/components/ui/TourStops";
 import { TOUR_IMAGE, TOUR_INTRO, TOUR_MARQUEE } from "@/lib/tour";
@@ -55,6 +56,7 @@ export default function TourSection() {
             <TourStops />
           </div>
         </div>
+        <SkipTour />
       </TourStage>
     </section>
   );

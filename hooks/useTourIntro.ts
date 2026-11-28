@@ -3,10 +3,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { WAVE_EASE } from "@/lib/constants";
-import { TOUR_INTRO, TOUR_PATH, TOUR_TEXT, TOUR_TIMING, tourSchedule } from "@/lib/tour";
+import { TOUR_INTRO, TOUR_PATH, TOUR_SKIP, TOUR_TEXT, TOUR_TIMING, tourSchedule } from "@/lib/tour";
 import { setTourView, type TourView } from "@/lib/tourView";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+// Lets the skip button find where the tour ends.
+export const TOUR_TRIGGER_ID = "tour";
 
 // Section 3, scrubbed by scroll while the stage is pinned. First the window on
 // the render opens from its small frame to the full screen while the marquee
@@ -36,6 +39,7 @@ export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: bool
           defaults: { ease: "none" },
           onUpdate: () => setTourView(view),
           scrollTrigger: {
+            id: TOUR_TRIGGER_ID,
             trigger: root,
             start: "top top",
             end: `+=${end * 100}%`,
@@ -52,6 +56,14 @@ export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: bool
         .to(q('[data-tour="marquee"]'), { autoAlpha: 0, duration: grow * marqueeOut }, 0)
         // The last stop's rest: the timeline ends with it.
         .to({}, { duration: end - stops[last].arrive }, stops[last].arrive)
+        // The skip button: with the tour, gone at its last stop.
+        .fromTo(
+          q('[data-tour="skip"]'),
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: TOUR_SKIP.fade },
+          grow,
+        )
+        .to(q('[data-tour="skip"]'), { autoAlpha: 0, duration: TOUR_SKIP.fade }, stops[last].arrive)
         // The photograph gives way to the 3D scene; then the camera sets off.
         .fromTo(
           q('[data-tour="hero"]'),
