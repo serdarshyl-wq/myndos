@@ -93,3 +93,30 @@ export const LIGHTMAP_FRAGMENT = `
     float specOcc = clamp( dot( lmRad, vec3( 0.2126, 0.7152, 0.0722 ) ) / uSpecRef, 0.0, 1.0 );
     radiance += getIBLRadiance( geometryViewDir, geometryNormal, material.roughness ) * specOcc;
   #endif`;
+
+// A room picture seen through a window opening. The picture is laid out on
+// the screen, not on the plane that shows it: every fragment samples it by its
+// own screen position (uResolution: the drawing buffer), cropped like
+// object-fit: cover (uCover). uPush (0 -> 1) moves into the picture: every
+// point grows away from the centre, by uRange.x where the depth map is black
+// (far) and by uRange.y where it is white (near), which reads as parallax. The
+// depth has to be read where the point comes from, hence the second pass.
+export const ROOM_VERTEX = `
+  void main() {
+    gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+  }`;
+export const ROOM_FRAGMENT = `
+  uniform sampler2D uMap;
+  uniform sampler2D uDepth;
+  uniform float uOpacity;
+  uniform float uPush;
+  uniform vec2 uRange;
+  uniform vec2 uCover;
+  uniform vec2 uResolution;
+  void main() {
+    vec2 p = ( gl_FragCoord.xy / uResolution - 0.5 ) * uCover;
+    float zoom = 1.0 + uPush * mix( uRange.x, uRange.y, texture2D( uDepth, p + 0.5 ).r );
+    zoom = 1.0 + uPush * mix( uRange.x, uRange.y, texture2D( uDepth, p / zoom + 0.5 ).r );
+    gl_FragColor = vec4( texture2D( uMap, p / zoom + 0.5 ).rgb, uOpacity );
+    #include <colorspace_fragment>
+  }`;

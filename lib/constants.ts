@@ -51,6 +51,37 @@ export const ABOUT_REVEAL = {
 // About slider: a new photo every 2 s, sliding in from the right (0.9 s, see Slider).
 export const SLIDER_INTERVAL = 2000; // ms
 
+// Tour stops: title + short text, in the order of the camera path (lib/tour.ts:
+// TOUR_PATH has the same number of entries). The closing stop is one sentence,
+// set as a title.
+export const TOUR_STOPS: { title: string; text?: string }[] = [
+  {
+    title: "The Villa",
+    text: "Two floors stepping down the hillside, every room turned towards the sea.",
+  },
+  {
+    title: "Pool & Horizon",
+    text: "An infinity edge that meets the Aegean, with the islands on the skyline.",
+  },
+  {
+    title: "Living",
+    text: "5.2 metres of sliding glass; the terrace and the pool are one step away.",
+  },
+  {
+    title: "Kitchen & Dining",
+    text: "An open kitchen and long table, opening onto the shaded pergola.",
+  },
+  {
+    title: "Master Bedroom",
+    text: "On the upper floor, with its own terrace and the sea in view from the bed.",
+  },
+  {
+    title: "Rooftop",
+    text: "A lounge and fire table above the living wing, made for long evenings.",
+  },
+  { title: "Twenty-four villas. One horizon." },
+];
+
 // Hero
 // TODO: real WhatsApp number, international format without "+" or spaces (wa.me/905xxxxxxxxx).
 export const WHATSAPP_URL = "https://wa.me/";

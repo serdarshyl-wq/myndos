@@ -2,20 +2,25 @@ import type { CSSProperties } from "react";
 import TourCanvas from "@/components/three/TourCanvas";
 import Marquee from "@/components/ui/Marquee";
 import TourStage from "@/components/ui/TourStage";
+import TourStops from "@/components/ui/TourStops";
 import { TOUR_IMAGE, TOUR_INTRO, TOUR_MARQUEE } from "@/lib/tour";
 
 // Section 3. The render of the villa fills the screen but shows only through a
 // small window in the middle, in front of a marquee. Once the stage fills the
 // screen it pins: the window opens to the full screen (the picture itself never
 // moves) while the marquee fades. The 3D scene loads as the section comes near
-// and fades in over the render, from the same camera, whenever it is ready.
+// and fades in over the render, from the same camera, whenever it is ready;
+// the camera then tours the villa, with a title and a short text at each stop.
 // Reduced motion / no JS: the small window and the still strip, nothing else.
 export default function TourSection() {
   const { text, separator, repeat, size } = TOUR_MARQUEE;
   const { scale, radius } = TOUR_INTRO;
 
   return (
-    <section aria-label="Villa tour" className="relative z-30">
+    <section aria-labelledby="tour-heading" className="relative z-30">
+      <h2 id="tour-heading" className="sr-only">
+        Villa tour
+      </h2>
       <TourStage className="relative h-svh overflow-hidden bg-bone text-obsidian">
         <Marquee
           text={text}
@@ -51,6 +56,7 @@ export default function TourSection() {
               />
             </picture>
             <TourCanvas />
+            <TourStops />
           </div>
         </div>
       </TourStage>

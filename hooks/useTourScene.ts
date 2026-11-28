@@ -2,11 +2,12 @@ import { useEffect, type RefObject } from "react";
 import { tourTier } from "@/lib/device";
 import type { TourScene } from "@/lib/three/tourScene";
 import { TOUR_SCENE } from "@/lib/tour";
+import { onTourView } from "@/lib/tourView";
 
 // Loads three.js and the tour files only when the section comes within reach
 // of the screen (never on first load), then marks the canvas ready once its
-// first frame is drawn. Until then, and if loading fails, the render under it
-// stays.
+// first frame is drawn and lets the scene follow the scroll. Until then, and
+// if loading fails, the render under it stays.
 export function useTourScene(canvas: RefObject<HTMLCanvasElement | null>, reduced: boolean) {
   useEffect(() => {
     const el = canvas.current;
@@ -21,6 +22,7 @@ export function useTourScene(canvas: RefObject<HTMLCanvasElement | null>, reduce
       if (cancelled) return created.dispose();
       scene = created;
       addEventListener("resize", resize);
+      onTourView(created.setView);
       el.dataset.ready = "";
     };
 
@@ -40,6 +42,7 @@ export function useTourScene(canvas: RefObject<HTMLCanvasElement | null>, reduce
       cancelled = true;
       near.disconnect();
       removeEventListener("resize", resize);
+      onTourView(null);
       scene?.dispose();
       delete el.dataset.ready;
     };

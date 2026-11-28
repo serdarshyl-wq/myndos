@@ -1,5 +1,6 @@
 import {
   EquirectangularReflectionMapping,
+  Group,
   LinearFilter,
   MathUtils,
   PerspectiveCamera,
@@ -21,12 +22,13 @@ import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
 import type { TourTier } from "@/lib/device";
 import { installBlenderAgX } from "@/lib/three/agx";
 import { applyTourMaterials, createSky } from "@/lib/three/tourMaterials";
+import { createTourPath, readTourStops } from "@/lib/three/tourPath";
+import { createTourRooms } from "@/lib/three/tourRooms";
 import manifest from "@/lib/tourManifest.json";
+import type { TourView } from "@/lib/tourView";
 
 const ASSETS = "/assets/tour/";
 const BASIS = "/assets/basis/";
-// The camera the tour_start render was shot from.
-const START_CAMERA = "cam_tour_start";
 const RENDER_ASPECT = 16 / 9;
 const NEAR = 0.3;
 const FAR = 70000; // the sea plane reaches the horizon
@@ -36,7 +38,8 @@ export type TourScene = Awaited<ReturnType<typeof createTourScene>>;
 
 // Loads the day package of the given tier and draws the tour's first frame on
 // the canvas, from the same camera and with the same crop as the render that
-// sits under it. Rendering is on demand: nothing runs between render() calls.
+// sits under it. Rendering is on demand: a frame is drawn only when the view
+// changes (setView) or the canvas changes size.
 export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier) {
   const files = manifest.tiers[tier];
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
@@ -73,8 +76,11 @@ export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier)
   sky.generateMipmaps = false;
   sky.minFilter = LinearFilter;
 
+  // world: everything a room over the whole screen hides.
+  const world = new Group();
+  world.add(createSky({ sky, env }), villa.scene, context.scene);
   const scene = new Scene();
-  scene.add(createSky({ sky, env }), villa.scene, context.scene);
+  scene.add(world);
   applyTourMaterials(villa.scene, context.scene, { env, sky, villaLightmap, contextLightmap });
 
   const pmrem = new PMREMGenerator(renderer);
@@ -84,30 +90,48 @@ export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier)
   scene.environmentIntensity = manifest.skyGain;
 
   scene.updateMatrixWorld(true);
-  const start = villa.scene.getObjectByName(START_CAMERA) as PerspectiveCamera;
-  const camera = new PerspectiveCamera(start.fov, RENDER_ASPECT, NEAR, FAR);
-  start.matrixWorld.decompose(camera.position, camera.quaternion, camera.scale);
+  const stops = readTourStops(villa.scene);
+  const place = createTourPath(stops);
+  const rooms = createTourRooms(villa.scene, stops);
+  scene.add(rooms.portals);
+  const camera = new PerspectiveCamera(0, RENDER_ASPECT, NEAR, FAR);
+  let view: TourView = { travel: 0, dive: 0, room: 0 };
+  let disposed = false;
 
-  const render = () => renderer.render(scene, camera);
-
-  // The render under the canvas is object-fit: cover, so the camera crops the
-  // same way: a wider screen keeps the render's width, a narrower one its height.
-  const resize = () => {
-    const { clientWidth: width, clientHeight: height } = canvas;
-    const aspect = width / height;
-    const half = MathUtils.degToRad(start.fov / 2);
-    renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_PIXEL_RATIO[tier]));
-    renderer.setSize(width, height, false);
+  const draw = () => {
+    // The pose's vertical field of view, as authored for a 16:9 frame. The
+    // render under the canvas is object-fit: cover, so the camera crops the
+    // same way: a wider screen keeps the frame's width, a narrower one its
+    // height.
+    const lens = place(view.travel, camera);
+    const aspect = canvas.clientWidth / canvas.clientHeight;
+    const half = MathUtils.degToRad(lens / 2);
     camera.aspect = aspect;
     camera.fov =
       aspect > RENDER_ASPECT
         ? MathUtils.radToDeg(2 * Math.atan((Math.tan(half) * RENDER_ASPECT) / aspect))
-        : start.fov;
+        : lens;
     camera.updateProjectionMatrix();
-    render();
+    // A room that covers the whole screen hides everything else: skip it.
+    world.visible = !rooms.apply(view, camera);
+    renderer.render(scene, camera);
+  };
+
+  const resize = () => {
+    renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_PIXEL_RATIO[tier]));
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    renderer.getDrawingBufferSize(rooms.resolution);
+    draw();
+  };
+
+  const setView = (next: TourView) => {
+    view = next;
+    draw();
   };
 
   const dispose = () => {
+    disposed = true;
+    rooms.dispose();
     scene.traverse((object) => {
       const mesh = object as Mesh;
       if (!mesh.isMesh) return;
@@ -128,6 +152,8 @@ export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier)
 
   await renderer.compileAsync(scene, camera);
   resize();
+  // The room pictures are not part of the first frame: fetch them after it.
+  void rooms.load().then(() => (disposed ? rooms.dispose() : draw()));
 
-  return { render, resize, dispose };
+  return { resize, setView, dispose };
 }

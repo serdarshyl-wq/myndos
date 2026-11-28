@@ -31,7 +31,104 @@ export const TOUR_INTRO = {
   grow: 1, // the window opens to the full screen
   ease: "none",
   marqueeOut: 1, // share of the growth over which the marquee fades
-  tour: 7, // the pinned 3D tour that follows
+};
+
+// The 3D tour that follows, still pinned. In screens of scroll.
+export const TOUR_TIMING = {
+  hold: 0.3, // the camera rests this long at a stop without a room
+  leg: 1, // travel from one stop to the next
+  travelEase: "sine.inOut", // per leg: the camera leaves and arrives gently
+  // A stop with a room: the camera flies straight to the glass while the room
+  // comes up in the window, stays inside while the picture is pushed into,
+  // then backs out. Each of the three starts and ends gently (roomEase).
+  dive: 0.9,
+  room: 1.95,
+  back: 0.8,
+  roomEase: "sine.inOut",
+};
+
+type TourStop = {
+  camera: string; // a camera stored in the villa file
+  // Points the camera passes on its way to this stop, so the path clears
+  // walls and railings. Metres, in the frame the cameras are stored in:
+  // x along the facade, y up, z towards the sea.
+  via?: [number, number, number][];
+  // The window this camera faces squarely, and the room shown behind it. The
+  // opening's size and the height of its centre (same frame, metres) are from
+  // docs/interiors.md; the depth map comes from scripts/depth.
+  room?: { image: string; depth: string; width: number; height: number; centre: number };
+};
+
+const room = (name: string, width: number, height: number, centre: number) => ({
+  image: `/images/${name}.webp`,
+  depth: `/images/depth/${name}.png`,
+  width,
+  height,
+  centre,
+});
+
+export const TOUR_PATH: TourStop[] = [
+  { camera: "cam_tour_start" },
+  { camera: "cam_terrace" },
+  { camera: "cam_living", room: room("living_room", 5.2, 3, 1.5) },
+  { camera: "cam_kitchen", room: room("kitchen", 2.4, 3, 1.5) },
+  // Up from in front of the pergola, out over the deck, then in above the
+  // glass railing of the upper terrace.
+  {
+    camera: "cam_bedroom",
+    via: [
+      [-2.5, 4.6, 5],
+      [-7.5, 5.4, 1],
+    ],
+    room: room("bedroom", 3.8, 3, 5.1),
+  },
+  { camera: "cam_rooftop" },
+  // Closing: out over the pool and round to the whole villa.
+  { camera: "cam_review_front_left" },
+];
+
+// When each stop happens, in screens of scroll from the start of the pin.
+// arrive / depart: the camera reaches the stop and sets off for the next one.
+// inside / out (room stops): the room fills the screen from one to the other.
+// text: when the stop's text starts to open and to close. Outside, it opens
+// as the camera arrives and closes as it sets off; at a room it opens once the
+// room fills the screen and closes on the way out.
+// end: the length of the pin.
+export function tourSchedule() {
+  const { hold, leg, dive, room, back } = TOUR_TIMING;
+  let at = TOUR_INTRO.grow;
+  const stops = TOUR_PATH.map((stop, i) => {
+    const arrive = at;
+    const inside = arrive + dive;
+    const out = inside + room;
+    const depart = stop.room ? out + back : arrive + hold;
+    const text = stop.room
+      ? { open: inside, close: out }
+      : { open: arrive + TOUR_TEXT.settle - TOUR_TEXT.in, close: depart };
+    at = depart + (i < TOUR_PATH.length - 1 ? leg : 0);
+    return { arrive, inside, out, depart, text };
+  });
+  return { stops, end: at };
+}
+
+// A room picture is pushed into as the scroll goes on: every point grows away
+// from the centre, by `far` where the depth map is black and by `near` where
+// it is white, which reads as parallax. onDive: the share of that push that
+// happens while the camera is still flying to the glass; the rest follows
+// inside the room.
+export const TOUR_ROOM = { far: 0.03, near: 0.1, onDive: 0.4 };
+
+// Stop texts (lib/constants.ts: TOUR_STOPS), bottom left over the scene.
+// Durations are in screens of scroll.
+export const TOUR_TEXT = {
+  titleSize: 3.6, // vw
+  textSize: 1.04, // vw
+  textWidth: 23, // vw
+  // Soft dark shadow under the light text, like the hero title's; in em.
+  textShadow: "0 0.05em 0.29em rgba(42, 39, 37, 0.45)",
+  in: 0.25, // the title's letter wave and the text's rise, as the camera arrives
+  settle: 0.1, // outside: how far into the stop's rest the opening still runs
+  out: 0.15, // both sink back as the camera leaves
 };
 
 export const TOUR_SCENE = {

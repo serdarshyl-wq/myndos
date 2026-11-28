@@ -1,0 +1,136 @@
+import {
+  Group,
+  MathUtils,
+  Mesh,
+  PlaneGeometry,
+  Raycaster,
+  ShaderMaterial,
+  SRGBColorSpace,
+  TextureLoader,
+  Vector2,
+  Vector3,
+  type Object3D,
+  type PerspectiveCamera,
+  type Texture,
+} from "three";
+import type { TourStopPose } from "@/lib/three/tourPath";
+import { ROOM_FRAGMENT, ROOM_VERTEX } from "@/lib/three/tourShaders";
+import { TOUR_PATH, TOUR_ROOM } from "@/lib/tour";
+import type { TourView } from "@/lib/tourView";
+
+// The villa has no interior. At a stop that faces a window squarely, a
+// photograph of the room is shown in the window opening: on a plane standing
+// AHEAD of the glass (all window panes are one mesh, GLASS), so the frame and
+// its mullions are behind it, yet still inside the wall's reveal, so the
+// masonry masks its edge and anything on the terrace in front still covers it.
+const GLASS = "villa_glass";
+const AHEAD = 0.08; // m
+const OVERSIZE = 1.02;
+// Share of the opening that fills the screen at the end of the dive.
+const FILL = 0.98;
+// By day the glass is dark from afar: the room comes up over this part of the dive.
+const APPEAR = [0.05, 0.55];
+
+// The rooms in the windows. The picture is not fixed to the wall: it is drawn
+// where it will be once it fills the screen, and the opening only shows the
+// part of it that it covers. So nothing jumps when the opening has grown to
+// the whole screen, whatever its proportions.
+// apply(view, camera) moves the camera towards the window (view.dive) and
+// pushes into the picture with parallax from its depth map (view.dive, then
+// view.room). Nothing shows until load() has fetched the pictures.
+export function createTourRooms(villa: Object3D, stops: TourStopPose[]) {
+  const portals = new Group();
+  const ray = new Raycaster();
+  const glass = villa.getObjectByName(GLASS)!;
+  const resolution = new Vector2(1, 1); // of the drawing buffer; set by the scene
+  const range = new Vector2(TOUR_ROOM.far, TOUR_ROOM.near);
+
+  const rooms = TOUR_PATH.map(({ room }, i) => {
+    if (!room) return null;
+    const { position, quaternion, height } = stops[i];
+    const forward = new Vector3(0, 0, -1).applyQuaternion(quaternion);
+    ray.set(position, forward);
+    const toGlass = ray.intersectObject(glass, false)[0].distance;
+    // The opening's centre: straight ahead of the camera, at its mid height.
+    const centre = position.clone().addScaledVector(forward, toGlass - AHEAD);
+    centre.y += room.centre - height;
+
+    const uniforms = {
+      uMap: { value: null as Texture | null },
+      uDepth: { value: null as Texture | null },
+      uOpacity: { value: 0 },
+      uPush: { value: 0 },
+      uRange: { value: range },
+      uCover: { value: new Vector2(1, 1) },
+      uResolution: { value: resolution },
+    };
+    const portal = new Mesh(
+      new PlaneGeometry(room.width * OVERSIZE, room.height * OVERSIZE),
+      new ShaderMaterial({
+        uniforms,
+        vertexShader: ROOM_VERTEX,
+        fragmentShader: ROOM_FRAGMENT,
+        transparent: true,
+        depthWrite: false,
+        toneMapped: false, // a photograph: already display colours
+      }),
+    );
+    portal.position.copy(centre);
+    portal.quaternion.copy(quaternion);
+    portal.renderOrder = 1; // after the glass behind it
+    portal.visible = false;
+    portals.add(portal);
+    return { ...room, centre, forward, portal, uniforms, aspect: 0 };
+  });
+
+  const load = () => {
+    const loader = new TextureLoader();
+    return Promise.all(
+      rooms.map(async (room) => {
+        if (!room) return;
+        const [map, depth] = await Promise.all([
+          loader.loadAsync(room.image),
+          loader.loadAsync(room.depth),
+        ]);
+        map.colorSpace = SRGBColorSpace;
+        room.uniforms.uMap.value = map;
+        room.uniforms.uDepth.value = depth;
+        room.aspect = map.image.width / map.image.height;
+      }),
+    );
+  };
+
+  const fill = new Vector3();
+  // Returns true when a room covers the whole screen: nothing else needs drawing.
+  const apply = (view: TourView, camera: PerspectiveCamera) => {
+    for (const room of rooms) if (room) room.portal.visible = false;
+    const room = rooms[Math.round(view.travel)];
+    if (!room || view.dive === 0) return false;
+
+    // Straight at the opening's centre, until the opening fills the screen.
+    const tan = Math.tan(MathUtils.degToRad(camera.fov / 2));
+    const distance = FILL * Math.min(room.height / (2 * tan), room.width / (2 * tan * camera.aspect));
+    fill.copy(room.centre).addScaledVector(room.forward, -distance);
+    camera.position.lerp(fill, view.dive);
+    if (!room.aspect) return false;
+
+    const { uOpacity, uPush, uCover } = room.uniforms;
+    uOpacity.value = MathUtils.smoothstep(view.dive, APPEAR[0], APPEAR[1]);
+    // The push starts with the camera's flight and goes on inside the room.
+    uPush.value = TOUR_ROOM.onDive * view.dive + (1 - TOUR_ROOM.onDive) * view.room;
+    // On the screen the picture is cropped like object-fit: cover.
+    const shape = camera.aspect / room.aspect;
+    uCover.value.set(Math.min(shape, 1), Math.min(1 / shape, 1));
+    room.portal.visible = uOpacity.value > 0;
+    return view.dive === 1;
+  };
+
+  const dispose = () => {
+    for (const room of rooms) {
+      room?.uniforms.uMap.value?.dispose();
+      room?.uniforms.uDepth.value?.dispose();
+    }
+  };
+
+  return { portals, resolution, load, apply, dispose };
+}

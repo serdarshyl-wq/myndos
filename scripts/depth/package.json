@@ -1,0 +1,12 @@
+{
+  "name": "myndos-depth",
+  "private": true,
+  "type": "module",
+  "description": "Offline tool: depth maps for the tour's interior images. Not part of the site build.",
+  "scripts": {
+    "depth": "node depth.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2"
+  }
+}
