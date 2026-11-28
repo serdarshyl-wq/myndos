@@ -18,7 +18,7 @@ export default function FinalCta() {
   const { image, title, text, link, scale, radius, bottom, titleSize, textSize, textWidth, shade } = CTA;
 
   return (
-    <section aria-labelledby="cta-heading" className="relative">
+    <section aria-labelledby="cta-heading" data-own-cta className="relative">
       <CtaStage className="relative h-svh overflow-hidden bg-bone">
         {/* The window: a full-screen box scaled down, with the media inside
             scaled back up by the inverse (globals.css), so the window opens by
