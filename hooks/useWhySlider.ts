@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { rowMotion } from "@/lib/rows";
 import { holdScroll, releaseScroll } from "@/lib/scroll";
 import { listenSteps } from "@/lib/stepInput";
-import { WHY_ROWS, WHY_SLIDER, WHY_WINDOW } from "@/lib/why";
+import { WHY_CAPTION, WHY_ROWS, WHY_SLIDER, WHY_WINDOW } from "@/lib/why";
 import { boxOf, placeOf } from "@/lib/whySlider";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -14,9 +14,10 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // window on the first photograph to the full screen (only --why-open is
 // tweened; globals.css turns it into the window's clip). There the stage holds
 // the scroll and the slider takes over, one step per wheel move: the steps
-// play in time, not with the scroll (lib/whySlider places the cards). Past the
-// last slide, or back before the full screen, the scroll is let go again; and
-// coming back into the stage from either side, it is held again.
+// play in time, not with the scroll (lib/whySlider places the cards); the
+// first one waits until the caption has fully risen. Past the last slide, or
+// back before the full screen, the scroll is let go again; and coming back
+// into the stage from either side, it is held again.
 // Reduced motion: none of it; WhyStack shows the slides one under the other.
 export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: boolean) {
   useGSAP(
@@ -36,6 +37,9 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
       let step = 0;
       let held = false;
       let busy = false;
+      // The caption's latest rise: the slider waits for it before leaving the
+      // full screen.
+      let caption: gsap.core.Tween | undefined;
 
       const place = () => {
         const { clientWidth: w, clientHeight: h } = root;
@@ -79,9 +83,7 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
         start: at(grow),
         end: at(grow + hold),
         onEnter: (self) => {
-          if (step > 0) return;
-          texts[0].in();
-          holdAt(self.start + 1);
+          if (step === 0) holdAt(self.start + 1);
         },
         onEnterBack: (self) => {
           if (step === last) holdAt(self.end - 1);
@@ -90,9 +92,20 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
           if (step < last) holdAt(self.end - 1);
         },
         onLeaveBack: (self) => {
-          if (step === 0) texts[0].outBack();
-          else holdAt(self.start + 1);
+          if (step > 0) holdAt(self.start + 1);
         },
+      });
+
+      // The caption rises as the window nears the full screen, and sinks
+      // again when the scroll takes the window back from there.
+      ScrollTrigger.create({
+        trigger: spacer,
+        start: at(grow - WHY_CAPTION.lead),
+        end: at(grow + hold),
+        onEnter: () => {
+          if (step === 0) caption = texts[0].in();
+        },
+        onLeaveBack: () => texts[0].outBack(),
       });
 
       const move = (to: number) => {
@@ -107,14 +120,17 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
           if (a === b) return;
           // A card coming onto the screen follows the others.
           const late = a === "below" || a === "above" ? incoming : 0;
-          gsap.to(card, { ...boxOf(b, w, h), duration, ease: moveEase, delay: late, overwrite: true });
+          // "auto": only the box is taken over; the first card keeps its scrubbed
+          // window, which the way back up still needs.
+          gsap.to(card, { ...boxOf(b, w, h), duration, ease: moveEase, delay: late, overwrite: "auto" });
         });
         if (forward) {
           texts[from].out();
           texts[to].in(textDelay);
         } else {
           texts[from].outBack();
-          texts[to].inBack(textDelay);
+          const back = texts[to].inBack(textDelay);
+          if (to === 0) caption = back;
         }
         gsap.delayedCall(duration + incoming, () => (busy = false));
       };
@@ -123,6 +139,7 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
         () => held,
         (dir) => {
           if (busy) return;
+          if (step === 0 && dir === 1 && caption && caption.progress() < 1) return;
           const to = step + dir;
           if (to < 0 || to > last) letGo();
           else move(to);

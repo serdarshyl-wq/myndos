@@ -46,8 +46,10 @@ export const WHY_ROWS = {
   close: 1.6, // going back runs this many times faster
 };
 
-// The caption over the full-screen photograph, at the bottom left.
+// The caption over the full-screen photograph, at the bottom left. Its rows
+// start rising `lead` screens of scroll before the window is fully open.
 export const WHY_CAPTION = {
+  lead: 0.3,
   bottom: "10svh", // from the bottom of the screen; left: 2rem
   labelSize: 0.7, // rem
   titleSize: 6.6, // vw
