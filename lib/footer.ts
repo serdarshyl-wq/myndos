@@ -1,4 +1,4 @@
-import { VILLAS_HREF } from "@/lib/constants";
+import { INSTAGRAM, SITE_PAGES, X_ACCOUNT } from "@/lib/constants";
 
 // The footer: full screen, bone. At the left a large title over a short text;
 // at the right the site's pages and its social accounts; along the bottom,
@@ -8,18 +8,8 @@ import { VILLAS_HREF } from "@/lib/constants";
 export const FOOTER = {
   title: ["See you", "in Gümüşlük."], // one entry per line
   text: "Myndos Villas: twenty-four stone villas on the hillside above Gümüşlük, on the Bodrum peninsula.",
-  pages: [
-    { label: "Villas", href: VILLAS_HREF },
-    { label: "Architecture", href: "/architecture" },
-    { label: "Location", href: "/location" },
-    { label: "Buying in Turkey", href: "/buying-in-turkey" },
-    { label: "Contact", href: "/contact" },
-  ],
-  // TODO: the accounts' real addresses.
-  social: [
-    { label: "Instagram", href: "https://instagram.com/" },
-    { label: "X", href: "https://x.com/" },
-  ],
+  pages: SITE_PAGES,
+  social: [INSTAGRAM, X_ACCOUNT],
   credit: { label: "Made by temnyy", href: "https://temnyy.dev" },
   // Myndos Villas is not a real development: the site is a concept piece.
   concept: "Concept project. Myndos Villas is fictional.",

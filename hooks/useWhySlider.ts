@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { rowMotion } from "@/lib/rows";
 import { holdScroll, releaseScroll } from "@/lib/scroll";
+import { menuOpen } from "@/lib/menu";
 import { listenSteps } from "@/lib/stepInput";
 import { WHY_CAPTION, WHY_ROWS, WHY_SLIDER, WHY_WINDOW } from "@/lib/why";
 import { boxOf, placeOf } from "@/lib/whySlider";
@@ -136,7 +137,8 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
       };
 
       const stopListening = listenSteps(
-        () => held,
+        // Not while the menu covers the stage.
+        () => held && !menuOpen(),
         (dir) => {
           if (busy) return;
           if (step === 0 && dir === 1 && caption && caption.progress() < 1) return;

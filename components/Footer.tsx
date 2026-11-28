@@ -3,7 +3,7 @@ import RiseRow from "@/components/ui/RiseRow";
 import WaveLink from "@/components/ui/WaveLink";
 import { FOOTER } from "@/lib/footer";
 
-const LINK = "font-satoshi text-2xl leading-none font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-obsidian";
+const LINK = "font-satoshi text-2xl leading-[1.2] font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-obsidian";
 const SMALL = "font-satoshi text-sm leading-none font-medium tracking-[0.2em] uppercase";
 
 // The site footer (lib/footer.ts): full screen, bone, uncovered from behind

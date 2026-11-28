@@ -38,3 +38,18 @@ export function holdScroll(y: number) {
 export function releaseScroll() {
   lenis?.start();
 }
+
+// Pauses the smooth scroll while the menu is open. If something else (the
+// slider) already holds it, the menu leaves it to that on closing.
+let paused = false;
+
+export function pauseScroll() {
+  if (!lenis || lenis.isStopped) return;
+  lenis.stop();
+  paused = true;
+}
+
+export function resumeScroll() {
+  if (paused) lenis?.start();
+  paused = false;
+}

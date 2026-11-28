@@ -83,9 +83,21 @@ export const TOUR_STOPS: { title: string; text?: string }[] = [
 ];
 
 // Hero
-// TODO: real WhatsApp number, international format without "+" or spaces (wa.me/905xxxxxxxxx).
-export const WHATSAPP_URL = "https://wa.me/";
+// International format without "+" or spaces.
+export const WHATSAPP_URL = "https://wa.me/905383548208";
 export const VILLAS_HREF = "/villas";
+
+// The site's pages and social accounts, as the footer and the menu list them.
+export const SITE_PAGES = [
+  { label: "Villas", href: VILLAS_HREF },
+  { label: "Architecture", href: "/architecture" },
+  { label: "Location", href: "/location" },
+  { label: "Buying in Turkey", href: "/buying-in-turkey" },
+  { label: "Contact", href: "/contact" },
+];
+// TODO: the accounts' real addresses.
+export const INSTAGRAM = { label: "Instagram", href: "https://instagram.com/" };
+export const X_ACCOUNT = { label: "X", href: "https://x.com/" };
 
 export const LOGO_TEXT = "MYNDOS";
 // Soft dark shadow under the light hero title. In em so it scales with the
