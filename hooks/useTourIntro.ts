@@ -90,35 +90,51 @@ export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: bool
         }
       });
 
-      const { in: opening, out: closing } = TOUR_TEXT;
-      const letter = opening * 0.6;
+      // The stop texts play in time, not with the scroll: each opens over its
+      // own seconds once the scroll reaches its opening point, and closes the
+      // same way (faster) once the scroll reaches its closing point, in
+      // either direction. So they come in smoothly however fast one scrolls.
+      const { open: openTime, close: closeSpeed, textEase } = TOUR_TEXT;
+      const spacer = root.parentElement ?? root; // the pin spacer
+      const at = (screens: number) => () => `top+=${screens * innerHeight} top`;
       q('[data-tour="stop"]').forEach((block: HTMLElement, i: number) => {
         const chars = block.querySelectorAll("[data-char]");
         const text = block.querySelector('[data-tour="stop-text"]');
-        const { open, close } = stops[i].text;
-        timeline.fromTo(
-          chars,
-          { y: 0, yPercent: 110 },
-          {
-            yPercent: 0,
-            ease: WAVE_EASE,
-            duration: letter,
-            stagger: (opening - letter) / (chars.length - 1),
-          },
-          open,
-        );
+        const letter = openTime.letter;
+        const reveal = gsap
+          .timeline({ paused: true })
+          .fromTo(
+            chars,
+            { y: 0, yPercent: 110 },
+            {
+              yPercent: 0,
+              ease: WAVE_EASE,
+              duration: letter,
+              stagger: (openTime.title - letter) / Math.max(chars.length - 1, 1),
+            },
+            0,
+          );
         if (text) {
-          timeline.fromTo(
+          reveal.fromTo(
             text,
             { y: 0, yPercent: 100 },
-            { yPercent: 0, ease: "power3.out", duration: letter },
-            open + opening - letter,
+            { yPercent: 0, ease: textEase, duration: openTime.text },
+            openTime.title - openTime.text * 0.5,
           );
         }
-        // The last stop keeps its text: the section scrolls away with it.
-        if (i === last) return;
-        timeline.to(chars, { yPercent: 110, ease: "power2.in", duration: closing }, close);
-        if (text) timeline.to(text, { yPercent: 100, ease: "power2.in", duration: closing }, close);
+        const show = () => reveal.timeScale(1).play();
+        const hide = () => reveal.timeScale(closeSpeed).reverse();
+        const { open, close } = stops[i].text;
+        ScrollTrigger.create({
+          trigger: spacer,
+          start: at(open),
+          // The last stop keeps its text: the section scrolls away with it.
+          end: i === last ? "max" : at(close),
+          onEnter: show,
+          onEnterBack: show,
+          onLeave: hide,
+          onLeaveBack: hide,
+        });
       });
 
       return () => setTourView({ travel: 0, dive: 0, room: 0 });

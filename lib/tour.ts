@@ -126,9 +126,18 @@ export const TOUR_TEXT = {
   textWidth: 23, // vw
   // Soft dark shadow under the light text, like the hero title's; in em.
   textShadow: "0 0.05em 0.29em rgba(42, 39, 37, 0.45)",
-  in: 0.25, // the title's letter wave and the text's rise, as the camera arrives
-  settle: 0.1, // outside: how far into the stop's rest the opening still runs
-  out: 0.15, // both sink back as the camera leaves
+  // Where in the scroll a stop's text opens (screens): `settle` into the
+  // stop's rest, less `in`, so it is open about as the camera settles.
+  in: 0.25,
+  settle: 0.1,
+  // Once the scroll reaches that point the text plays over seconds, not scroll:
+  open: {
+    letter: 0.8, // s, each letter of the title rising
+    title: 1.2, // s, the whole wave across the title
+    text: 0.9, // s, the short text rising out of its row (starts mid-title)
+  },
+  close: 1.6, // closing runs the opening backwards, this many times faster
+  textEase: "sine.out",
 };
 
 // The skip button: it appears as the tour starts and goes at its last stop;
