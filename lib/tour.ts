@@ -47,25 +47,25 @@ type TourStop = {
   // walls and railings. Metres, in the frame the cameras are stored in:
   // x along the facade, y up, z towards the sea.
   via?: [number, number, number][];
-  // The window this camera faces squarely, and the room shown behind it. The
-  // opening's size and the height of its centre (same frame, metres) are from
-  // docs/interiors.md; the depth map comes from scripts/depth.
-  room?: { image: string; depth: string; width: number; height: number; centre: number };
+  // A photograph the camera moves into at this stop; its depth map comes from
+  // scripts/depth. With a window, the camera faces it squarely and the
+  // photograph shows inside the opening: its size and the height of its
+  // centre (same frame, metres) are from docs/interiors.md. Without one, the
+  // photograph fades in over the whole view.
+  room?: { image: string; depth: string; window?: { width: number; height: number; centre: number } };
 };
 
-const room = (name: string, width: number, height: number, centre: number) => ({
+const room = (name: string, window?: { width: number; height: number; centre: number }) => ({
   image: `/images/${name}.webp`,
   depth: `/images/depth/${name}.png`,
-  width,
-  height,
-  centre,
+  window,
 });
 
 export const TOUR_PATH: TourStop[] = [
   { camera: "cam_tour_start" },
-  { camera: "cam_terrace" },
-  { camera: "cam_living", room: room("living_room", 5.2, 3, 1.5) },
-  { camera: "cam_kitchen", room: room("kitchen", 2.4, 3, 1.5) },
+  { camera: "cam_terrace", room: room("s3-pool") },
+  { camera: "cam_living", room: room("living_room", { width: 5.2, height: 3, centre: 1.5 }) },
+  { camera: "cam_kitchen", room: room("kitchen", { width: 2.4, height: 3, centre: 1.5 }) },
   // Up from in front of the pergola, out over the deck, then in above the
   // glass railing of the upper terrace.
   {
@@ -74,7 +74,7 @@ export const TOUR_PATH: TourStop[] = [
       [-2.5, 4.6, 5],
       [-7.5, 5.4, 1],
     ],
-    room: room("bedroom", 3.8, 3, 5.1),
+    room: room("bedroom", { width: 3.8, height: 3, centre: 5.1 }),
   },
   { camera: "cam_rooftop" },
   // Closing: out over the pool and round to the whole villa.

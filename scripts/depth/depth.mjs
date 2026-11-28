@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { pipeline, RawImage } from "@huggingface/transformers";
 
-const IMAGES = ["living_room", "kitchen", "bedroom"];
+const IMAGES = ["living_room", "kitchen", "bedroom", "s3-pool"];
 const WIDTH = 1024;
 
 const images = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../public/images");

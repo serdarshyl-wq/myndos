@@ -30,8 +30,15 @@ const OVERSIZE = 1.02;
 const FILL = 0.98;
 // By day the glass is dark from afar: the room comes up over this part of the dive.
 const APPEAR = [0.05, 0.55];
+// A photograph without a window: the camera moves WALK metres ahead while the
+// photograph comes up over the whole view, on a plane VEIL metres ahead of the
+// stop that is drawn over everything and is large enough to fill the view.
+const WALK = 2;
+const VEIL = 4;
+const VEIL_SIZE = 60;
 
-// The rooms in the windows. The picture is not fixed to the wall: it is drawn
+// The photographs at the stops (the rooms in the windows, and the pool view,
+// which has no window). The picture is not fixed to the wall: it is drawn
 // where it will be once it fills the screen, and the opening only shows the
 // part of it that it covers. So nothing jumps when the opening has grown to
 // the whole screen, whatever its proportions.
@@ -49,11 +56,17 @@ export function createTourRooms(villa: Object3D, stops: TourStopPose[]) {
     if (!room) return null;
     const { position, quaternion, height } = stops[i];
     const forward = new Vector3(0, 0, -1).applyQuaternion(quaternion);
-    ray.set(position, forward);
-    const toGlass = ray.intersectObject(glass, false)[0].distance;
-    // The opening's centre: straight ahead of the camera, at its mid height.
-    const centre = position.clone().addScaledVector(forward, toGlass - AHEAD);
-    centre.y += room.centre - height;
+    const { window } = room;
+    let centre: Vector3;
+    if (window) {
+      ray.set(position, forward);
+      const toGlass = ray.intersectObject(glass, false)[0].distance;
+      // The opening's centre: straight ahead of the camera, at its mid height.
+      centre = position.clone().addScaledVector(forward, toGlass - AHEAD);
+      centre.y += window.centre - height;
+    } else {
+      centre = position.clone().addScaledVector(forward, VEIL);
+    }
 
     const uniforms = {
       uMap: { value: null as Texture | null },
@@ -65,22 +78,28 @@ export function createTourRooms(villa: Object3D, stops: TourStopPose[]) {
       uResolution: { value: resolution },
     };
     const portal = new Mesh(
-      new PlaneGeometry(room.width * OVERSIZE, room.height * OVERSIZE),
+      window
+        ? new PlaneGeometry(window.width * OVERSIZE, window.height * OVERSIZE)
+        : new PlaneGeometry(VEIL_SIZE, VEIL_SIZE),
       new ShaderMaterial({
         uniforms,
         vertexShader: ROOM_VERTEX,
         fragmentShader: ROOM_FRAGMENT,
         transparent: true,
         depthWrite: false,
+        // Without a window nothing in front may cut into the photograph.
+        depthTest: Boolean(window),
         toneMapped: false, // a photograph: already display colours
       }),
     );
     portal.position.copy(centre);
     portal.quaternion.copy(quaternion);
-    portal.renderOrder = 1; // after the glass behind it
+    portal.renderOrder = window ? 1 : 1000; // after the glass behind it / after everything
     portal.visible = false;
     portals.add(portal);
-    return { ...room, centre, forward, portal, uniforms, aspect: 0 };
+    // Where the camera ends its dive, when that does not depend on the lens.
+    const walk = position.clone().addScaledVector(forward, WALK);
+    return { ...room, centre, forward, walk, portal, uniforms, aspect: 0 };
   });
 
   const load = () => {
@@ -107,10 +126,15 @@ export function createTourRooms(villa: Object3D, stops: TourStopPose[]) {
     const room = rooms[Math.round(view.travel)];
     if (!room || view.dive === 0) return false;
 
-    // Straight at the opening's centre, until the opening fills the screen.
-    const tan = Math.tan(MathUtils.degToRad(camera.fov / 2));
-    const distance = FILL * Math.min(room.height / (2 * tan), room.width / (2 * tan * camera.aspect));
-    fill.copy(room.centre).addScaledVector(room.forward, -distance);
+    const { window } = room;
+    if (window) {
+      // Straight at the opening's centre, until the opening fills the screen.
+      const tan = Math.tan(MathUtils.degToRad(camera.fov / 2));
+      const distance = FILL * Math.min(window.height / (2 * tan), window.width / (2 * tan * camera.aspect));
+      fill.copy(room.centre).addScaledVector(room.forward, -distance);
+    } else {
+      fill.copy(room.walk);
+    }
     camera.position.lerp(fill, view.dive);
     if (!room.aspect) return false;
 
