@@ -1,9 +1,9 @@
 import Image from "next/image";
+import { CLOUD_BAND } from "@/lib/constants";
 
 // Only the wispy layer for now: the dense back layer (cloud-full-bone.webp)
 // made the band too heavy.
 const SRC = "/images/cloud-edge-bone.webp";
-const RATIO = "1024 / 572";
 
 // A full-width band of fog in the page flow. Its top is transparent and its
 // bottom is solid bone, so whatever sits under it (the sticky hero) fades into
@@ -13,7 +13,7 @@ export default function Clouds() {
     <div
       aria-hidden
       className="pointer-events-none relative w-full motion-reduce:hidden"
-      style={{ aspectRatio: RATIO }}
+      style={{ aspectRatio: `${CLOUD_BAND.width} / ${CLOUD_BAND.height}` }}
     >
       <Image
         src={SRC}

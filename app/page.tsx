@@ -2,6 +2,7 @@ import About from "@/components/sections/About";
 import IntroHero from "@/components/sections/IntroHero";
 import Surroundings from "@/components/sections/Surroundings";
 import TourSection from "@/components/sections/TourSection";
+import Why from "@/components/sections/Why";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <About />
       <TourSection />
       <Surroundings />
+      <Why />
     </main>
   );
 }

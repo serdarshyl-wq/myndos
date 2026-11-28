@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { SURROUNDINGS } from "@/lib/surroundings";
+import { fogRiseLength } from "@/lib/fog";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -29,14 +30,23 @@ export function useSurroundings(stage: RefObject<HTMLElement | null>, reduced: b
         return 2 * offsetLeft + offsetWidth - root.clientWidth;
       };
 
+      // The stage stays pinned after the change of slide, for as long as the
+      // next section takes to rise over it (useFogRise).
+      const pinned = ScrollTrigger.create({
+        trigger: root,
+        start: "top top",
+        end: () => `+=${innerHeight * pin + fogRiseLength()}`,
+        pin: true,
+      });
+      const spacer = pinned.pin?.parentElement ?? root;
+
       gsap
         .timeline({
           defaults: { ease, duration: move },
           scrollTrigger: {
-            trigger: root,
+            trigger: spacer,
             start: "top top",
             end: `+=${pin * 100}%`,
-            pin: true,
             scrub: true,
             invalidateOnRefresh: true,
           },

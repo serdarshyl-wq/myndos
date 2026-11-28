@@ -115,3 +115,11 @@ export const SURROUNDINGS_SLIDES = [
     alt: "A Myndos villa at dusk, its windows and pool lit against the darkening hillside.",
   },
 ];
+
+// The fog band (components/ui/Clouds.tsx): the image's size, so the band keeps
+// its proportions at full width and the sections around it can know its height.
+export const CLOUD_BAND = { width: 1024, height: 572 };
+
+// Section 5, Why Myndos: a small label over one sentence (one entry per line).
+export const WHY_LABEL = "Why Myndos";
+export const WHY_LINES = ["Made to be lived in,", "not looked at."];
