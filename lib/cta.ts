@@ -9,7 +9,7 @@ export const CTA = {
     src: "/images/s2_rooftop.webp",
     alt: "An infinity pool at sunset, its still water level with the sea below, a hillside of olive trees and islands on the horizon.",
   },
-  title: "Viewings by appointment",
+  title: ["Viewings by", "appointment"], // one entry per line
   text: "Twenty-four villas on the hillside above Gümüşlük. Tell us when you would like to visit and we will show you around.",
   // The hero's link (WaveLink), larger; it goes where the hero's "Book a
   // viewing" does (lib/constants.ts: WHATSAPP_URL).
@@ -20,6 +20,9 @@ export const CTA = {
   duration: 1.4, // s
   ease: "power3.inOut",
   close: 1.4, // going back up runs the opening backwards, this many times faster
+  // The title's lines rise one after the other out from under their own rows
+  // while the window opens, starting this share of the way into it.
+  lines: { at: 0.4, duration: 0.9, stagger: 0.2, ease: "power3.out" },
   bottom: "10svh", // the title and the button column, from the bottom of the screen
   titleSize: 8, // vw
   textSize: 0.8, // vw, never under 0.875rem

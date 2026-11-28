@@ -1,9 +1,10 @@
-// Each dot moves this far towards the middle of the square on hover / focus.
+// Each dot moves this far towards the middle of the square on hover / focus:
+// of the 0.5rem gap between two dots, 0.2rem is left, so they never meet.
 const TOWARD = [
-  "group-hover:translate-x-[0.12rem] group-hover:translate-y-[0.12rem] group-focus-visible:translate-x-[0.12rem] group-focus-visible:translate-y-[0.12rem]",
-  "group-hover:-translate-x-[0.12rem] group-hover:translate-y-[0.12rem] group-focus-visible:-translate-x-[0.12rem] group-focus-visible:translate-y-[0.12rem]",
-  "group-hover:translate-x-[0.12rem] group-hover:-translate-y-[0.12rem] group-focus-visible:translate-x-[0.12rem] group-focus-visible:-translate-y-[0.12rem]",
-  "group-hover:-translate-x-[0.12rem] group-hover:-translate-y-[0.12rem] group-focus-visible:-translate-x-[0.12rem] group-focus-visible:-translate-y-[0.12rem]",
+  "group-hover:translate-x-[0.15rem] group-hover:translate-y-[0.15rem] group-focus-visible:translate-x-[0.15rem] group-focus-visible:translate-y-[0.15rem]",
+  "group-hover:-translate-x-[0.15rem] group-hover:translate-y-[0.15rem] group-focus-visible:-translate-x-[0.15rem] group-focus-visible:translate-y-[0.15rem]",
+  "group-hover:translate-x-[0.15rem] group-hover:-translate-y-[0.15rem] group-focus-visible:translate-x-[0.15rem] group-focus-visible:-translate-y-[0.15rem]",
+  "group-hover:-translate-x-[0.15rem] group-hover:-translate-y-[0.15rem] group-focus-visible:-translate-x-[0.15rem] group-focus-visible:-translate-y-[0.15rem]",
 ];
 const EASE = "duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]";
 
@@ -18,7 +19,7 @@ export default function MenuButton() {
       aria-label="Menu"
       className="group relative flex size-8 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone"
     >
-      <span aria-hidden className="grid grid-cols-2 gap-[0.3rem]">
+      <span aria-hidden className="grid grid-cols-2 gap-[0.5rem]">
         {TOWARD.map((toward) => (
           <span key={toward} className={`size-[0.3rem] rounded-full bg-current transition-transform ${EASE} ${toward}`} />
         ))}

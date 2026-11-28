@@ -33,7 +33,7 @@ export default function Header() {
         {LOGO_TEXT}
       </Link>
       <MenuButton />
-      <PillButton label={HEADER.cta} href={WHATSAPP_URL} className="relative justify-self-end" />
+      <PillButton label={HEADER.cta} href={WHATSAPP_URL} hover="clear" className="relative justify-self-end" />
     </header>
   );
 }

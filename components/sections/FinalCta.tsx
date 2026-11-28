@@ -51,7 +51,17 @@ export default function FinalCta() {
                 className="font-satoshi leading-[0.9] font-medium tracking-[-0.04em] text-bone [text-box:trim-end_cap_alphabetic]"
                 style={{ fontSize: `${titleSize}vw`, textShadow: HERO_TITLE_SHADOW }}
               >
-                {title}
+                {/* Each line is clipped at its row, with room above and below for
+                    the glyphs, and starts hidden two rows down (useCtaOpen). No
+                    padding on the rows, so the baseline trim still reaches the
+                    last line. */}
+                {title.map((line) => (
+                  <span key={line} className="block [clip-path:inset(-0.5em_-0.1em_-0.3em)]">
+                    <span data-cta="line" className="block motion-safe:[transform:translateY(200%)]">
+                      {line}
+                    </span>
+                  </span>
+                ))}
               </h2>
               <div className="max-w-md md:w-(--cta-col) md:max-w-none">
                 <p

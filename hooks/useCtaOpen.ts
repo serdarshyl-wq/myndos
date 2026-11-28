@@ -9,19 +9,27 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // Final CTA: once the section fills `openAt` of the screen, the window opens
 // to the full screen over its own seconds (only --cta-open is tweened;
 // globals.css turns it into the window's and the picture's transforms); it
-// closes again when the scroll goes back up past that point.
-// Reduced motion: none of it; the window stands open (globals.css).
+// closes again when the scroll goes back up past that point. The title's
+// lines rise one after the other while it opens, and sink back with it.
+// Reduced motion: none of it; the window stands open (globals.css) and the
+// title stands.
 export function useCtaOpen(stage: RefObject<HTMLElement | null>, reduced: boolean) {
   useGSAP(
     () => {
       const root = stage.current;
       if (reduced || !root) return;
-      const { openAt, duration, ease, close } = CTA;
-      const open = gsap.fromTo(
-        root.querySelector('[data-cta="frame"]'),
-        { "--cta-open": 0 },
-        { "--cta-open": 1, duration, ease, paused: true },
-      );
+      const { openAt, duration, ease, close, lines } = CTA;
+      const open = gsap
+        .timeline({ paused: true })
+        .fromTo(root.querySelector('[data-cta="frame"]'), { "--cta-open": 0 }, { "--cta-open": 1, duration, ease }, 0)
+        // y: 0 drops the server's translateY(200%), which GSAP would read as
+        // an offset of its own.
+        .fromTo(
+          root.querySelectorAll('[data-cta="line"]'),
+          { y: 0, yPercent: 200 },
+          { yPercent: 0, duration: lines.duration, ease: lines.ease, stagger: lines.stagger },
+          duration * lines.at,
+        );
       ScrollTrigger.create({
         trigger: root,
         start: `top ${(1 - openAt) * 100}%`,

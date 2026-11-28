@@ -8,7 +8,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 // The header waits above the screen. The first scroll brings it down while the
 // hero's large logo shrinks and flies into the header logo's place, where the
-// header's own logo takes over; back at the very top it all runs backwards.
+// header's own logo takes over. On the way back up it all runs backwards
+// once the scroll comes within HEADER.backAt of the top.
 // It plays in time, not with the scroll. Without a hero logo (another page)
 // the header simply stands. Reduced motion: none of it; the header stands.
 export function useHeaderEnter(header: RefObject<HTMLElement | null>, reduced: boolean) {
@@ -23,7 +24,7 @@ export function useHeaderEnter(header: RefObject<HTMLElement | null>, reduced: b
         gsap.set(slot, { autoAlpha: 1 });
         return;
       }
-      const { duration, ease } = HEADER;
+      const { duration, ease, backAt } = HEADER;
       // Measured from the logo at rest; the slot sits in the header, which is
       // fixed at the top, so its offsets are its place on the screen.
       const from = () => heroLogo.getBoundingClientRect();
@@ -50,15 +51,21 @@ export function useHeaderEnter(header: RefObject<HTMLElement | null>, reduced: b
         .set(heroLogo, { autoAlpha: 0 })
         .set(slot, { autoAlpha: 1 }, "<");
 
+      const show = () => {
+        // A fresh flight from wherever the logo now rests.
+        if (enter.progress() === 0) enter.invalidate();
+        enter.play();
+      };
+      const hide = () => enter.reverse();
+
+      ScrollTrigger.create({ start: 1, end: "max", onEnter: show, onLeaveBack: hide });
+      // Back up near the top it goes without waiting for the very top; and if
+      // the scroll turns down again before reaching it, it comes back.
       ScrollTrigger.create({
-        start: 1,
+        start: () => backAt * innerHeight,
         end: "max",
-        onEnter: () => {
-          // A fresh flight from wherever the logo now rests.
-          if (enter.progress() === 0) enter.invalidate();
-          enter.play();
-        },
-        onLeaveBack: () => enter.reverse(),
+        onEnter: show,
+        onLeaveBack: hide,
       });
     },
     { dependencies: [reduced], revertOnUpdate: true },
