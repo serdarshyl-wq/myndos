@@ -23,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: INTRO_SKIP_SCRIPT }} />
         <noscript>
           <style>
-            {"[data-intro-root]{display:none}[data-hero-logo],[data-header-logo]{visibility:visible!important}header{transform:none!important}[data-enter]{transform:none!important}[data-story=part2]{position:relative!important;height:40vw}[data-story=slot] img{display:block!important}"}
+            {"[data-intro-root]{display:none}[data-hero-logo],[data-header-logo],[data-fog-hold]{visibility:visible!important}header{transform:none!important}[data-enter]{transform:none!important}[data-story=part2]{position:relative!important;height:40vw}[data-story=slot] img{display:block!important}"}
           </style>
         </noscript>
       </head>

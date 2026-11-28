@@ -95,6 +95,14 @@ html[data-intro="skip"] [data-intro-root] {
   opacity: calc(1 - var(--tour-hero-out, 0));
 }
 
+/* A rising section's content waits unseen until useFogRise first places it
+   (components/ui/FogRise.tsx). Reduced motion: nothing rises, nothing waits. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-fog-hold] {
+    visibility: hidden;
+  }
+}
+
 /* The menu is open (lib/menu.ts): the page behind it does not scroll. */
 html[data-menu-open] {
   overflow: hidden;

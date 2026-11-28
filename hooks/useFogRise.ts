@@ -56,6 +56,8 @@ export function useFogRise(content: RefObject<HTMLElement | null>, reduced: bool
       ScrollTrigger.addEventListener("refreshInit", reset);
       ScrollTrigger.addEventListener("refresh", place);
       place();
+      // Placed: it may show now (FogRise).
+      el.removeAttribute("data-fog-hold");
 
       return () => {
         ScrollTrigger.removeEventListener("refreshInit", reset);
