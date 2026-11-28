@@ -123,3 +123,8 @@ export const CLOUD_BAND = { width: 1024, height: 572 };
 // Section 5, Why Myndos: a small label over one sentence (one entry per line).
 export const WHY_LABEL = "Why Myndos";
 export const WHY_LINES = ["Made to be lived in,", "not looked at."];
+
+// Section 5 part 2: over the harbour photograph, a small label and a title
+// (one entry per line).
+export const WHY_HARBOUR_LABEL = "Gümüşlük harbour";
+export const WHY_HARBOUR_LINES = ["Dinner where", "the boats come in."];

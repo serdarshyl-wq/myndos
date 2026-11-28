@@ -95,6 +95,20 @@ html[data-intro="skip"] [data-intro-root] {
   opacity: calc(1 - var(--tour-hero-out, 0));
 }
 
+/* Section 5 part 2 window. --why-open runs 0 -> 1 with the scroll
+   (useWhyWindow). The full-screen photograph is clipped to a centred square of
+   side --why-side, whose edges and radius move out to the screen's as it
+   opens; the picture itself never moves. */
+[data-why="window"] {
+  --why-open: 0;
+  --why-in: calc((1 - var(--why-open)) / 2);
+  clip-path: inset(
+    calc((100% - var(--why-side)) * var(--why-in))
+    calc((100% - var(--why-side)) * var(--why-in))
+    round calc(var(--why-radius) * 2 * var(--why-in))
+  );
+}
+
 /* The intro logo flies into this spot; the real one appears when it lands. */
 html:not([data-intro="skip"]) [data-hero-logo] {
   visibility: hidden;
