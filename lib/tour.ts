@@ -32,8 +32,8 @@ export const TOUR_TIMING = {
   // A stop with a room: the camera flies straight to the glass while the room
   // comes up in the window, stays inside while the picture is pushed into,
   // then backs out. Each of the three starts and ends gently (roomEase).
-  dive: 0.9,
-  room: 1.95,
+  dive: 0.6,
+  room: 1.3,
   back: 0.8,
   roomEase: "sine.inOut",
   // At the first stop, after its rest, the opening picture fades out over this
