@@ -10,6 +10,8 @@
   --color-foreground: var(--foreground);
   --color-bone: #ede6d6;
   --color-obsidian: #2a2725;
+  /* A step lighter than obsidian: a card on an obsidian ground (Section 4). */
+  --color-obsidian-raised: #35312e;
   --font-satoshi: var(--satoshi);
   --font-zodiak: var(--zodiak);
   --animate-scroll-cue: scroll-cue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;

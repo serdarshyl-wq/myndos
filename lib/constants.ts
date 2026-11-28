@@ -98,3 +98,20 @@ export const LOGO_INK_WIDTH = 4.1678;
 // Left side bearing (0.0781) is wider than the right (0.0299): shift left by half
 // the difference so the ink, not the advance box, is centred.
 export const LOGO_INK_SHIFT = -0.0241;
+
+// Section 4, Surroundings: two slides, each a title (one entry per line), a
+// short text and a photograph.
+export const SURROUNDINGS_SLIDES = [
+  {
+    title: ["Olive groves", "on every side,", "the sea below."],
+    text: "The villas sit in a working landscape of olive and pine, with wide gaps between neighbours and the coast a short walk downhill.",
+    image: "/images/hero-desktop.webp",
+    alt: "A Myndos villa on a hillside of olive trees and maquis above the sea, with islands on the horizon at golden hour.",
+  },
+  {
+    title: ["Quiet", "once the sun", "goes down."],
+    text: "No through road and no one overlooking: evenings belong to the terrace, the fire table and the sound of the sea.",
+    image: "/images/s2_luxury_villa.webp",
+    alt: "A Myndos villa at dusk, its windows and pool lit against the darkening hillside.",
+  },
+];
