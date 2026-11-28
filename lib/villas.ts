@@ -1,0 +1,52 @@
+import sitePlan from "@/lib/sitePlan.json";
+
+// The 24 villas: the one source the site plan, the cards and the detail panel
+// read. There is no price anywhere; where one is asked for, the site says
+// "Price on request".
+export type VillaStatus = "available" | "reserved" | "sold";
+
+export type Villa = {
+  id: number; // 1-24, as numbered on the site plan
+  row: number; // 1 = the lowest terrace, nearest the sea
+  plot: number; // m²
+  status: VillaStatus;
+};
+
+// Plot sizes in m², villa 1 first. Every plot is drawn 30 x 40 m in the
+// scene; these are the sales figures (HANDOFF: 1,050-1,480 m²), larger on the
+// lower terraces.
+const PLOTS = [
+  1420, 1380, 1460, 1350, 1480, 1400, 1440, 1370, // row 1
+  1260, 1300, 1220, 1340, 1280, 1240, 1310, 1230, // row 2
+  1120, 1080, 1160, 1050, 1190, 1100, 1140, 1070, // row 3
+];
+const SOLD = [4, 5, 12, 13];
+const RESERVED = [3, 6, 11, 14, 20, 21];
+
+export const VILLAS: Villa[] = sitePlan.plots.map(({ id, row }) => ({
+  id,
+  row,
+  plot: PLOTS[id - 1],
+  status: SOLD.includes(id) ? "sold" : RESERVED.includes(id) ? "reserved" : "available",
+}));
+
+export const STATUS_LABEL: Record<VillaStatus, string> = {
+  available: "Available",
+  reserved: "Reserved",
+  sold: "Sold",
+};
+
+export const PRICE_ON_REQUEST = "Price on request";
+
+export const villaNumber = (id: number) => String(id).padStart(2, "0");
+export const plotSize = (m2: number) => `${m2.toLocaleString("en-US")} m²`;
+
+// "Villa 7, 1,240 m², available": what a screen reader hears for a plot.
+export const villaLabel = ({ id, plot, status }: Villa) =>
+  `Villa ${id}, ${plotSize(plot)}, ${STATUS_LABEL[status].toLowerCase()}`;
+
+export const tally = () =>
+  VILLAS.reduce(
+    (count, { status }) => ({ ...count, [status]: count[status] + 1 }),
+    { available: 0, reserved: 0, sold: 0 } as Record<VillaStatus, number>,
+  );

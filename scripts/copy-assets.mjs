@@ -1,5 +1,6 @@
-// Copies the finished pipeline outputs the site serves into public/assets/ and
-// writes the tour manifest the 3D scene reads (lib/tourManifest.json).
+// Copies the finished pipeline outputs the site serves into public/ and writes
+// the manifests the pages read: the tour's (lib/tourManifest.json) and the
+// site plan's (lib/sitePlan.json, the Villas page).
 // The sources live outside this repo (../renders, ../web) and are never
 // changed here. Run again whenever they are re-exported:
 //   node scripts/copy-assets.mjs
@@ -47,11 +48,34 @@ const manifest = {
 };
 await writeFile(path.join(site, "lib/tourManifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
 
+// The site plan: the render's size and where each plot lies on it (0-1 from
+// the top left). The page shows the render only, without the 3D package.
+const plots = JSON.parse(await read("web/assets/plots.json"));
+const r4 = (v) => Math.round(v * 1e4) / 1e4;
+const sitePlan = {
+  render: { width: plots.render.width, height: plots.render.height },
+  plots: plots.plots.map((p) => ({
+    id: p.id,
+    row: p.row,
+    corners: p.corners.map((c) => c.map(r4)),
+    center: p.center.map(r4),
+    bbox: p.bbox.map(r4),
+  })),
+};
+await writeFile(path.join(site, "lib/sitePlan.json"), `${JSON.stringify(sitePlan, null, 2)}
+`);
+
 const GROUPS = [
   {
     from: "web/assets",
     to: "public/assets/tour",
     files: [...new Set(Object.values(tiers).flatMap((tier) => Object.values(tier)))],
+  },
+  {
+    // The site plan render.
+    from: "renders/siteplan",
+    to: "public/images/siteplan",
+    files: ["siteplan_day_1920.avif", "siteplan_day_1920.webp", "siteplan_day_3840.avif", "siteplan_day_3840.webp"],
   },
   {
     // KTX2Loader fetches its transcoder at run time.

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa Kaya Availability</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet luxury sales page for an Aegean villa development
+   IDEA   a developer's availability board: printed site plan beside a stack of plot cards
+   PICTURE terraced site plan above the bay, 24 plots coloured by status, linked to the cards
+   COLOUR whitewash ground, deep Aegean blue, olive for trees, sand for reserved, grey for sold
+   TYPE   Cormorant Garamond for numbers and titles + Inter for text
+   LAYOUT laptop: sticky plan left, two columns of cards right; phone: plan band, then one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1419);--ink:light-dark(#14222b,#e6edf0);--mute:light-dark(#5d6b73,#9aa9b1);--line:light-dark(#e2e6e8,#22313a);--panel:light-dark(#f4f6f6,#121d23);--sea:light-dark(#0e5a86,#5fb0dc);--sea2:light-dark(#cfe3ee,#123447);--land:light-dark(#eceeea,#1a262c);--olive:#7f8f4e;--sand:#c49a4a;--sold:light-dark(#b9c0c4,#3b4950)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font:600 24px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;margin-right:auto;text-decoration:none}
+nav a.l{font-size:14px;text-decoration:none;color:var(--mute);padding:6px 0}
+nav a.l.on{color:var(--ink);border-bottom:1px solid var(--ink)}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;max-width:1320px;margin:0 auto}
+h1{font:500 clamp(36px,5vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+.lead{margin:0;color:var(--mute);max-width:58ch}
+.tally{display:flex;gap:28px;flex-wrap:wrap;justify-content:flex-end}
+.tally div{font-size:14px;color:var(--mute)}
+.tally b{display:block;font:500 40px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:1320px;margin:0 auto;padding:0 max(5vw,16px) 18px}
+.chip{font:500 14px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.sort{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+select{font:16px Inter,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;max-width:1320px;margin:0 auto;padding:0 max(5vw,16px) 64px}
+.planbox{position:sticky;top:16px;align-self:start;background:var(--panel);border-radius:18px;padding:16px}
+.planbox svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);padding:10px 4px 2px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.plot{stroke:var(--bg);stroke-width:2;cursor:pointer;transition:filter .2s,opacity .2s}
+.plot.available{fill:var(--sea2)}
+.plot.reserved{fill:color-mix(in srgb,var(--sand) 35%,var(--land))}
+.plot.sold{fill:var(--land)}
+.plot.dim{opacity:.35}
+.plot.hot{fill:var(--sea);}
+.plot.hot+.num{fill:#fff}
+.num{font:600 11px Inter,sans-serif;fill:var(--ink);pointer-events:none;text-anchor:middle}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.card{position:relative;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s;animation:rise .5s both;text-align:left;font:inherit;color:inherit;width:100%}
+.card:hover,.card.hot{transform:translateY(-3px);border-color:var(--sea);box-shadow:0 10px 24px -16px color-mix(in srgb,var(--sea) 60%,transparent)}
+.card.sold{opacity:.55}
+.card.sold:hover{transform:none;border-color:var(--line);box-shadow:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.no{font:500 46px/.9 "Cormorant Garamond",Georgia,serif}
+.no small{display:block;font:500 12px Inter,sans-serif;color:var(--mute);margin-bottom:6px}
+.st{font-size:13px;font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.st i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.mini{display:block;width:100%;height:84px;margin:14px 0 10px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0;font-size:14px}
+.facts dt{color:var(--mute);font-size:12px}
+.facts dd{margin:0;font-weight:500;white-space:nowrap}
+.price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.price b{font:600 20px "Cormorant Garamond",Georgia,serif;white-space:nowrap}
+.price span{font-size:13px;color:var(--sea)}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
+.note{font-size:13px;color:var(--mute);max-width:1320px;margin:0 auto;padding:0 max(5vw,16px) 40px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+.scrim{position:fixed;inset:0;background:color-mix(in srgb,#000 40%,transparent);opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--bg);z-index:6;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.7,.2,1);overflow-y:auto;padding:24px max(24px,4vw) 40px;border-left:1px solid var(--line)}
+.open .scrim{opacity:1;pointer-events:auto}
+.open .drawer{transform:none}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.drawer h2{font:500 44px/1 "Cormorant Garamond",Georgia,serif;margin:8px 0 6px}
+.drawer h3{font:600 14px Inter,sans-serif;margin:26px 0 10px}
+.drawer p{color:var(--mute);margin:0}
+.fp{background:var(--panel);border-radius:14px;padding:10px}
+.fp svg{display:block;width:100%;height:auto}
+form{display:grid;gap:12px}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+input,textarea{font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.go{min-height:48px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:600 15px Inter,sans-serif;cursor:pointer}
+.ok{font-size:14px;color:var(--sea);min-height:20px}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}.planbox{position:static}.head{grid-template-columns:minmax(0,1fr)}.tally{justify-content:flex-start}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.sort{margin-left:0}nav{gap:4px 18px}}
+@media(prefers-reduced-motion:reduce){.card,.drawer,.scrim,.plot{animation:none;transition:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#">Villa Kaya</a>
+  <a class="l" href="#">Residence</a>
+  <a class="l on" href="#" aria-current="page">Villas</a>
+  <a class="l" href="#">Location</a>
+  <a class="l" href="#">Buying in Turkey</a>
+  <a class="l" href="#">Contact</a>
+</nav>
+
+<header class="band">
+  <div class="head">
+    <div>
+      <h1>Available villas</h1>
+      <p class="lead">Twenty-four villas of one design on a terraced hillside above Gündoğan Bay, Bodrum. Every home is identical inside; each plot differs in size, view and orientation.</p>
+    </div>
+    <div class="tally" id="tally"></div>
+  </div>
+</header>
+
+<div class="bar" role="toolbar" aria-label="Filters">
+  <button class="chip" data-f="all" aria-pressed="true">All villas</button>
+  <button class="chip" data-f="sea" aria-pressed="false">Sea view</button>
+  <button class="chip" data-f="avail" aria-pressed="false">Available only</button>
+  <label class="sort" for="sort">Sort
+    <select id="sort">
+      <option value="no">Villa number</option>
+      <option value="price">Price, low to high</option>
+      <option value="area">Plot size, large first</option>
+    </select>
+  </label>
+</div>
+
+<div class="main">
+  <aside class="planbox" aria-label="Site plan">
+    <svg id="plan" viewBox="0 0 600 640" role="img" aria-label="Site plan of 24 plots above the bay"></svg>
+    <div class="legend">
+      <span><i style="background:var(--sea2);border:1px solid var(--sea)"></i>Available</span>
+      <span><i style="background:color-mix(in srgb,var(--sand) 35%,var(--land));border:1px solid var(--sand)"></i>Reserved</span>
+      <span><i style="background:var(--land);border:1px solid var(--sold)"></i>Sold</span>
+    </div>
+  </aside>
+  <section class="grid" id="grid" aria-live="polite"></section>
+</div>
+<p class="note">Sample project and data, made for a portfolio demo. Prices in euros, plot sizes in square metres.</p>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Villa details">
+  <button class="x" id="close" aria-label="Close">×</button>
+  <div id="dbody"></div>
+</aside>
+
+<script>
+{
+const SEA_Y=548,ROWS=[{bot:520,h:96,view:'Sea view',base:1550000},{bot:404,h:96,view:'Sea view',base:1350000},{bot:288,h:96,view:'Garden view',base:1150000}];
+const SOLD=[2,3,6,9,12,19],RES=[5,11,17,22];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const bow=x=>26*Math.sin((x-36)/528*Math.PI);
+const V=[];
+ROWS.forEach((r,ri)=>{for(let i=0;i<8;i++){
+  const n=ri*8+i+1,x0=36+i*66,x1=x0+64,top=r.bot-r.h;
+  const pts=[[x0,top+bow(x0)],[x1,top+bow(x1)],[x1,r.bot+bow(x1)],[x0,r.bot+bow(x0)]];
+  const area=Math.round((ri===0?1250:ri===1?1150:1080)+rnd()*230);
+  const ori=i<3?'South-west':i>4?'South-east':'South';
+  const status=SOLD.includes(n)?'sold':RES.includes(n)?'reserved':'available';
+  const price=Math.round((r.base+(area-1150)*420)/5000)*5000;
+  V.push({n,pts,area,ori,view:r.view,status,price,level:['Lower terrace','Middle terrace','Upper terrace'][ri]});
+}});
+
+const fmt=p=>'€'+p.toLocaleString('en-US');
+const pad=n=>String(n).padStart(2,'0');
+const label={available:'Available',reserved:'Reserved',sold:'Sold'};
+const dot={available:'var(--sea)',reserved:'var(--sand)',sold:'var(--sold)'};
+const poly=p=>p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ');
+const centre=p=>[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1]+p[2][1]+p[3][1])/4];
+const house=(p)=>{const[c,y]=centre(p);return `<rect x="${c-17}" y="${y-24}" width="34" height="22" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.2"/><rect x="${c-13}" y="${y+6}" width="26" height="8" rx="2" fill="var(--sea)" opacity=".75"/>`};
+
+/* site plan */
+const plan=document.getElementById('plan');
+let trees='';seed=11;
+for(let k=0;k<46;k++){const x=20+rnd()*560,y=40+rnd()*130;trees+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(5+rnd()*5).toFixed(1)}" fill="var(--olive)" opacity="${(.45+rnd()*.4).toFixed(2)}"/>`}
+const road=(y)=>`<path d="M20 ${y+bow(20)} ${Array.from({length:12},(_,j)=>{const x=20+j*51;return `L${x} ${(y+bow(x)).toFixed(1)}`}).join(' ')}" fill="none" stroke="var(--bg)" stroke-width="9" stroke-linecap="round"/>`;
+plan.innerHTML=`
+<rect width="600" height="640" fill="var(--land)"/>
+${trees}
+${road(ROWS[0].bot-ROWS[0].h-6)}${road(ROWS[1].bot-ROWS[1].h-6)}
+<path d="M0 ${SEA_Y} C150 ${SEA_Y+40} 450 ${SEA_Y+40} 600 ${SEA_Y-6} L600 640 L0 640Z" fill="var(--sea)" opacity=".85"/>
+<path d="M60 600 q30 -8 60 0 M260 612 q30 -8 60 0 M460 596 q30 -8 60 0" stroke="#fff" stroke-opacity=".5" fill="none" stroke-width="1.5"/>
+<text x="300" y="620" text-anchor="middle" font-family="Inter" font-size="13" fill="#fff" fill-opacity=".9">Gündoğan Bay</text>
+<g transform="translate(560 40)"><path d="M0 -14 L6 6 L0 2 L-6 6Z" fill="var(--ink)"/><text y="22" text-anchor="middle" font-family="Inter" font-size="11" fill="var(--ink)">N</text></g>
+${V.map(v=>`<polygon class="plot ${v.status}" id="p${v.n}" data-n="${v.n}" points="${poly(v.pts)}"><title>Villa ${pad(v.n)}, ${label[v.status]}</title></polygon><text class="num" x="${centre(v.pts)[0]}" y="${v.pts[3][1]-6}">${pad(v.n)}</text>${house(v.pts)}`).join('')}
+`;
+plan.querySelectorAll('rect[rx="2"]').forEach(r=>r.style.pointerEvents='none');
+
+/* mini plot per card */
+const mini=v=>{const xs=v.pts.map(p=>p[0]),ys=v.pts.map(p=>p[1]);const x=Math.min(...xs)-8,y=Math.min(...ys)-8,w=Math.max(...xs)-x+8,h=Math.max(...ys)-y+26;
+ const[c]=centre(v.pts),b=Math.max(...ys);
+ return `<svg class="mini" viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><polygon points="${poly(v.pts)}" fill="${v.status==='sold'?'var(--land)':'var(--sea2)'}" stroke="var(--ink)" stroke-width=".8" stroke-dasharray="3 2"/>${house(v.pts)}<path d="M${c} ${b+5} v9 m-4 -4 l4 4 l4 -4" stroke="var(--sea)" fill="none" stroke-width="1.4"/><text x="${c+8}" y="${b+15}" font-family="Inter" font-size="8" fill="var(--sea)">sea</text></svg>`};
+
+/* state */
+let filter='all',sort='no';
+const grid=document.getElementById('grid');
+const list=()=>{let a=V.filter(v=>filter==='sea'?v.view==='Sea view':filter==='avail'?v.status==='available':true);
+ if(sort==='price')a=a.slice().sort((p,q)=>(p.status==='sold')-(q.status==='sold')||p.price-q.price);
+ if(sort==='area')a=a.slice().sort((p,q)=>q.area-p.area);return a};
+const render=()=>{const a=list(),ids=new Set(a.map(v=>v.n));
+ grid.innerHTML=a.length?a.map((v,i)=>`<button class="card ${v.status}" data-n="${v.n}" style="animation-delay:${i*40}ms" ${v.status==='sold'?'aria-disabled="true"':''}>
+  <div class="top"><div class="no"><small>Villa</small>${pad(v.n)}</div><span class="st"><i style="background:${dot[v.status]}"></i>${label[v.status]}</span></div>
+  ${mini(v)}
+  <dl class="facts"><div><dt>Plot</dt><dd>${v.area.toLocaleString('en-US')} m²</dd></div><div><dt>View</dt><dd>${v.view}</dd></div><div><dt>Facing</dt><dd>${v.ori}</dd></div><div><dt>Terrace</dt><dd>${v.level.split(' ')[0]}</dd></div></dl>
+  <div class="price"><b>${v.status==='sold'?'Sold':v.status==='reserved'?'Reserved':fmt(v.price)}</b>${v.status==='sold'?'':'<span>Details →</span>'}</div>
+ </button>`).join(''):'<p class="empty">No villas match these filters. Try “All villas”.</p>';
+ V.forEach(v=>document.getElementById('p'+v.n).classList.toggle('dim',!ids.has(v.n)));
+};
+const t={available:0,reserved:0,sold:0};V.forEach(v=>t[v.status]++);
+document.getElementById('tally').innerHTML=`<div><b>${t.available}</b>available</div><div><b>${t.reserved}</b>reserved</div><div><b>${t.sold}</b>sold</div>`;
+
+/* hover link between plan and cards */
+const hot=(n,on)=>{document.getElementById('p'+n)?.classList.toggle('hot',on);grid.querySelector(`.card[data-n="${n}"]`)?.classList.toggle('hot',on)};
+grid.addEventListener('mouseover',e=>{const c=e.target.closest('.card');if(c)hot(c.dataset.n,true)});
+grid.addEventListener('mouseout',e=>{const c=e.target.closest('.card');if(c)hot(c.dataset.n,false)});
+plan.addEventListener('mouseover',e=>{const p=e.target.closest('.plot');if(p)hot(p.dataset.n,true)});
+plan.addEventListener('mouseout',e=>{const p=e.target.closest('.plot');if(p)hot(p.dataset.n,false)});
+
+/* drawer */
+const floor=`<svg viewBox="0 0 320 210" role="img" aria-label="Ground floor plan"><g font-family="Inter" font-size="12" fill="var(--ink)">
+<rect x="10" y="10" width="300" height="150" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<line x1="170" y1="10" x2="170" y2="160" stroke="var(--ink)"/><line x1="230" y1="10" x2="230" y2="160" stroke="var(--ink)"/><line x1="230" y1="85" x2="310" y2="85" stroke="var(--ink)"/><line x1="170" y1="100" x2="230" y2="100" stroke="var(--ink)"/>
+<text x="90" y="90" text-anchor="middle">Living · 62 m²</text><text x="200" y="60" text-anchor="middle">Kitchen</text><text x="200" y="135" text-anchor="middle">WC</text><text x="270" y="52" text-anchor="middle">Bed 1</text><text x="270" y="127" text-anchor="middle">Bed 2</text>
+<rect x="10" y="168" width="200" height="32" rx="3" fill="var(--sea)" opacity=".75"/><text x="110" y="189" text-anchor="middle" fill="#fff">Infinity pool · 12 m</text>
+<text x="262" y="189" text-anchor="middle" fill="var(--mute)">Terrace</text></g></svg>`;
+const body=document.getElementById('dbody'),root=document.documentElement,drawer=document.getElementById('drawer');
+const open=n=>{const v=V.find(x=>x.n==n);if(!v||v.status==='sold')return;
+ body.innerHTML=`<p style="font-size:13px">${v.level} · ${v.view}</p><h2>Villa ${pad(v.n)}</h2>
+ <span class="st"><i style="background:${dot[v.status]}"></i>${label[v.status]}${v.status==='reserved'?' · join the waiting list':''}</span>
+ ${mini(v)}
+ <dl class="facts"><div><dt>Plot</dt><dd>${v.area.toLocaleString('en-US')} m²</dd></div><div><dt>Built area</dt><dd>284 m²</dd></div><div><dt>Bedrooms</dt><dd>4, all en suite</dd></div><div><dt>Facing</dt><dd>${v.ori}</dd></div><div><dt>Pool</dt><dd>12 m infinity</dd></div><div><dt>Price</dt><dd>${v.status==='reserved'?'On request':fmt(v.price)}</dd></div></dl>
+ <h3>Ground floor plan</h3><div class="fp">${floor}</div>
+ <h3>The view</h3><p>${v.view==='Sea view'?'Open views over Gündoğan Bay from the terrace and every bedroom; sunsets over the water from the pool.':'Garden views over olive groves and the hillside, with glimpses of the bay from the upper floor.'}</p>
+ <h3>Request this villa</h3>
+ <form id="req"><label>Villa<input id="f-villa" value="Villa ${pad(v.n)}" readonly></label><label>Full name<input id="f-name" required autocomplete="name"></label><label>Email<input id="f-mail" type="email" required autocomplete="email"></label><label>Message<textarea id="f-msg" rows="3">I'd like a private viewing, in person or by video call.</textarea></label><button class="go" type="submit">Request a private viewing</button><p class="ok" id="ok"></p></form>`;
+ root.classList.add('open');drawer.setAttribute('aria-hidden','false');document.getElementById('close').focus();
+ document.getElementById('req').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Request noted. This is a demo, so nothing was sent.'});
+};
+const close=()=>{root.classList.remove('open');drawer.setAttribute('aria-hidden','true')};
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.n)});
+plan.addEventListener('click',e=>{const p=e.target.closest('.plot');if(p)open(p.dataset.n)});
+document.getElementById('close').addEventListener('click',close);
+document.getElementById('scrim').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+/* filters */
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+document.getElementById('sort').addEventListener('change',e=>{sort=e.target.value;render()});
+render();
+}
+</script>
+</body>
+</html>
