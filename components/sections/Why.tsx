@@ -19,7 +19,7 @@ export default function Why() {
   return (
     <section
       aria-labelledby="why-heading"
-      className="relative z-40 motion-safe:mt-(--why-overlap)"
+      className="pointer-events-none relative z-40 motion-safe:mt-(--why-overlap)"
       style={{ "--why-overlap": FOG_PULL_FULL } as CSSProperties}
     >
       <FogRise>

@@ -30,7 +30,7 @@ export default function About() {
   return (
     <section
       aria-labelledby="about-heading"
-      className="relative z-30 motion-safe:mt-(--about-pull)"
+      className="pointer-events-none relative z-30 motion-safe:mt-(--about-pull)"
       style={{ "--about-pull": fogPullLead() } as CSSProperties}
     >
       <FogRise>
