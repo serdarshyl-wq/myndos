@@ -109,6 +109,26 @@ html[data-intro="skip"] [data-intro-root] {
   );
 }
 
+/* Final CTA window, as Section 3's: --cta-open runs 0 -> 1 (useCtaOpen). The
+   frame is a full-screen box scaled down to --cta-scale; the media inside is
+   scaled by the inverse, so the picture stays put while the window opens. The
+   radius is divided by the scale to show at its real size.
+   Reduced motion: open from the start. */
+[data-cta="frame"] {
+  --cta-open: 0;
+  --cta-window: calc(var(--cta-scale) + (1 - var(--cta-scale)) * var(--cta-open));
+  transform: scale(var(--cta-window));
+  border-radius: calc(var(--cta-radius) * (1 - var(--cta-open)) / var(--cta-window));
+}
+[data-cta="media"] {
+  transform: scale(calc(1 / var(--cta-window)));
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-cta="frame"] {
+    --cta-open: 1;
+  }
+}
+
 /* The intro logo flies into this spot; the real one appears when it lands. */
 html:not([data-intro="skip"]) [data-hero-logo] {
   visibility: hidden;

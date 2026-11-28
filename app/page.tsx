@@ -1,4 +1,5 @@
 import About from "@/components/sections/About";
+import FinalCta from "@/components/sections/FinalCta";
 import IntroHero from "@/components/sections/IntroHero";
 import Surroundings from "@/components/sections/Surroundings";
 import TourSection from "@/components/sections/TourSection";
@@ -12,6 +13,7 @@ export default function Home() {
       <TourSection />
       <Surroundings />
       <Why />
+      <FinalCta />
     </main>
   );
 }
