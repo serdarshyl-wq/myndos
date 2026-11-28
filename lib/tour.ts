@@ -77,8 +77,9 @@ export const TOUR_PATH: TourStop[] = [
     room: room("bedroom", { width: 3.8, height: 3, centre: 5.1 }),
   },
   { camera: "cam_rooftop", room: room("s3-rooftop") },
-  // Closing: out over the pool and round to the whole villa.
-  { camera: "cam_review_front_left" },
+  // Closing: out over the pool and round to the whole villa, then into its
+  // photograph, where the tour ends: nothing follows, so the camera stays in.
+  { camera: "cam_review_front_left", room: room("s3-final") },
 ];
 
 // When each stop happens, in screens of scroll from the start of the pin.
@@ -91,16 +92,20 @@ export const TOUR_PATH: TourStop[] = [
 export function tourSchedule() {
   const { hold, leg, dive, room, back, heroOut } = TOUR_TIMING;
   let at = TOUR_INTRO.grow;
+  const last = TOUR_PATH.length - 1;
   const stops = TOUR_PATH.map((stop, i) => {
     const arrive = at;
     const inside = arrive + dive;
     const out = inside + room;
-    // The first stop waits for the opening picture to fade out.
-    const depart = stop.room ? out + back : arrive + hold + (i === 0 ? heroOut : 0);
+    // The first stop waits for the opening picture to fade out; the last one
+    // does not back out of its room.
+    const depart = stop.room
+      ? out + (i === last ? 0 : back)
+      : arrive + hold + (i === 0 ? heroOut : 0);
     const text = stop.room
       ? { open: inside, close: out }
       : { open: arrive + TOUR_TEXT.settle - TOUR_TEXT.in, close: depart };
-    at = depart + (i < TOUR_PATH.length - 1 ? leg : 0);
+    at = depart + (i < last ? leg : 0);
     return { arrive, inside, out, depart, text };
   });
   return { stops, end: at };

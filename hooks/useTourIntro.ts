@@ -64,10 +64,14 @@ export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: bool
         if (TOUR_PATH[i].room) {
           timeline
             .to(view, { dive: 1, ease: roomEase, duration: dive }, arrive)
-            .to(view, { room: 1, ease: roomEase, duration: room }, inside)
-            // Out again: the push unwinds as the camera backs away.
-            .to(view, { room: 0, ease: roomEase, duration: back }, out)
-            .to(view, { dive: 0, ease: roomEase, duration: back }, out);
+            .to(view, { room: 1, ease: roomEase, duration: room }, inside);
+          // Out again (not at the last stop, where the tour ends inside): the
+          // push unwinds as the camera backs away.
+          if (i < last) {
+            timeline
+              .to(view, { room: 0, ease: roomEase, duration: back }, out)
+              .to(view, { dive: 0, ease: roomEase, duration: back }, out);
+          }
         }
         if (i < last) {
           timeline.to(view, { travel: i + 1, ease: travelEase, duration: leg }, depart);
