@@ -16,6 +16,29 @@ export default function SmoothScrollProvider({
   children: ReactNode;
 }) {
   const reducedMotion = useReducedMotion();
+  // The header and the footer stay from page to page, and their scroll
+  // triggers are measured on the page they were made on: on another page the
+  // footer's curtain would keep the old height (from the long home page it
+  // never opens). Whenever the page's height changes (another page shown,
+  // the one before hidden, its pins taken down), measure them all again,
+  // once the change has settled (next frame).
+  useEffect(() => {
+    let height = document.body.scrollHeight;
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (document.body.scrollHeight === height) return;
+        ScrollTrigger.refresh();
+        height = document.body.scrollHeight;
+      });
+    });
+    observer.observe(document.body);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     // Every load starts at the top; ScrollTrigger must not restore either.
