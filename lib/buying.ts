@@ -38,22 +38,22 @@ export const STEPS = [
   },
 ];
 
-// Only the 4% is a number (it rolls into place, CountUp); the other values
-// are words.
-export const COSTS: { label: string; value: string; note?: string }[] = [
-  { label: "Title deed fee", value: "4%", note: "Of the declared value, legally 2% buyer and 2% seller" },
-  { label: "Valuation report", value: "fixed fee", note: "Paid to the appraiser" },
+// The one cost that is a figure (it rolls into place, CountUp), set as the
+// residency thresholds are; the others are lines.
+export const DEED_FEE = {
+  value: "4%",
+  label: "Title deed fee",
+  text: "Of the declared value, legally 2% buyer and 2% seller.",
+};
+
+export const COSTS = [
+  { label: "Valuation report", text: "A fixed fee paid to the licensed appraiser." },
   {
     label: "VAT on new builds",
-    value: "varies",
-    note: "Non-resident buyers may qualify for an exemption under conditions; the rules changed in 2026, so confirm the current scope with your lawyer",
+    text: "Non-resident buyers may qualify for an exemption under conditions. The rules changed in 2026, so confirm the current scope with your lawyer.",
   },
-  {
-    label: "Annual property tax",
-    value: "low",
-    note: "A small percentage of the official value, paid in two instalments",
-  },
-  { label: "Lawyer, translator and notary", value: "fees" },
+  { label: "Annual property tax", text: "A small percentage of the official value, paid in two instalments." },
+  { label: "Lawyer, translator and notary", text: "Professional fees; ask for written quotes before you start." },
 ];
 
 export const THRESHOLDS = [
