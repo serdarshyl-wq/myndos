@@ -5,7 +5,6 @@ import map from "@/lib/locationMap.json";
 
 // Lines keep their width at any size of the map.
 const LINE = { vectorEffect: "non-scaling-stroke" } as const;
-const [, , width, height] = map.viewBox.split(" ").map(Number);
 const LABEL = "font-satoshi text-xs font-medium tracking-[0.2em] uppercase";
 // A thin ring of the page's bone behind the letters, so a name reads where it
 // crosses the coast.
@@ -34,8 +33,10 @@ const spot = ({ x, y }: { x: number; y: number }) => ({ left: `${x * 100}%`, top
 // north up, fading out towards the edges. The villas, Bodrum and the airport
 // as dots with their names, the sea and Kos named faintly (in HTML, so the
 // names keep their size). From Gümüşlük two arcs, dashed, symbolic of the
-// way to Bodrum and to the airport; each is seen through a mask drawn along
-// it (useRouteDraw), which the server draws whole. Described by the
+// way to Bodrum and to the airport, each in a layer of its own over the map:
+// both run left to right, so useRouteDraw draws one by opening its layer
+// from Gümüşlük rightwards (data-from / data-to: where the arc starts and
+// ends, shares of the width). The server draws them whole. Described by the
 // distances beside it: hidden from screen readers.
 export default function RouteMap() {
   const routes = Object.entries(map.routes);
@@ -44,35 +45,21 @@ export default function RouteMap() {
     <figure className="mx-auto w-full" style={{ maxWidth: `calc((100svh - 10rem) * ${map.aspect})` }}>
       <div className="relative [content-visibility:auto]" style={{ aspectRatio: map.aspect }}>
         <svg viewBox={map.viewBox} aria-hidden className="block h-auto w-full" style={FADE}>
-          <defs>
-            {routes.map(([id, d]) => (
-              <mask key={id} id={`route-${id}`} maskUnits="userSpaceOnUse" x={0} y={0} width={width} height={height}>
-                <path
-                  d={d}
-                  data-route-draw
-                  pathLength={1}
-                  fill="none"
-                  stroke="white"
-                  strokeWidth={2}
-                  strokeDasharray="1 1"
-                  strokeDashoffset={0}
-                />
-              </mask>
-            ))}
-          </defs>
           <path d={map.land} className="fill-obsidian/[0.07] stroke-obsidian/55" strokeWidth={0.75} {...LINE} />
-          {routes.map(([id, d]) => (
-            <path
-              key={id}
-              d={d}
-              mask={`url(#route-${id})`}
-              className="fill-none stroke-obsidian"
-              strokeWidth={1.25}
-              strokeDasharray="4 4"
-              {...LINE}
-            />
-          ))}
         </svg>
+        {routes.map(([id, d]) => (
+          <svg
+            key={id}
+            viewBox={map.viewBox}
+            aria-hidden
+            data-route
+            data-from={map.places.gumusluk.x}
+            data-to={map.places[id as keyof typeof map.places].x}
+            className="absolute inset-0 size-full"
+          >
+            <path d={d} className="fill-none stroke-obsidian" strokeWidth={1.25} strokeDasharray="4 4" {...LINE} />
+          </svg>
+        ))}
         {MAP_AREAS.map(({ id, name }) => (
           <span
             key={id}
