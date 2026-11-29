@@ -15,8 +15,9 @@ import { HEADER } from "@/lib/header";
 // The site header (lib/header.ts). Bone, set in difference against whatever
 // passes under it, so it reads on photographs and on bone alike. On the home
 // page it waits above the screen until the first scroll (useHeaderEnter);
-// with reduced motion it stands from the start. Over the final CTA its button
-// steps aside (useHeaderCta). Its menu button opens the menu panel, which
+// with reduced motion it stands from the start. Over a closing section with a
+// "Book a viewing" of its own, on any page, its button steps aside
+// (useHeaderCta). Its menu button opens the menu panel, which
 // lies under the header (MenuPanel, useMenuOpen).
 export default function Header() {
   const header = useRef<HTMLElement>(null);

@@ -12,8 +12,9 @@ export const HEADER = {
   // On the way back up it starts running backwards this far from the top, in
   // screen heights: the smooth scroll takes a while over its last few pixels.
   backAt: 0.25,
-  // While the final CTA fills the screen, which has a button of its own, the
+  // While a closing section with a "Book a viewing" of its own is on the
+  // screen (the final CTA, the Architecture close: [data-own-cta]), the
   // header's button slides up out of sight; leaving it either way, it comes
-  // back down.
+  // back down (useHeaderCta).
   ctaSlide: 0.6, // s
 };
