@@ -4,8 +4,10 @@ import { BUYING_TEXT, COSTS } from "@/lib/buying";
 const LABEL = "font-satoshi text-xs font-medium tracking-[0.2em] text-obsidian/60 uppercase";
 
 // Costs, set as the bearings of Architecture's Light and orientation are: each
-// cost's name at the left and at the right its figure (or word) with a line
-// under it; the 4% rolls into place (CountUp). The title at the left (5 of 12
+// cost's name at the left and at the right its line. Only a figure is set
+// large, above its line (the 4%, rolling into place: CountUp); where the cost
+// is a word, its line stands alone at the right, a size up (or the word, if it
+// has no line). The title at the left (5 of 12
 // columns), riding down with the scroll as far as the last cost, as the
 // process's. Narrow screens: the title above, and each cost's
 // name, figure and line one under the other, so the longer lines read from
@@ -25,10 +27,16 @@ export default function BuyingCosts() {
             >
               <dt className={LABEL}>{label}</dt>
               <dd className="md:max-w-[60%] md:text-right">
-                <span className="block font-zodiak text-3xl leading-none lg:text-[2.4vw]">
-                  {/\d/.test(value) ? <CountUp text={value} /> : value}
-                </span>
-                {note && <span className="mt-2 block font-satoshi text-sm">{note}</span>}
+                {/\d/.test(value) ? (
+                  <>
+                    <span className="block font-zodiak text-3xl leading-none lg:text-[2.4vw]">
+                      <CountUp text={value} />
+                    </span>
+                    {note && <span className="mt-2 block font-satoshi text-sm">{note}</span>}
+                  </>
+                ) : (
+                  <span className="block font-satoshi text-base">{note ?? value}</span>
+                )}
               </dd>
             </div>
           ))}
