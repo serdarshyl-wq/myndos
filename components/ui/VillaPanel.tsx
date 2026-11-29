@@ -155,11 +155,7 @@ export default function VillaPanel({
                   ? "Join the waitlist"
                   : "Book a viewing"}
               </h3>
-              <EnquiryForm
-                key={villa.id}
-                villa={villa.id}
-                kind={villa.status === "reserved" ? "waitlist" : "viewing"}
-              />
+              <EnquiryForm key={villa.id} villa={villa.id} />
             </div>
           )}
         </div>

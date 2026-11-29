@@ -1,7 +1,9 @@
+import Link from "next/link";
+
 type PillButtonProps = {
   label: string;
   onClick?: () => void;
-  href?: string; // an external link, opened in a new tab, instead of a button
+  href?: string; // a page of the site, instead of a button
   hover?: "fill" | "clear"; // what rises on hover: obsidian, or no background at all
   className?: string; // placement and visibility
   attrs?: Record<`data-${string}`, string>;
@@ -62,9 +64,9 @@ export default function PillButton({ label, onClick, href, hover = "fill", class
   const face = <PillFace label={label} clear={hover === "clear"} className="px-6 py-3" />;
 
   return href ? (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={style} {...attrs}>
+    <Link href={href} className={style} {...attrs}>
       {face}
-    </a>
+    </Link>
   ) : (
     <button type="button" onClick={onClick} className={style} {...attrs}>
       {face}

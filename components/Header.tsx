@@ -9,7 +9,7 @@ import { useHeaderCta } from "@/hooks/useHeaderCta";
 import { useHeaderEnter } from "@/hooks/useHeaderEnter";
 import { useMenuOpen } from "@/hooks/useMenuOpen";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { LOGO_TEXT, WHATSAPP_URL } from "@/lib/constants";
+import { CONTACT_HREF, LOGO_TEXT } from "@/lib/constants";
 import { HEADER } from "@/lib/header";
 
 // The site header (lib/header.ts). Bone, set in difference against whatever
@@ -63,7 +63,7 @@ export default function Header() {
         <MenuButton open={open} onToggle={toggle} />
         <PillButton
           label={HEADER.cta}
-          href={WHATSAPP_URL}
+          href={CONTACT_HREF}
           hover="clear"
           attrs={{ "data-header-cta": "" }}
           className="relative justify-self-end"

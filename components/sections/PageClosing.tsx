@@ -1,5 +1,5 @@
 import WaveLink from "@/components/ui/WaveLink";
-import { VILLAS_HREF, WHATSAPP_URL } from "@/lib/constants";
+import { CONTACT_HREF, VILLAS_HREF } from "@/lib/constants";
 import { CLOSING_LINKS } from "@/lib/page";
 
 // The Final CTA's links (WaveLink at the same size, with wide capitals), in
@@ -23,7 +23,7 @@ export default function PageClosing({ text }: { text: string }) {
           <WaveLink href={VILLAS_HREF} label={CLOSING_LINKS.villas} className={LINK} />
           {/* While this is on the screen the header's own steps aside. */}
           <div data-own-cta-link>
-            <WaveLink href={WHATSAPP_URL} label={CLOSING_LINKS.viewing} external className={LINK} />
+            <WaveLink href={CONTACT_HREF} label={CLOSING_LINKS.viewing} className={LINK} />
           </div>
         </div>
       </div>

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import CtaStage from "@/components/ui/CtaStage";
 import WaveLink from "@/components/ui/WaveLink";
-import { HERO_TITLE_SHADOW, WHATSAPP_URL } from "@/lib/constants";
+import { CONTACT_HREF, HERO_TITLE_SHADOW } from "@/lib/constants";
 import { CTA } from "@/lib/cta";
 
 // The hero's links, larger and with wider capitals.
@@ -70,7 +70,7 @@ export default function FinalCta() {
                 >
                   {text}
                 </p>
-                <WaveLink href={WHATSAPP_URL} label={link} external className={LINK_CLASS} />
+                <WaveLink href={CONTACT_HREF} label={link} className={LINK_CLASS} />
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import WaveLink from "@/components/ui/WaveLink";
-import { VILLAS_HREF, WHATSAPP_URL } from "@/lib/constants";
+import { CONTACT_HREF, VILLAS_HREF } from "@/lib/constants";
 
 // Semibold + a soft dark drop shadow (text and underline alike) keep the small
 // bone labels crisp on the bright photo.
@@ -17,9 +17,8 @@ export default function HeroLinks() {
       />
       {/* TODO: copy */}
       <WaveLink
-        href={WHATSAPP_URL}
+        href={CONTACT_HREF}
         label="Book a viewing"
-        external
         enter="hero-link"
         className={linkClass}
       />

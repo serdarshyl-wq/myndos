@@ -3,7 +3,7 @@
 import { AnimatePresence, LazyMotion, domAnimation } from "motion/react";
 import * as m from "motion/react-m";
 import WaveLink from "@/components/ui/WaveLink";
-import { INSTAGRAM, SITE_PAGES, WHATSAPP_URL } from "@/lib/constants";
+import { CONTACT, INSTAGRAM, SITE_PAGES, WHATSAPP_URL } from "@/lib/constants";
 import { MENU } from "@/lib/menu";
 
 // Where the circle grows from (the menu button's centre) and how far it must
@@ -27,7 +27,8 @@ export default function MenuPanel({
   reduced: boolean;
   onClose: () => void;
 }) {
-  const { email, phone, open: grow, linksAfter, linkStagger, link, ease } = MENU;
+  const { email, phone } = CONTACT;
+  const { open: grow, linksAfter, linkStagger, link, ease } = MENU;
   const circle = (r: number) => `circle(${r}px at ${origin.x}px ${origin.y}px)`;
   const time = (s: number) => (reduced ? 0 : s);
 

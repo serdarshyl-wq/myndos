@@ -83,9 +83,20 @@ export const TOUR_STOPS: { title: string; text?: string }[] = [
 ];
 
 // Hero
-// International format without "+" or spaces.
-export const WHATSAPP_URL = "https://wa.me/905383548208";
+// How to reach the sales office: the one place for these (the Contact page,
+// the menu). Representative values: the project is fictional.
+export const CONTACT = {
+  office: "On site, above Gümüşlük, Bodrum",
+  hours: "Monday to Saturday, 10:00 to 18:00",
+  email: "hello@myndos.example",
+  phone: "+90 252 000 00 00",
+};
+// The same number, international format without "+" or spaces.
+export const WHATSAPP_URL = "https://wa.me/902520000000";
+export const TEL_HREF = "tel:+902520000000";
 export const VILLAS_HREF = "/villas";
+// Where every "Book a viewing" goes: the Contact page and its form.
+export const CONTACT_HREF = "/contact";
 
 // The site's pages and social accounts, as the footer and the menu list them.
 export const SITE_PAGES = [

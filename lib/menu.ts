@@ -2,9 +2,8 @@
 // opens as a circle growing from the menu button, then its links rise one
 // after the other out from under their own rows; it closes the way it opened.
 // The page links are 3.5vw (components/ui/MenuPanel.tsx).
+// Its e-mail address and phone number are the sales office's (CONTACT).
 export const MENU = {
-  email: "serdar.shyl@gmail.com",
-  phone: "+90 538 354 82 08", // shown; the link goes to WhatsApp (WHATSAPP_URL)
   open: 0.8, // s, the circle
   linksAfter: 0.35, // s, from the circle starting to the first link rising
   linkStagger: 0.07, // s

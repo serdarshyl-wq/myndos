@@ -18,7 +18,7 @@ export type Block = {
 
 export const CLOSING_LINKS = {
   villas: "See the villas",
-  viewing: "Book a viewing", // where every "Book a viewing" goes (WHATSAPP_URL)
+  viewing: "Book a viewing", // where every "Book a viewing" goes (CONTACT_HREF)
 };
 
 // An id from a title: "Built on Myndos" -> "built-on-myndos".

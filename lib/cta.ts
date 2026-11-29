@@ -12,7 +12,7 @@ export const CTA = {
   title: ["Viewings by", "appointment"], // one entry per line
   text: "Twenty-four villas on the hillside above Gümüşlük. Tell us when you would like to visit and we will show you around.",
   // The hero's link (WaveLink), larger; it goes where the hero's "Book a
-  // viewing" does (lib/constants.ts: WHATSAPP_URL).
+  // viewing" does (lib/constants.ts: CONTACT_HREF).
   link: "Book a viewing →",
   scale: 0.45, // the window starts at 45 % of the screen
   radius: 16, // px, as seen at the start; gone at full screen
