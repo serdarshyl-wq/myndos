@@ -76,7 +76,6 @@ export default function About() {
                     src={card.src}
                     alt={card.alt}
                     fill
-                    unoptimized
                     sizes={`${card.box.width}vw`}
                     className="object-cover"
                   />

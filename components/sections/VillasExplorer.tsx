@@ -18,7 +18,8 @@ import { stepIn } from "@/lib/villas";
 // villa (useVillaPanel: the plan moves aside for the panel). While it is
 // open, a bone strip under the header ([data-header-veil]) hides the page
 // behind it.
-export default function VillasExplorer({ head }: { head: ReactNode }) {
+// head and plan (the floor plans, for the panel) are rendered on the server.
+export default function VillasExplorer({ head, plan: floorPlans }: { head: ReactNode; plan: ReactNode }) {
   const plan = useRef<HTMLElement>(null);
   const [filters, setFilters] = useVillaFilters();
   const [hover, setHover] = useState<number | null>(null);
@@ -69,6 +70,7 @@ export default function VillasExplorer({ head }: { head: ReactNode }) {
         onClose={close}
         onStep={(step) => openId && openVilla(stepIn(villas, openId, step), step)}
         onSeeAvailable={seeAvailable}
+        plan={floorPlans}
       />
     </>
   );

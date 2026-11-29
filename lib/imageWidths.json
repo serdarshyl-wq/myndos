@@ -1,0 +1,37 @@
+{
+  "widths": [
+    640,
+    1080,
+    1600,
+    2400
+  ],
+  "originals": {
+    "/images/bathroom.webp": 2752,
+    "/images/bedroom.webp": 2752,
+    "/images/cloud-edge-bone.webp": 1024,
+    "/images/cloud-edge.webp": 2752,
+    "/images/cloud-full-bone.webp": 1376,
+    "/images/cloud-full.webp": 2752,
+    "/images/hero-desktop.webp": 2752,
+    "/images/hero-mobile.webp": 1536,
+    "/images/hero.webp": 2752,
+    "/images/kitchen.webp": 2752,
+    "/images/living_room.webp": 2752,
+    "/images/s2_architectural_detail.webp": 2752,
+    "/images/s2_luxury_villa.webp": 2752,
+    "/images/s2_pool.webp": 2752,
+    "/images/s2_rooftop.webp": 2752,
+    "/images/s2_villas.webp": 2752,
+    "/images/s3-final.webp": 2752,
+    "/images/s3-pool.webp": 2752,
+    "/images/s3-rooftop.webp": 2752,
+    "/images/s3_hero.webp": 2752,
+    "/images/s5-harbour.webp": 2752,
+    "/images/s5-myndos.webp": 2752,
+    "/images/s5-path.webp": 2752,
+    "/images/villas.webp": 2752,
+    "/villas/view_row1.webp": 2752,
+    "/villas/view_row2.webp": 2752,
+    "/villas/view_row3.webp": 2752
+  }
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import VillasExplorer from "@/components/sections/VillasExplorer";
 import VillasHead from "@/components/sections/VillasHead";
+import FloorPlanCompact from "@/components/ui/FloorPlanCompact";
 
 export const metadata: Metadata = { title: "Villas" };
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "Villas" };
 export default function VillasPage() {
   return (
     <main className="bg-bone">
-      <VillasExplorer head={<VillasHead />} />
+      <VillasExplorer head={<VillasHead />} plan={<FloorPlanCompact />} />
     </main>
   );
 }

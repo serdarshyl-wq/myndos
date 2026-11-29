@@ -1,4 +1,5 @@
 import sitePlan from "@/lib/sitePlan.json";
+import { SHARED_FACTS } from "@/lib/villaFacts";
 
 // The 24 villas: the one source the site plan, the cards and the detail panel
 // read. There is no price anywhere; where one is asked for, the site says
@@ -42,12 +43,8 @@ export const SEA_DISTANCE: Record<number, number | null> = {
 };
 
 // What every villa shares: said once (above the list, in the detail panel)
-// instead of on each villa.
-export const VILLA_SHARED = [
-  { label: "Bedrooms", value: "—" }, // TODO: copy
-  { label: "Built area", value: "—" }, // TODO: copy
-  { label: "Pool", value: "—" }, // TODO: copy
-];
+// instead of on each villa. From the floor plans (lib/villaFacts.ts).
+export const VILLA_SHARED = SHARED_FACTS;
 
 export const STATUS_LABEL: Record<VillaStatus, string> = {
   available: "Available",

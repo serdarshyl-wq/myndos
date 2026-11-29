@@ -44,7 +44,14 @@ export default function WhySlider() {
           className="absolute z-10 overflow-hidden"
           style={i === 0 ? WINDOW : BELOW}
         >
-          <Image src={slide.image} alt={slide.alt} fill unoptimized sizes="45vw" className="object-cover" />
+          {/* The first starts full screen; the others are at most the big card. */}
+          <Image
+            src={slide.image}
+            alt={slide.alt}
+            fill
+            sizes={i === 0 ? "100vw" : `${big.width * 100}vw`}
+            className="object-cover"
+          />
         </div>
       ))}
       <WhyCaption />

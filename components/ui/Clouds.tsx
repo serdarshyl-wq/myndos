@@ -19,7 +19,6 @@ export default function Clouds() {
         src={SRC}
         alt=""
         fill
-        unoptimized
         sizes="100vw"
         className="object-cover object-bottom"
       />

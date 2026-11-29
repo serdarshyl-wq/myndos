@@ -1,8 +1,7 @@
 "use client";
 
-import type { RefObject } from "react";
+import type { ReactNode, RefObject } from "react";
 import EnquiryForm from "@/components/ui/EnquiryForm";
-import FloorPlan from "@/components/ui/FloorPlan";
 import MiniPlan from "@/components/ui/MiniPlan";
 import { PILL, PillFace } from "@/components/ui/PillButton";
 import StatusMark from "@/components/ui/StatusMark";
@@ -26,6 +25,7 @@ type Props = {
   onClose: () => void;
   onStep: (step: 1 | -1) => void;
   onSeeAvailable: () => void;
+  plan: ReactNode; // the floor plans (FloorPlanCompact), rendered on the server
 };
 
 const H3 =
@@ -39,7 +39,7 @@ const ICON =
 // (the smooth scroll, paused for the page, leaves it be), with no bar, like
 // the page.
 // It holds the villa's pictures, its facts, what all villas share, the floor
-// plan and the request form (a waitlist for reserved villas; sold ones point
+// plans and the request form (a waitlist for reserved villas; sold ones point
 // back to the available ones). The arrows step to the villa before / after.
 // Beside the plan it is not modal: a plot can still be picked.
 export default function VillaPanel({
@@ -49,6 +49,7 @@ export default function VillaPanel({
   onClose,
   onStep,
   onSeeAvailable,
+  plan,
 }: Props) {
   const narrow = useNarrow();
   useDialog(ref, id !== null, onClose, opener);
@@ -130,10 +131,8 @@ export default function VillaPanel({
             ))}
           </dl>
 
-          <h3 className={`mt-12 ${H3}`}>Ground floor plan</h3>
-          <div className="rounded-2xl border border-obsidian/15 p-4">
-            <FloorPlan />
-          </div>
+          <h3 className={`mt-12 ${H3}`}>Floor plans</h3>
+          {plan}
 
           {/* TODO: copy */}
           {villa.status === "sold" ? (

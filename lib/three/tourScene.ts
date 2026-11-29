@@ -33,6 +33,8 @@ const RENDER_ASPECT = 16 / 9;
 const NEAR = 0.3;
 const FAR = 70000; // the sea plane reaches the horizon
 const MAX_PIXEL_RATIO: Record<TourTier, number> = { desktop: 1.5, mobile: 1.25 };
+// The stops' photographs: the originals on desktop, 1600 px copies on phones.
+const ROOM_PICTURE_WIDTH: Record<TourTier, number> = { desktop: Infinity, mobile: 1600 };
 
 export type TourScene = Awaited<ReturnType<typeof createTourScene>>;
 
@@ -92,7 +94,7 @@ export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier)
   scene.updateMatrixWorld(true);
   const stops = readTourStops(villa.scene);
   const place = createTourPath(stops);
-  const rooms = createTourRooms(villa.scene, stops);
+  const rooms = createTourRooms(villa.scene, stops, ROOM_PICTURE_WIDTH[tier]);
   scene.add(rooms.portals);
   const camera = new PerspectiveCamera(0, RENDER_ASPECT, NEAR, FAR);
   let view: TourView = { travel: 0, dive: 0, room: 0 };

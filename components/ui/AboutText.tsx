@@ -33,7 +33,6 @@ export default function AboutText() {
                   src={ABOUT_SLIDES[0].src}
                   alt=""
                   fill
-                  unoptimized
                   sizes={`${thumb.width}vw`}
                   className="hidden object-cover"
                 />

@@ -20,7 +20,9 @@ export default function PlotCloseup({ id }: { id: number }) {
         className="absolute inset-0 origin-top-left transition-transform duration-700 ease-in-out"
         style={{ transform: `translate(${x}%, ${y}%) scale(${PLOT_ZOOM})` }}
       >
-        <Image src={PLAN_IMAGE.src} alt="" fill unoptimized sizes="45vw" className="object-cover" />
+        {/* The page's own sizes: the same copy as the site plan's, already
+            loaded (a 45vw frame, PLOT_ZOOM closer, shows it at ~90vw). */}
+        <Image src={PLAN_IMAGE.src} alt="" fill sizes="100vw" className="object-cover" />
         <svg viewBox={`0 0 ${PLAN_W} ${PLAN_H}`} aria-hidden className="absolute inset-0 size-full">
           <polygon
             points={points}

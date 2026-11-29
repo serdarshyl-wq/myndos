@@ -8,7 +8,7 @@ import { ROW_VIEW, VILLA_PICTURES, viewCaption } from "@/lib/villaSplit";
 const PLOT = "plot"; // the plot-on-the-plan layer; the others are picture files
 
 // The villa's pictures at the top of its panel: a large one, panel-wide at
-// 16:9, and a strip of small ones under it (Next's small copies). First the
+// 16:9, and a strip of small ones under it (the smallest copies). First the
 // view from the villa's row (captioned with its height), then where its plot
 // lies on the site plan, then the house and its rooms. The large picture
 // changes only when what it shows changes: picking another, or stepping to a
@@ -46,8 +46,7 @@ export default function VillaGallery({ id, row }: { id: number; row: number }) {
             src={src}
             alt={alt(src) ?? ""}
             fill
-            unoptimized
-            sizes="45vw"
+            sizes="(min-width: 1024px) 45vw, 100vw"
             onLoad={() => setLoaded((list) => (list.includes(src) ? list : [...list, src]))}
             className={`object-cover ${fade(src)}`}
           />
@@ -75,7 +74,7 @@ export default function VillaGallery({ id, row }: { id: number; row: number }) {
                 {name === PLOT ? (
                   <PlotCloseup id={id} />
                 ) : (
-                  <Image src={name} alt="" fill sizes="240px" className="object-cover" />
+                  <Image src={name} alt="" fill sizes="(min-width: 1024px) 6vw, 14vw" className="object-cover" />
                 )}
               </span>
             </button>

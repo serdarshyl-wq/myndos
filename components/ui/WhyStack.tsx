@@ -20,7 +20,7 @@ export default function WhyStack() {
           }}
         >
           <div className="relative aspect-[864/1016] overflow-hidden" style={{ borderRadius: big.radius }}>
-            <Image src={slide.image} alt={slide.alt} fill unoptimized sizes="45vw" className="object-cover" />
+            <Image src={slide.image} alt={slide.alt} fill sizes="45vw" className="object-cover" />
           </div>
           <WhyDetails index={i} />
         </div>

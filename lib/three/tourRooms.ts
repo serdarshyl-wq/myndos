@@ -13,6 +13,7 @@ import {
   type PerspectiveCamera,
   type Texture,
 } from "three";
+import { imageAt } from "@/lib/imageLoader";
 import type { TourStopPose } from "@/lib/three/tourPath";
 import { ROOM_FRAGMENT, ROOM_VERTEX } from "@/lib/three/tourShaders";
 import { TOUR_PATH, TOUR_ROOM } from "@/lib/tour";
@@ -44,8 +45,9 @@ const VEIL_SIZE = 60;
 // the whole screen, whatever its proportions.
 // apply(view, camera) moves the camera towards the window (view.dive) and
 // pushes into the picture with parallax from its depth map (view.dive, then
-// view.room). Nothing shows until load() has fetched the pictures.
-export function createTourRooms(villa: Object3D, stops: TourStopPose[]) {
+// view.room). Nothing shows until load() has fetched the pictures, each
+// pictureWidth px wide (a copy, lib/imageLoader.ts; Infinity: the original).
+export function createTourRooms(villa: Object3D, stops: TourStopPose[], pictureWidth: number) {
   const portals = new Group();
   const ray = new Raycaster();
   const glass = villa.getObjectByName(GLASS)!;
@@ -108,7 +110,7 @@ export function createTourRooms(villa: Object3D, stops: TourStopPose[]) {
       rooms.map(async (room) => {
         if (!room) return;
         const [map, depth] = await Promise.all([
-          loader.loadAsync(room.image),
+          loader.loadAsync(imageAt(room.image, pictureWidth)),
           loader.loadAsync(room.depth),
         ]);
         map.colorSpace = SRGBColorSpace;

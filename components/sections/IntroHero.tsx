@@ -94,7 +94,6 @@ export default function IntroHero() {
               fill
               preload
               fetchPriority="high"
-              unoptimized
               sizes="100vw"
               className="object-cover object-top"
             />

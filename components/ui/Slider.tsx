@@ -87,7 +87,6 @@ export default function Slider({
             src={slide.src}
             alt={slide.alt}
             fill
-            unoptimized
             sizes={sizes}
             className="object-cover"
           />

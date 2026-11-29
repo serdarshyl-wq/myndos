@@ -1,12 +1,15 @@
 // Copies the finished pipeline outputs the site serves into public/ and writes
-// the manifests the pages read: the tour's (lib/tourManifest.json) and the
-// site plan's (lib/sitePlan.json, the Villas page).
-// The sources live outside this repo (../renders, ../web) and are never
-// changed here. Run again whenever they are re-exported:
+// the manifests the pages read: the tour's (lib/tourManifest.json), the site
+// plan's (lib/sitePlan.json, the Villas page) and the floor plans
+// (lib/plans/, from docs/plans). It also makes the smaller copies of the
+// site's pictures (lib/imageWidths.json).
+// The sources live outside this repo (../renders, ../web, ../docs) and are
+// never changed here. Run again whenever they are re-exported:
 //   node scripts/copy-assets.mjs
-import { copyFile, mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, readdir, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const project = path.resolve(site, "..");
@@ -64,6 +67,52 @@ const sitePlan = {
 };
 await writeFile(path.join(site, "lib/sitePlan.json"), `${JSON.stringify(sitePlan, null, 2)}
 `);
+
+// The floor plans and their figures (docs/plans/build_plans.mjs): drawn on
+// the Architecture page and in the villa panel; the Villas page reads the
+// shared figures from summary.json.
+await mkdir(path.join(site, "lib/plans"), { recursive: true });
+for (const file of ["plans.json", "summary.json"]) {
+  await copyFile(path.join(project, "docs/plans", file), path.join(site, "lib/plans", file));
+}
+
+// Smaller copies of every picture, for srcset (lib/imageLoader.ts):
+// public/images/hero.webp -> public/images/w/hero-640.webp, -1080, ... Only
+// widths below the original's are made; past them the original is served.
+// The originals are never changed. Pictures with transparency (the fog
+// layers) stay lossless: lossy alpha bands them (scripts/clouds.mjs).
+const WIDTHS = [640, 1080, 1600, 2400];
+const QUALITY = 82;
+const originals = {};
+const made = Object.fromEntries(WIDTHS.map((w) => [w, 0]));
+for (const dir of ["public/images", "public/villas"]) {
+  await mkdir(path.join(site, dir, "w"), { recursive: true });
+  const files = (await readdir(path.join(site, dir))).filter((file) => file.endsWith(".webp"));
+  for (const file of files) {
+    const source = path.join(site, dir, file);
+    const { width, hasAlpha } = await sharp(source).metadata();
+    originals[`/${path.basename(dir)}/${file}`] = width;
+    const changed = (await stat(source)).mtimeMs;
+    for (const w of WIDTHS.filter((w) => w < width)) {
+      const target = path.join(site, dir, "w", file.replace(/\.webp$/, `-${w}.webp`));
+      const done = await stat(target).catch(() => null);
+      // Already made from this original.
+      if (!done || done.mtimeMs < changed) {
+        await sharp(source)
+          .resize({ width: w })
+          .webp(hasAlpha ? { lossless: true } : { quality: QUALITY, effort: 5 })
+          .toFile(target);
+      }
+      made[w] += (await stat(target)).size;
+    }
+  }
+}
+await writeFile(
+  path.join(site, "lib/imageWidths.json"),
+  `${JSON.stringify({ widths: WIDTHS, originals }, null, 2)}\n`,
+);
+for (const w of WIDTHS) console.log(`${(made[w] / 1024).toFixed(0).padStart(6)} KB  all pictures at ${w} px`);
+console.log("");
 
 const GROUPS = [
   {

@@ -25,7 +25,7 @@ export default function SitePlan({ ref, hover, picked, open, kept, onHover, onOp
 
   return (
     <section ref={ref} aria-label="Site plan" className="relative aspect-video w-full overflow-hidden bg-obsidian">
-      <Image src={PLAN_IMAGE.src} alt={PLAN_IMAGE.alt} fill priority unoptimized sizes="100vw" className="object-cover" />
+      <Image src={PLAN_IMAGE.src} alt={PLAN_IMAGE.alt} fill priority sizes="100vw" className="object-cover" />
       <PlotLayer hover={hover} picked={picked} open={open} kept={kept} onHover={onHover} onPick={onOpen} />
       {label !== null && <PlotLabel id={label} />}
     </section>

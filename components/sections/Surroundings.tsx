@@ -54,7 +54,6 @@ export default function Surroundings() {
                 src={slide.image}
                 alt={slide.alt}
                 fill
-                unoptimized
                 sizes="50vw"
                 className="object-cover"
               />

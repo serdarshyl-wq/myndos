@@ -1,0 +1,94 @@
+{
+ "note": "Areas in m2. Gross = outer faces of the model masses; net = room polygons inside walls (exterior 0.40 from the model, partitions 0.12 proposed). Stair counted once.",
+ "bedrooms": 4,
+ "bedrooms_detail": {
+  "upper_floor": [
+   "master_bedroom",
+   "bedroom_2",
+   "bedroom_3"
+  ],
+  "ground_floor": [
+   "guest_bedroom"
+  ]
+ },
+ "bathrooms": 4,
+ "wc": 1,
+ "ensuite_every_bedroom": true,
+ "rooms_m2": {
+  "living": 40.72,
+  "dining": 23.5,
+  "kitchen": 14.1,
+  "guest_bedroom": 15.42,
+  "guest_lobby": 3.84,
+  "guest_bath": 5.53,
+  "scullery": 7.55,
+  "plant": 2.16,
+  "hall": 13.07,
+  "wc": 3.06,
+  "stair": 6.48,
+  "garage": 32.32,
+  "master_bedroom": 21.59,
+  "master_dressing": 7.63,
+  "master_bath": 7.39,
+  "bedroom_2": 19.68,
+  "bath_2": 5.94,
+  "bedroom_3": 17.51,
+  "bath_3": 6.41,
+  "landing": 15.48
+ },
+ "gross_enclosed_m2": {
+  "ground_incl_garage_and_tower": 202.02,
+  "upper_incl_tower": 136.24,
+  "total_incl_garage": 338.26,
+  "garage": 37.94,
+  "total_excl_garage": 300.32
+ },
+ "net_m2": {
+  "ground_excl_garage": 128.95,
+  "upper": 101.63,
+  "stair": 6.48,
+  "total_living": 237.06,
+  "garage": 32.32
+ },
+ "terraces_m2": {
+  "upper_terrace_plus_3_30": 78.64,
+  "terrace_step_plus_3_60": 6.37,
+  "pool_terrace_paving_0_00": 348.3,
+  "of_which_under_pergola": 29.05,
+  "entry_court_0_00": 134.68
+ },
+ "pool": {
+  "inner_m": [
+   15,
+   4
+  ],
+  "water_area_m2": 60,
+  "depth_m": 1.35,
+  "entry_step": "0.90 m full width, 0.40 m under water",
+  "edge": "infinity edge on the sea side (15.0 m)"
+ },
+ "parcel": {
+  "size_m": [
+   30,
+   40
+  ],
+  "area_m2": 1200,
+  "platform_m": [
+   26,
+   23.8
+  ],
+  "entry_court_m": [
+   26,
+   5.2
+  ]
+ },
+ "heights": {
+  "ground_floor_ceiling": {
+   "living_wing": 3.3,
+   "main": 3.6
+  },
+  "upper_floor_level": 3.6,
+  "upper_floor_roof": 7,
+  "tower_roof": 8.2
+ }
+}

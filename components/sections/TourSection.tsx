@@ -48,7 +48,6 @@ export default function TourSection() {
               src={TOUR_IMAGE.src}
               alt={TOUR_IMAGE.alt}
               fill
-              unoptimized
               sizes="100vw"
               data-tour="hero"
               className="object-cover"
