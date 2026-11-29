@@ -72,12 +72,6 @@ const GROUPS = [
     files: [...new Set(Object.values(tiers).flatMap((tier) => Object.values(tier)))],
   },
   {
-    // The site plan render.
-    from: "renders/siteplan",
-    to: "public/images/siteplan",
-    files: ["siteplan_day_1920.avif", "siteplan_day_1920.webp", "siteplan_day_3840.avif", "siteplan_day_3840.webp"],
-  },
-  {
     // KTX2Loader fetches its transcoder at run time.
     from: "site/node_modules/three/examples/jsm/libs/basis",
     to: "public/assets/basis",

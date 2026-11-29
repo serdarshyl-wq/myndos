@@ -5,11 +5,11 @@ import sitePlan from "@/lib/sitePlan.json";
 export const PLAN_W = sitePlan.render.width;
 export const PLAN_H = sitePlan.render.height;
 
+// Aligned pixel for pixel with the cam_siteplan render the plots were
+// measured on, so the same 0-1 outlines land on it.
 export const PLAN_IMAGE = {
+  src: "/images/villas.webp",
   alt: "Bird's-eye view of the Myndos Villas site: twenty-four villas on three curved terraces above the bay, with the sea in front.",
-  avif: "/images/siteplan/siteplan_day_1920.avif 1920w, /images/siteplan/siteplan_day_3840.avif 3840w",
-  webp: "/images/siteplan/siteplan_day_1920.webp 1920w, /images/siteplan/siteplan_day_3840.webp 3840w",
-  fallback: "/images/siteplan/siteplan_day_1920.webp",
 };
 
 // The plots in drawing space: outline points, where the number sits, and the
@@ -24,9 +24,10 @@ export const PLAN_PLOTS = sitePlan.plots.map(({ id, corners, center, bbox }) => 
 export const PLAN = {
   numberSize: 40, // drawing units (about 20 px at 1920 wide)
   dash: "14 10", // reserved plots' outline
-  // Where a frame shorter than the render crops it, 0 = keep the top, 1 =
-  // keep the bottom. The plots fill 12-68 % of its height and the top row's
-  // labels hang above them: this keeps both in view down to a frame 70 % as
-  // tall as the render.
-  crop: 0.1,
+  pill: { width: 76, height: 52 }, // the dark pill behind a number, drawing units
 };
+
+// Where the plots lie on the picture, 0-1: the mini plans' frame.
+const xs = sitePlan.plots.flatMap(({ corners }) => corners.map(([x]) => x));
+const ys = sitePlan.plots.flatMap(({ corners }) => corners.map(([, y]) => y));
+export const PLOTS_EXTENT = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };

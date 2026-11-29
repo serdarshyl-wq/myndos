@@ -3,8 +3,8 @@ import { tally } from "@/lib/villas";
 
 const STATUSES = ["available", "reserved", "sold"] as const;
 
-// The Villas page's opening, kept compact so the site plan under it fits the
-// first screen: its title at the left; at the right how many villas are
+// The Villas page's opening, kept compact so the site plan's plots under it
+// fit the first screen: its title at the left; at the right how many villas are
 // available, reserved and sold, each with the sign the plan draws it with.
 export default function VillasHead() {
   const count = tally();

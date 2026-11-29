@@ -1,0 +1,66 @@
+import { ROW_CHIPS, SORTS, STATUS_CHIPS, type VillaFilters } from "@/lib/villaFilters";
+
+const CHIP =
+  "h-11 rounded-full border px-5 font-satoshi text-sm font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian";
+
+function Chips<T>({
+  label,
+  chips,
+  value,
+  onChange,
+}: {
+  label: string;
+  chips: { label: string; value: T }[];
+  value: T;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div role="group" aria-label={label} className="flex gap-2">
+      {chips.map((chip) => {
+        const on = chip.value === value;
+        return (
+          <button
+            key={chip.label}
+            type="button"
+            aria-pressed={on}
+            onClick={() => onChange(chip.value)}
+            className={`${CHIP} ${on ? "border-obsidian bg-obsidian text-bone" : "border-obsidian/20 text-obsidian hover:border-obsidian"}`}
+          >
+            {chip.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// The list's filters in one row: status chips, row chips, and the order.
+export default function FilterBar({
+  filters,
+  onChange,
+}: {
+  filters: VillaFilters;
+  onChange: (next: Partial<VillaFilters>) => void;
+}) {
+  return (
+    <div role="toolbar" aria-label="Filters" className="flex items-center gap-6">
+      <Chips label="Status" chips={STATUS_CHIPS} value={filters.status} onChange={(status) => onChange({ status })} />
+      <span aria-hidden className="h-6 w-px bg-obsidian/20" />
+      <Chips label="Row" chips={ROW_CHIPS} value={filters.row} onChange={(row) => onChange({ row })} />
+      <label className="ml-auto flex items-center gap-3 font-satoshi text-sm font-medium text-obsidian">
+        Sort
+        <select
+          value={filters.sort}
+          onChange={(event) => onChange({ sort: event.target.value as VillaFilters["sort"] })}
+          className={`${CHIP} border-obsidian/20 bg-bone text-obsidian`}
+        >
+          {SORTS.map(({ label, value }) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+  );
+}

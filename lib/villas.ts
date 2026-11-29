@@ -30,6 +30,24 @@ export const VILLAS: Villa[] = sitePlan.plots.map(({ id, row }) => ({
   status: SOLD.includes(id) ? "sold" : RESERVED.includes(id) ? "reserved" : "available",
 }));
 
+// Each row's platform, metres above the sea (HANDOFF: 20 / 35 / 50 m).
+export const ROW_ELEVATION: Record<number, number> = { 1: 20, 2: 35, 3: 50 };
+
+// Each row's distance to the sea in metres; null until given.
+export const SEA_DISTANCE: Record<number, number | null> = {
+  1: 80,
+  2: null, // TODO: copy
+  3: null, // TODO: copy
+};
+
+// What every villa shares: said once (above the list, in the detail panel)
+// instead of on each villa.
+export const VILLA_SHARED = [
+  { label: "Bedrooms", value: "—" }, // TODO: copy
+  { label: "Built area", value: "—" }, // TODO: copy
+  { label: "Pool", value: "—" }, // TODO: copy
+];
+
 export const STATUS_LABEL: Record<VillaStatus, string> = {
   available: "Available",
   reserved: "Reserved",
@@ -50,3 +68,6 @@ export const tally = () =>
     (count, { status }) => ({ ...count, [status]: count[status] + 1 }),
     { available: 0, reserved: 0, sold: 0 } as Record<VillaStatus, number>,
   );
+
+// The villa before / after, round the 24.
+export const neighbour = (id: number, step: 1 | -1) => ((id - 1 + step + VILLAS.length) % VILLAS.length) + 1;

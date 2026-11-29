@@ -1,21 +1,23 @@
 import type { KeyboardEvent } from "react";
-import { HERO_TITLE_SHADOW } from "@/lib/constants";
 import { PLAN, PLAN_H, PLAN_PLOTS, PLAN_W } from "@/lib/sitePlanView";
 import { VILLAS, villaLabel, villaNumber, type VillaStatus } from "@/lib/villas";
 
 // Outline per status: available a clear line, reserved a dashed one, sold a
-// softer line over a light darkening, still readable. Under the pointer or on
-// focus a plot takes a bone fill and a heavier line; picked, more of both.
+// thin line over a dark veil (the legend's sign), its number still bone.
+// Under the pointer or on focus a plot takes a bone fill and a heavier line;
+// picked, more of both. Plots the list's filters leave out fade.
 const LOOK: Record<VillaStatus, string> = {
   available: "stroke-bone",
   reserved: "stroke-bone",
   sold: "stroke-bone/70",
 };
 const WIDTH = { rest: 2, hover: 3, picked: 4 };
+const SOLD_WIDTH = 1;
 
 type Props = {
   hover: number | null;
   picked: number | null;
+  kept: Set<number>;
   onHover: (id: number | null) => void;
   onPick: (id: number) => void;
 };
@@ -23,7 +25,7 @@ type Props = {
 // The site plan's plots over the render and the 3D scene: one polygon per
 // villa from plots.json, with its number. Each is a button: Tab reaches it,
 // Enter or Space picks it.
-export default function PlotLayer({ hover, picked, onHover, onPick }: Props) {
+export default function PlotLayer({ hover, picked, kept, onHover, onPick }: Props) {
   const key = (id: number) => (event: KeyboardEvent) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
@@ -46,10 +48,10 @@ export default function PlotLayer({ hover, picked, onHover, onPick }: Props) {
             : state === "hover"
               ? "fill-bone/30"
               : villa.status === "sold"
-                ? "fill-obsidian/30"
+                ? "fill-obsidian/45"
                 : "fill-transparent";
         return (
-          <g key={id}>
+          <g key={id} className={`transition-opacity duration-500 ${kept.has(id) ? "" : "opacity-25"}`}>
             <polygon
               points={points}
               role="button"
@@ -57,7 +59,7 @@ export default function PlotLayer({ hover, picked, onHover, onPick }: Props) {
               aria-label={villaLabel(villa)}
               aria-pressed={id === picked}
               strokeDasharray={villa.status === "reserved" ? PLAN.dash : undefined}
-              strokeWidth={WIDTH[state]}
+              strokeWidth={state === "rest" && villa.status === "sold" ? SOLD_WIDTH : WIDTH[state]}
               vectorEffect="non-scaling-stroke"
               className={`cursor-pointer transition-[fill,stroke-width] duration-300 outline-none ${LOOK[villa.status]} ${fill}`}
               onPointerEnter={(event) => event.pointerType === "mouse" && onHover(id)}
@@ -66,13 +68,22 @@ export default function PlotLayer({ hover, picked, onHover, onPick }: Props) {
               onClick={() => onPick(id)}
               onKeyDown={key(id)}
             />
+            {/* The number on a small dark pill, readable over any roof. */}
+            <rect
+              x={center[0] - PLAN.pill.width / 2}
+              y={center[1] - PLAN.pill.height / 2}
+              width={PLAN.pill.width}
+              height={PLAN.pill.height}
+              rx={PLAN.pill.height / 2}
+              className="pointer-events-none fill-obsidian/60"
+            />
             <text
               x={center[0]}
               y={center[1]}
               textAnchor="middle"
               dominantBaseline="central"
-              className={`pointer-events-none fill-bone font-satoshi font-semibold ${villa.status === "sold" ? "opacity-80" : ""}`}
-              style={{ fontSize: PLAN.numberSize, textShadow: HERO_TITLE_SHADOW }}
+              className="pointer-events-none fill-bone font-satoshi font-semibold"
+              style={{ fontSize: PLAN.numberSize }}
             >
               {villaNumber(id)}
             </text>

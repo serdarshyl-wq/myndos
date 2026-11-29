@@ -103,8 +103,9 @@ html[data-intro="skip"] [data-intro-root] {
   }
 }
 
-/* The menu is open (lib/menu.ts): the page behind it does not scroll. */
-html[data-menu-open] {
+/* The menu or a dialog is open: the page behind it does not scroll. */
+html[data-menu-open],
+html[data-dialog-open] {
   overflow: hidden;
 }
 
