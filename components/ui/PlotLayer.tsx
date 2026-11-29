@@ -10,8 +10,8 @@ import {
 // Outline per status: available a clear line, reserved a dashed one, sold a
 // thin line over a dark veil (the legend's sign), its number still bone.
 // Under the pointer or on focus a plot takes a bone fill and a heavier line;
-// picked, more of both. Plots the list's filters leave out fade; with a
-// villa open the others fade a little.
+// picked, more of both. Plots the list's filters leave out fade (never the
+// picked one); with a villa open the others fade a little.
 const LOOK: Record<VillaStatus, string> = {
   available: "stroke-bone",
   reserved: "stroke-bone",
@@ -68,7 +68,7 @@ export default function PlotLayer({
         return (
           <g
             key={id}
-            className={`transition-opacity duration-500 ${kept.has(id) ? "" : "opacity-25"}`}
+            className={`transition-opacity duration-500 ${kept.has(id) || id === picked ? "" : "opacity-25"}`}
           >
             <polygon
               points={points}

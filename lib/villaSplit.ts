@@ -11,12 +11,7 @@ export const SPLIT = {
   fade: 0.2, // s, reduced motion
   scrollFirst: 0.8, // s, the page scrolls to the plan first
   swap: { x: 24, duration: 0.35 }, // px, s: the panel's content changing villa
-  // s: the quote's lines rising under the plan as it shrinks (wide screens)
-  quote: { at: 0.3, line: 0.7, stagger: 0.12, ease: "power3.out" },
 };
-
-// Under the shrunk plan, in the room it leaves below it.
-export const SPLIT_QUOTE = ["Above the harbour", "of ancient Myndos."];
 
 // The panel's gallery (components/ui/VillaGallery): the view from the villa's
 // row, shown large on opening, then the plot on the site plan, then these,

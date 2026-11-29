@@ -70,5 +70,11 @@ export const tally = () =>
     { available: 0, reserved: 0, sold: 0 } as Record<VillaStatus, number>,
   );
 
-// The villa before / after, round the 24.
-export const neighbour = (id: number, step: 1 | -1) => ((id - 1 + step + VILLAS.length) % VILLAS.length) + 1;
+// The villa before / after `id` in `list` (the filtered, sorted one), round
+// it; from a villa outside it, its first / last.
+export function stepIn(list: Villa[], id: number, step: 1 | -1) {
+  if (!list.length) return id;
+  const at = list.findIndex((villa) => villa.id === id);
+  if (at === -1) return list[step === 1 ? 0 : list.length - 1].id;
+  return list[(at + step + list.length) % list.length].id;
+}
