@@ -15,10 +15,14 @@ const n = (v: number) => {
   const r = Math.round(v * 100) / 100;
   return String(Object.is(r, -0) ? 0 : r);
 };
-const at = ([x, y]: Point) => `${n(x - FRAME.x0)} ${n(FRAME.y1 - y)}`;
+// A point in the drawing's own units (metres from the frame's top left).
+export const toFrame = ([x, y]: Point): Point => [x - FRAME.x0, FRAME.y1 - y];
+const at = (p: Point) => toFrame(p).map(n).join(" ");
 
 export const ring = (points: Point[]) => `M${points.map(at).join(" ")}Z`;
 export const line = (a: Point, b: Point) => `M${at(a)} ${at(b)}`;
+// A circular arc of radius r from a to b, turning clockwise as drawn.
+export const arc = (a: Point, b: Point, r: number) => `M${at(a)}A${n(r)} ${n(r)} 0 0 1 ${at(b)}`;
 export const corners = ([x0, x1, y0, y1]: Rect): Point[] => [
   [x0, y0],
   [x1, y0],

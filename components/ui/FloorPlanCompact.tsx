@@ -8,7 +8,6 @@ export default function FloorPlanCompact() {
   return (
     <div>
       <PlanViewer base={PLAN_BASE} floors={PLAN_FLOORS} compact />
-      {/* TODO: copy */}
       <WaveLink href="/architecture#plans" label="See full plans" className="mt-5 font-satoshi text-sm font-medium" />
     </div>
   );

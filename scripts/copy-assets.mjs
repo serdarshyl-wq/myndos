@@ -85,13 +85,13 @@ const WIDTHS = [640, 1080, 1600, 2400];
 const QUALITY = 82;
 const originals = {};
 const made = Object.fromEntries(WIDTHS.map((w) => [w, 0]));
-for (const dir of ["public/images", "public/villas"]) {
+for (const dir of ["public/images", "public/images/architecture", "public/villas"]) {
   await mkdir(path.join(site, dir, "w"), { recursive: true });
   const files = (await readdir(path.join(site, dir))).filter((file) => file.endsWith(".webp"));
   for (const file of files) {
     const source = path.join(site, dir, file);
     const { width, hasAlpha } = await sharp(source).metadata();
-    originals[`/${path.basename(dir)}/${file}`] = width;
+    originals[`${dir.slice("public".length)}/${file}`] = width;
     const changed = (await stat(source)).mtimeMs;
     for (const w of WIDTHS.filter((w) => w < width)) {
       const target = path.join(site, dir, "w", file.replace(/\.webp$/, `-${w}.webp`));

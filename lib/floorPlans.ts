@@ -64,6 +64,7 @@ type FloorData = { walls: Wall[]; doors: Door[]; openings: string[]; rooms: Room
 type Layer = Record<string, unknown>;
 
 const data = plans as unknown as {
+  north: { facade_bearings_deg: Record<"front" | "back" | "west" | "east", number> };
   masses: { id: string; footprint: Point[] }[];
   openings: (Opening & { id: string })[];
   floors: (Partial<FloorData> & { id: string; layers: Record<string, Layer & Layer[]> })[];
@@ -273,3 +274,19 @@ export const PLAN_FLOORS: PlanFloor[] = [
     partitions: "",
   },
 ];
+
+// What the light diagram (lib/lightDiagram.ts) draws from the plan: the
+// house's outline, the living room and its sea glass (along the middle of its
+// wall), the pool, and the bearings the facades face.
+const livingGlass = data.openings.find((o) => o.id === "GF_living_front")!;
+const glassWall = hostWall(livingGlass, (floor("ground").walls ?? []).filter((w) => w.kind !== "partition"))!;
+const glassY = (glassWall.rect[2] + glassWall.rect[3]) / 2;
+export const PLAN_SHAPES = {
+  house: HOUSE,
+  living: floor("ground").rooms!.find((r) => r.id === "living")!.polygon,
+  glass: [[livingGlass.from, glassY], [livingGlass.to, glassY]] as [Point, Point],
+  pool: bounds(pool.inner),
+  water: [pool.water.rect[0], pool.entry_step.rect[0], pool.inner[0][1], pool.water.rect[3]] as Rect,
+  step: pool.entry_step.rect,
+  bearings: data.north.facade_bearings_deg,
+};
