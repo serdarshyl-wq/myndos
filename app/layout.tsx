@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import TransitionProvider from "@/components/TransitionProvider";
 import { satoshi, zodiak } from "@/lib/fonts";
 import { INTRO_SKIP_SCRIPT } from "@/lib/intro";
 import "./globals.css";
@@ -29,9 +30,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col">
         <SmoothScrollProvider>
-          <Header />
-          {children}
-          <Footer />
+          <TransitionProvider>
+            <Header />
+            {children}
+            <Footer />
+          </TransitionProvider>
         </SmoothScrollProvider>
       </body>
     </html>

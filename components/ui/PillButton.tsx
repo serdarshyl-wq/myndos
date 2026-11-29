@@ -1,4 +1,4 @@
-import Link from "next/link";
+import TransitionLink from "@/components/ui/TransitionLink";
 
 type PillButtonProps = {
   label: string;
@@ -64,9 +64,9 @@ export default function PillButton({ label, onClick, href, hover = "fill", class
   const face = <PillFace label={label} clear={hover === "clear"} className="px-6 py-3" />;
 
   return href ? (
-    <Link href={href} className={style} {...attrs}>
+    <TransitionLink href={href} className={style} {...attrs}>
       {face}
-    </Link>
+    </TransitionLink>
   ) : (
     <button type="button" onClick={onClick} className={style} {...attrs}>
       {face}

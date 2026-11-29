@@ -1,4 +1,5 @@
 import type { RefObject } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -11,13 +12,22 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // header's own logo takes over. On the way back up it all runs backwards
 // once the scroll comes within HEADER.backAt of the top.
 // It plays in time, not with the scroll. Without a hero logo (another page)
-// the header simply stands. Reduced motion: none of it; the header stands.
+// the header simply stands. The header stays from page to page: it is set
+// up again on every page (the home page, come back to, starts with the header
+// above and the logo at rest in the hero). Reduced motion: none of it; the
+// header stands.
 export function useHeaderEnter(header: RefObject<HTMLElement | null>, reduced: boolean) {
+  const page = usePathname();
+
   useGSAP(
     () => {
       const bar = header.current;
       const slot = bar?.querySelector<HTMLElement>("[data-header-logo]");
-      const heroLogo = document.querySelector<HTMLElement>("[data-hero-logo]");
+      // Next keeps the pages left behind in the document, hidden: only a hero
+      // logo on the page shown counts.
+      const heroLogo = [...document.querySelectorAll<HTMLElement>("[data-hero-logo]")].find(
+        (logo) => logo.getClientRects().length > 0,
+      );
       if (reduced || !bar || !slot) return;
       if (!heroLogo) {
         gsap.set(bar, { y: 0, yPercent: 0 });
@@ -68,6 +78,6 @@ export function useHeaderEnter(header: RefObject<HTMLElement | null>, reduced: b
         onLeaveBack: hide,
       });
     },
-    { dependencies: [reduced], revertOnUpdate: true },
+    { dependencies: [reduced, page], revertOnUpdate: true },
   );
 }

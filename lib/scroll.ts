@@ -26,6 +26,15 @@ export function scrollToY(y: number, duration: number) {
   else window.scrollTo({ top: y, behavior: "smooth" });
 }
 
+// Puts the page at y at once (a page transition, under its fog), the smooth
+// scroll's own position with it. Measured first: just after a page change
+// the smooth scroll still knows the old page's height, and would stop short.
+export function jumpTo(y: number) {
+  if (!lenis) return window.scrollTo(0, y);
+  lenis.resize();
+  lenis.scrollTo(y, { immediate: true, force: true });
+}
+
 // Holds the page at y, with wheel and touch scrolling stopped (Lenis blocks
 // them while stopped), until releaseScroll. Section 5's slider takes the wheel
 // meanwhile.

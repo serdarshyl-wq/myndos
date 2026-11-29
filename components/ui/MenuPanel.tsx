@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { AnimatePresence, LazyMotion, domAnimation } from "motion/react";
 import * as m from "motion/react-m";
 import WaveLink from "@/components/ui/WaveLink";
@@ -27,6 +28,7 @@ export default function MenuPanel({
   reduced: boolean;
   onClose: () => void;
 }) {
+  const page = usePathname();
   const { email, phone } = CONTACT;
   const { open: grow, linksAfter, linkStagger, link, ease } = MENU;
   const circle = (r: number) => `circle(${r}px at ${origin.x}px ${origin.y}px)`;
@@ -60,9 +62,10 @@ export default function MenuPanel({
               >
                 {SITE_PAGES.map(({ label, href }) => (
                   // Each link rises out from under its own row (leading 1.2 keeps the
-                  // descenders inside the link's own clip); picking one
-                  // closes the menu as the page changes.
-                  <li key={href} className="overflow-hidden pb-[0.15em]" onClick={onClose}>
+                  // descenders inside the link's own clip). Picking another page
+                  // leaves the menu to close under the page transition's fog
+                  // (Header); picking this page closes it at once.
+                  <li key={href} className="overflow-hidden pb-[0.15em]" onClick={href === page ? onClose : undefined}>
                     <m.div
                       variants={{
                         hidden: { y: "110%" },

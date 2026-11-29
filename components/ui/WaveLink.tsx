@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Chars from "@/components/ui/Chars";
+import TransitionLink from "@/components/ui/TransitionLink";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import {
   LINK_LINE,
@@ -127,8 +127,8 @@ export default function WaveLink({
       {body}
     </a>
   ) : (
-    <Link ref={root} href={href} className={classes} {...handlers}>
+    <TransitionLink ref={root} href={href} className={classes} {...handlers}>
       {body}
-    </Link>
+    </TransitionLink>
   );
 }
