@@ -8,6 +8,7 @@ import FloorPlan from "@/components/ui/FloorPlan";
 import StatusMark from "@/components/ui/StatusMark";
 import { useDialog } from "@/hooks/useDialog";
 import { useNarrow } from "@/hooks/useNarrow";
+import { PANEL } from "@/lib/villaZoom";
 import {
   ROW_ELEVATION,
   SEA_DISTANCE,
@@ -55,7 +56,7 @@ export default function VillaPanel({ id, reduced, opener, onClose, onStep, onSee
           initial={away}
           animate={{ x: 0, y: 0, opacity: 1 }}
           exit={away}
-          transition={{ duration: reduced ? 0.2 : 0.6, ease: [0.65, 0, 0.35, 1] }}
+          transition={{ duration: reduced ? 0.2 : PANEL.duration, ease: [0.65, 0, 0.35, 1] }}
           className="fixed inset-0 z-46 overflow-y-auto bg-bone px-8 pt-8 pb-16 text-obsidian md:left-auto md:w-[min(34rem,100%)] md:border-l md:border-obsidian/15"
         >
           <div className="flex items-center justify-between">

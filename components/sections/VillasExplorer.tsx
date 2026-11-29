@@ -18,17 +18,25 @@ const motionFeatures = () => import("motion/react").then((mod) => mod.domMax);
 // Plan and list share what is hovered and picked: a hovered card lifts its
 // plot, a hovered plot lights its card. The filters (kept in the URL) choose
 // the cards and fade the other plots. A plot or a card opens its villa
-// (useVillaPanel: the move into the plan, then the panel).
+// (useVillaPanel: the move into the plan, the film, then the panel).
 export default function VillasExplorer({ head }: { head: ReactNode }) {
   const plan = useRef<HTMLElement>(null);
   const [filters, setFilters] = useVillaFilters();
   const [hover, setHover] = useState<number | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   const reduced = useReducedMotion();
-  const { openId, closeup, opener, openVilla, closeVilla } = useVillaPanel(plan, reduced, setPicked);
+  const { openId, opener, openVilla, closeVilla, prime } = useVillaPanel(plan, reduced, setPicked);
   const villas = useMemo(() => filterVillas(filters), [filters]);
   const kept = useMemo(() => new Set(villas.map(({ id }) => id)), [villas]);
 
+  // A plot or card hovered (a card also on touch): the film starts loading.
+  const hoverVilla = useCallback(
+    (id: number | null) => {
+      if (id !== null) prime?.();
+      setHover(id);
+    },
+    [prime],
+  );
   const close = useCallback(() => closeVilla(), [closeVilla]);
   // Sold: back to the list of the ones still to be had.
   const seeAvailable = useCallback(
@@ -44,9 +52,9 @@ export default function VillasExplorer({ head }: { head: ReactNode }) {
         hover={openId === null ? hover : null}
         picked={picked}
         kept={kept}
-        closeup={closeup}
-        onHover={setHover}
+        onHover={hoverVilla}
         onOpen={openVilla}
+        onIntent={prime}
       />
       <VillaList
         villas={villas}
@@ -55,7 +63,7 @@ export default function VillasExplorer({ head }: { head: ReactNode }) {
         picked={picked}
         reduced={reduced}
         onFilters={setFilters}
-        onHover={setHover}
+        onHover={hoverVilla}
         onOpen={openVilla}
       />
       <VillaPanel

@@ -1,33 +1,34 @@
 import { PLAN_H, PLAN_PLOTS, PLAN_W } from "@/lib/sitePlanView";
 
-// Opening a villa: the site plan (picture and outlines together) moves in on
-// its plot, and over the last part of that move the close picture of a villa
-// (all 24 are the same) fades in, settling from a little larger.
+// Opening a villa: the page scrolls to the site plan, the plan (picture and
+// outlines together) moves in on the plot while the outlines fade, then a
+// short film flies in to the villa (all 24 are the same, so one film serves),
+// and the detail panel opens over its end.
 export const ZOOM = {
-  desktop: { scale: 2.2, duration: 0.7 }, // the plan picture is 2752 px wide: no more than 2.2
-  mobile: { scale: 1.6, duration: 0.5 },
-  ease: "power3.inOut",
-  fadeAt: 0.7, // share of the move after which the close picture fades in
-  settle: { from: 1.08, duration: 0.6 }, // s; it keeps settling just after the move
+  // Exactly 2: the film's first frame is the plan picture at 2x on a plot.
+  scale: 2,
+  duration: 0.6, // s
+  ease: "power2.in",
+  layerFade: 0.2, // s, the outlines, numbers and label going out as the move starts
   scrollFirst: 0.8, // s, the page scrolls to the plan before moving in
 };
 
-export const CLOSEUP = {
-  src: "/images/s3-final.webp",
-  alt: "A Myndos villa seen from the sea side: stone walls, a white upper floor and the pool in front.",
+export const FLYIN = {
+  desktop: "/villas/villa_flyin_1080.mp4",
+  mobile: "/villas/villa_flyin_720.mp4", // narrow screens, saved data or a slow connection
+  poster: "/villas/villa_flyin_poster.jpg",
+  fade: 0.25, // s, plan to film and back
+  panelAt: 0.7, // share of the film after which the panel opens
 };
 
+export const PANEL = { duration: 0.6 }; // s, the detail panel sliding in or out
+
 // The move, in px of a w x h frame: the plot's centre goes to the frame's
-// centre as far as the picture allows (it never leaves an edge uncovered).
-export function zoomTarget(id: number, w: number, h: number, scale: number) {
+// centre, as the film's first frame has it (near the plan's edges this leaves
+// some of the frame beyond the picture, briefly, before the film covers it).
+export function zoomTarget(id: number, w: number, h: number) {
   const [px, py] = PLAN_PLOTS[id - 1].center;
   const cx = px / PLAN_W;
   const cy = py / PLAN_H;
-  const clamp = (shift: number, c: number, size: number) =>
-    Math.min(-c * size * (1 - scale), Math.max(size - scale * size - c * size * (1 - scale), shift));
-  return {
-    x: clamp((0.5 - cx) * w, cx, w),
-    y: clamp((0.5 - cy) * h, cy, h),
-    origin: `${cx * 100}% ${cy * 100}%`,
-  };
+  return { x: (0.5 - cx) * w, y: (0.5 - cy) * h, origin: `${cx * 100}% ${cy * 100}%` };
 }
