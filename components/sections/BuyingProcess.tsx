@@ -9,12 +9,14 @@ const LABEL = "font-satoshi text-xs font-medium tracking-[0.2em] text-obsidian/6
 // right, one under the other between thin rules, each its number, its title
 // and its sentence. As a step comes up the screen its rows rise into place one
 // after the other (useBlockReveal, each step a block); with reduced motion
-// they simply stand. Narrow screens: the title above.
+// they simply stand. Wide screens: the title rides down with the scroll
+// (sticky, under the header) as far as the last step. Narrow screens: the
+// title above.
 export default function BuyingProcess() {
   return (
     <section aria-labelledby="process-heading" className="px-8 pt-32 text-obsidian">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <h2 id="process-heading" className="font-zodiak text-4xl leading-none font-normal lg:col-span-5 lg:text-[3vw]">
+        <h2 id="process-heading" className="font-zodiak text-4xl leading-none font-normal lg:sticky lg:top-32 lg:col-span-5 lg:self-start lg:text-[3vw]">
           {BUYING_TEXT.process}
         </h2>
         <RevealStage className="lg:col-span-7">

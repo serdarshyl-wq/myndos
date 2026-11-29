@@ -6,14 +6,15 @@ const LABEL = "font-satoshi text-xs font-medium tracking-[0.2em] text-obsidian/6
 // Costs, set as the bearings of Architecture's Light and orientation are: each
 // cost's name at the left and at the right its figure (or word) with a line
 // under it; the 4% rolls into place (CountUp). The title at the left (5 of 12
-// columns), as the process's. Narrow screens: the title above, and each cost's
+// columns), riding down with the scroll as far as the last cost, as the
+// process's. Narrow screens: the title above, and each cost's
 // name, figure and line one under the other, so the longer lines read from
 // the left.
 export default function BuyingCosts() {
   return (
     <section aria-labelledby="costs-heading" className="px-8 pt-32 text-obsidian">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <h2 id="costs-heading" className="font-zodiak text-4xl leading-none font-normal lg:col-span-5 lg:text-[3vw]">
+        <h2 id="costs-heading" className="font-zodiak text-4xl leading-none font-normal lg:sticky lg:top-32 lg:col-span-5 lg:self-start lg:text-[3vw]">
           {BUYING_TEXT.costs}
         </h2>
         <dl className="border-t border-obsidian/15 lg:col-span-7">
