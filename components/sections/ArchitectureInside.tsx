@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CountUp from "@/components/ui/CountUp";
 import RevealStage from "@/components/ui/RevealStage";
 import RiseRow from "@/components/ui/RiseRow";
 import { INSIDE } from "@/lib/architecture";
@@ -36,10 +37,19 @@ export default function ArchitectureInside() {
                   className="object-cover"
                 />
               </div>
-              <figcaption className="mt-4 font-satoshi text-sm">
-                <RiseRow name="block">
-                  {name} · {m2.toFixed(1)} m²
-                </RiseRow>
+              {/* As the bearings in Light and orientation: a rule, the name at
+                  the left, the net area a little larger at the right, its unit
+                  small and raised. The area counts up (CountUp). */}
+              <figcaption className="mt-5 flex items-baseline justify-between gap-6 border-t border-obsidian/15 pt-4 font-zodiak leading-none font-normal">
+                <span className="text-2xl lg:text-[1.6vw]">
+                  <RiseRow name="block">{name}</RiseRow>
+                </span>
+                <span className="text-3xl lg:text-[2vw]">
+                  <RiseRow name="block">
+                    <CountUp text={m2.toFixed(1)} />
+                    <span className="ml-[0.15em] align-top text-[0.45em]">m²</span>
+                  </RiseRow>
+                </span>
               </figcaption>
             </figure>
           );

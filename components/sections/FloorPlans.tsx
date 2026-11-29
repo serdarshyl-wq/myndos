@@ -1,10 +1,12 @@
+import CountUp from "@/components/ui/CountUp";
 import PlanViewer from "@/components/ui/PlanViewer";
 import { PLAN_BASE, PLAN_FLOORS } from "@/lib/floorPlans";
 import { ARCHITECTURE_TEXT, BODY } from "@/lib/architecture";
 import { PLAN_SUMMARY } from "@/lib/villaFacts";
 
 // The floor plans (the villa panel links here: #plans): the tabs, the drawing
-// and its room list (PlanViewer), and under them the villa in six figures.
+// and its room list (PlanViewer), and under them the villa in six figures,
+// their numbers counting up the first time they come onto the screen.
 export default function FloorPlans() {
   return (
     <section id="plans" aria-labelledby="plans-heading" className="scroll-mt-24 px-8 pt-32 pb-32 text-obsidian">
@@ -17,7 +19,10 @@ export default function FloorPlans() {
         {PLAN_SUMMARY.map(({ value, label }) => (
           <div key={label} className="flex flex-col-reverse gap-2">
             <dt className="font-satoshi text-xs font-medium tracking-[0.2em] text-obsidian/60 uppercase">{label}</dt>
-            <dd className="font-zodiak text-3xl leading-none lg:text-[2.4vw]">{value}</dd>
+            <dd className="font-zodiak text-3xl leading-none lg:text-[2.4vw]">
+              {/* Only the numbers count up; ≈, + WC and × stand. */}
+              <CountUp text={value} />
+            </dd>
           </div>
         ))}
       </dl>
