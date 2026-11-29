@@ -30,8 +30,9 @@ export const VILLAS: Villa[] = sitePlan.plots.map(({ id, row }) => ({
   status: SOLD.includes(id) ? "sold" : RESERVED.includes(id) ? "reserved" : "available",
 }));
 
-// Each row's platform, metres above the sea (HANDOFF: 20 / 35 / 50 m).
-export const ROW_ELEVATION: Record<number, number> = { 1: 20, 2: 35, 3: 50 };
+// Each row's view height, metres above the sea.
+export const ROW_ELEVATION: Record<number, number> = { 1: 21.6, 2: 36.6, 3: 51.6 };
+export const elevation = (row: number) => `${ROW_ELEVATION[row]} m above sea`;
 
 // Each row's distance to the sea in metres; null until given.
 export const SEA_DISTANCE: Record<number, number | null> = {

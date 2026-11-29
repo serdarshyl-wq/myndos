@@ -9,11 +9,11 @@ import VillaGallery from "@/components/ui/VillaGallery";
 import { useDialog } from "@/hooks/useDialog";
 import { useNarrow } from "@/hooks/useNarrow";
 import {
-  ROW_ELEVATION,
   SEA_DISTANCE,
   STATUS_LABEL,
   VILLAS,
   VILLA_SHARED,
+  elevation,
   plotSize,
   villaNumber,
 } from "@/lib/villas";
@@ -94,7 +94,7 @@ export default function VillaPanel({
         </div>
         <MiniPlan id={villa.id} className="mx-auto mt-6 w-56 lg:hidden" />
         <div className="mt-6">
-          <VillaGallery />
+          <VillaGallery id={villa.id} row={villa.row} />
         </div>
 
         <div data-panel-body className="px-8">
@@ -116,10 +116,7 @@ export default function VillaPanel({
             {[
               { label: "Plot", value: plotSize(villa.plot) },
               { label: "Row", value: `Row ${villa.row}` },
-              {
-                label: "Elevation",
-                value: `≈ ${ROW_ELEVATION[villa.row]} m above sea`,
-              },
+              { label: "Elevation", value: elevation(villa.row) },
               { label: "To the sea", value: sea ? `≈ ${sea} m` : "—" },
               ...VILLA_SHARED,
             ].map(({ label, value }) => (

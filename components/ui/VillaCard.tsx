@@ -1,7 +1,7 @@
 import * as m from "motion/react-m";
 import MiniPlan from "@/components/ui/MiniPlan";
 import StatusMark from "@/components/ui/StatusMark";
-import { ROW_ELEVATION, STATUS_LABEL, plotSize, villaNumber, type Villa } from "@/lib/villas";
+import { STATUS_LABEL, elevation, plotSize, villaNumber, type Villa } from "@/lib/villas";
 
 type Props = {
   villa: Villa;
@@ -60,7 +60,7 @@ export default function VillaCard({ villa, index, lit, picked, reduced, onHover,
         </span>
         <span>
           <span className={`block ${LABEL}`}>Row {row}</span>
-          <span className="mt-1 block text-base font-medium">≈ {ROW_ELEVATION[row]} m above sea</span>
+          <span className="mt-1 block text-base font-medium">{elevation(row)}</span>
         </span>
       </span>
     </m.button>
