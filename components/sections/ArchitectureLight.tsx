@@ -1,6 +1,7 @@
 import LightDiagram from "@/components/ui/LightDiagram";
 import LightStage from "@/components/ui/LightStage";
-import { ARCHITECTURE_TEXT, BODY, GOLDEN_SUN } from "@/lib/architecture";
+import { ARCHITECTURE_TEXT, GOLDEN_SUN } from "@/lib/architecture";
+import { BODY } from "@/lib/page";
 import { PLAN_SHAPES } from "@/lib/floorPlans";
 
 const LABEL = "font-satoshi text-xs font-medium tracking-[0.2em] text-obsidian/60 uppercase";

@@ -1,3 +1,4 @@
+import type { Block } from "@/lib/page";
 import { ROW_ELEVATION } from "@/lib/villas";
 import { VILLA_FACTS } from "@/lib/villaFacts";
 
@@ -6,10 +7,6 @@ import { VILLA_FACTS } from "@/lib/villaFacts";
 // rests on; the materials, each with where it is used (docs/interiors.md);
 // and the golden-hour sun.
 
-// The page's running text: Satoshi, at the size of Section 4's card text
-// (never under 1rem).
-export const BODY = "font-satoshi text-base leading-[1.6] lg:text-[max(0.95vw,1rem)]";
-
 export const ARCHITECTURE_TEXT = {
   intro: "Twenty-four houses, one design: stone below, plaster above, and every main room open to the sea.",
   materials: "Five materials, chosen to age well by the sea.",
@@ -17,14 +14,7 @@ export const ARCHITECTURE_TEXT = {
     "Four bedrooms, each with its own bathroom. Living spaces on the ground floor, bedrooms above, a roof terrace over the living wing.",
   light:
     "The sea façade faces south-west. At golden hour the low sun comes in through the living room's glass and reaches deep into the room.",
-};
-
-// A block: a photograph, a title, its text and the lines under it.
-export type Block = {
-  title: string;
-  image: { src: string; alt: string };
-  text?: string;
-  facts: string[];
+  closing: "Come and see it in the light it was designed for.",
 };
 
 export const ARCHITECTURE_IMAGE = {
@@ -121,9 +111,3 @@ export const INSIDE = [
     image: { src: "/images/s2_rooftop.webp", alt: "Roof terrace with a fire table and sofa above the sea at dusk" },
   },
 ];
-
-export const CLOSING = {
-  text: "Come and see it in the light it was designed for.",
-  villas: "See the villas",
-  viewing: "Book a viewing", // where every "Book a viewing" goes (WHATSAPP_URL)
-};

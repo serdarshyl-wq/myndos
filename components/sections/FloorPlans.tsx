@@ -1,7 +1,8 @@
 import CountUp from "@/components/ui/CountUp";
 import PlanViewer from "@/components/ui/PlanViewer";
 import { PLAN_BASE, PLAN_FLOORS } from "@/lib/floorPlans";
-import { ARCHITECTURE_TEXT, BODY } from "@/lib/architecture";
+import { ARCHITECTURE_TEXT } from "@/lib/architecture";
+import { BODY } from "@/lib/page";
 import { PLAN_SUMMARY } from "@/lib/villaFacts";
 
 // The floor plans (the villa panel links here: #plans): the tabs, the drawing

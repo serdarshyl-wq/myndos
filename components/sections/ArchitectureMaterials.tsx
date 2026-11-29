@@ -1,7 +1,8 @@
 import Image from "next/image";
 import RevealStage from "@/components/ui/RevealStage";
 import RiseRow from "@/components/ui/RiseRow";
-import { ARCHITECTURE_TEXT, BODY, MATERIALS } from "@/lib/architecture";
+import { ARCHITECTURE_TEXT, MATERIALS } from "@/lib/architecture";
+import { BODY } from "@/lib/page";
 
 // The materials, after "Made of the place": a palette of five cards side by
 // side, each a close-up (cropped to 3:4), its name and where it is used.

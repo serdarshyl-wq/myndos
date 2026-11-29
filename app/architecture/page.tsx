@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import ArchitectureClosing from "@/components/sections/ArchitectureClosing";
 import ArchitectureInside from "@/components/sections/ArchitectureInside";
-import ArchitectureIntro from "@/components/sections/ArchitectureIntro";
 import ArchitectureLight from "@/components/sections/ArchitectureLight";
 import ArchitectureMaterials from "@/components/sections/ArchitectureMaterials";
-import ArchitecturePrinciples from "@/components/sections/ArchitecturePrinciples";
+import FeatureBlocks from "@/components/sections/FeatureBlocks";
 import FloorPlans from "@/components/sections/FloorPlans";
-import { ARCHITECTURE_IMAGE } from "@/lib/architecture";
+import PageClosing from "@/components/sections/PageClosing";
+import PageIntro from "@/components/sections/PageIntro";
+import { ARCHITECTURE_IMAGE, ARCHITECTURE_TEXT, PRINCIPLES } from "@/lib/architecture";
 
 const title = "Architecture · Myndos Villas";
 const description =
@@ -30,13 +30,14 @@ export const metadata: Metadata = {
 export default function ArchitecturePage() {
   return (
     <main className="bg-bone">
-      <ArchitectureIntro />
-      <ArchitecturePrinciples />
+      <PageIntro title="Architecture" text={ARCHITECTURE_TEXT.intro} image={ARCHITECTURE_IMAGE} />
+      {/* TODO: copy (the principles' heading, for screen readers only) */}
+      <FeatureBlocks blocks={PRINCIPLES} label="Principles" />
       <ArchitectureMaterials />
       <FloorPlans />
       <ArchitectureLight />
       <ArchitectureInside />
-      <ArchitectureClosing />
+      <PageClosing text={ARCHITECTURE_TEXT.closing} />
     </main>
   );
 }
