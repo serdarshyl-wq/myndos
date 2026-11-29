@@ -45,7 +45,7 @@ export function useVillaPanel(plan: RefObject<HTMLElement | null>, reduced: bool
   const swap = useCallback(
     (id: number, step: 1 | -1) => {
       mount(id);
-      split.swap(step);
+      split.swap(step, id);
     },
     [mount, split],
   );
@@ -78,7 +78,7 @@ export function useVillaPanel(plan: RefObject<HTMLElement | null>, reduced: bool
       pushed.current = true;
       await toPlan(plan.current, reduced ? 0 : SPLIT.scrollFirst);
       mount(id);
-      await split.open();
+      await split.open(id);
       busy.current = false;
       // Closed (Escape, Back) while it was opening.
       if (readVilla(location.search) === null) void finishClose();
@@ -110,7 +110,7 @@ export function useVillaPanel(plan: RefObject<HTMLElement | null>, reduced: bool
       busy.current = true;
       await toPlan(plan.current, 0);
       mount(id);
-      await split.open(arriving);
+      await split.open(id, arriving);
       busy.current = false;
     };
     void sync(true);

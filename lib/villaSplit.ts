@@ -1,11 +1,11 @@
 import { ROW_ELEVATION } from "@/lib/villas";
 
-// Opening a villa. Wide screens: the site plan shrinks to the left while the
-// detail panel slides in from the right; both stay in view, nothing is
-// dimmed. Narrow screens: the plan stays, the panel rises as a full-screen
+// Opening a villa. Wide screens: the detail panel slides in from the right
+// while the site plan fills the column left of it, the open villa in its
+// middle; both stay in view, nothing is dimmed. Narrow screens: the plan stays, the panel rises as a full-screen
 // sheet. Reduced motion: the plan stays, the panel fades in over it.
 export const SPLIT = {
-  planScale: 0.55, // the panel takes the other 45%
+  column: 0.55, // the plan's share of the width; the panel takes the other 45%
   duration: 0.6, // s
   ease: "power3.inOut",
   fade: 0.2, // s, reduced motion

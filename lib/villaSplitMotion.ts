@@ -1,26 +1,52 @@
 import gsap from "gsap";
 import { NARROW } from "@/hooks/useNarrow";
+import { PLAN_PLOTS, PLAN_W } from "@/lib/sitePlanView";
 import { SPLIT } from "@/lib/villaSplit";
 
+// Wide screens, with motion: the plan beside the panel.
+export const besidePanel = (reduced: boolean) => !reduced && !matchMedia(NARROW).matches;
+
+// The left column beside the panel: under the header, down to the screen's
+// foot. The plan fills it like object-fit: cover (its sides may go), so its
+// scale is the larger of the two fits. Sizes are the plan's own, untransformed.
+const headerHeight = () => document.querySelector("header")?.offsetHeight ?? 0;
+const columnWidth = () => innerWidth * SPLIT.column;
+const coverScale = (stage: HTMLElement) =>
+  Math.max((innerHeight - headerHeight()) / stage.offsetHeight, columnWidth() / stage.offsetWidth);
+
 // The plan and the panel in one paused timeline (lib/villaSplit). Wide: the
-// panel slides in from the right while the plan shrinks to the left and moves
-// to the middle height of the screen under the header, its plot numbers
-// growing back so they read the same. Narrow: the panel rises from below.
-// Reduced motion: the panel fades in. Anything an earlier timeline left is
-// cleared first.
+// panel slides in from the right while the plan grows or shrinks (from its top
+// left) to fill the left column, its plot numbers scaled back so they read the
+// same; panTo moves it across. Narrow: the panel rises from below. Reduced
+// motion: the panel fades in. Anything an earlier timeline left is cleared
+// first.
 export function splitTimeline(stage: HTMLElement, aside: HTMLElement, reduced: boolean) {
   const numbers = stage.querySelectorAll("[data-plot-number]");
   gsap.set([stage, aside, ...numbers], { clearProps: "transform,opacity,visibility" });
   const tl = gsap.timeline({ paused: true, defaults: { duration: SPLIT.duration, ease: SPLIT.ease } });
   if (reduced) return tl.fromTo(aside, { autoAlpha: 0 }, { autoAlpha: 1, duration: SPLIT.fade, ease: "none" });
   if (matchMedia(NARROW).matches) return tl.fromTo(aside, { yPercent: 100 }, { yPercent: 0 });
-  const { top, height } = stage.getBoundingClientRect();
-  const header = document.querySelector("header")?.offsetHeight ?? 0;
-  const middle = (header + innerHeight) / 2 - (top + height / 2);
+  const scale = coverScale(stage);
+  const y = headerHeight() - stage.getBoundingClientRect().top;
   return tl
     .fromTo(aside, { xPercent: 100 }, { xPercent: 0 }, 0)
-    .fromTo(stage, { y: 0, scale: 1, transformOrigin: "0% 50%" }, { y: middle, scale: SPLIT.planScale }, 0)
-    .fromTo(numbers, { scale: 1, transformOrigin: "50% 50%" }, { scale: 1 / SPLIT.planScale }, 0);
+    .fromTo(stage, { y: 0, scale: 1, transformOrigin: "0% 0%" }, { y, scale }, 0)
+    .fromTo(numbers, { scale: 1, transformOrigin: "50% 50%" }, { scale: 1 / scale }, 0);
+}
+
+// Across, apart from the timeline (so another villa can move it while open):
+// the villa's plot at the column's middle, held so the plan still fills the
+// column; null: back to where it stood.
+export function panTo(stage: HTMLElement, id: number | null, instant = false) {
+  let x = 0;
+  if (id !== null) {
+    const width = columnWidth();
+    const full = stage.offsetWidth * coverScale(stage);
+    const centre = width / 2 - (PLAN_PLOTS[id - 1].center[0] / PLAN_W) * full;
+    x = Math.min(0, Math.max(width - full, centre));
+  }
+  if (instant) gsap.set(stage, { x });
+  else gsap.to(stage, { x, duration: SPLIT.duration, ease: SPLIT.ease, overwrite: "auto" });
 }
 
 // The panel's content coming in for another villa, from the side it lies on.
