@@ -147,6 +147,44 @@ export function stairLines(s: Stair) {
   return out.join("");
 }
 
+// Where a point lies in the frame, as shares of its width and height from
+// its top left (for what is laid over the drawing in HTML).
+export const share = ([x, y]: Point): Point => [
+  (x - FRAME.x0) / (FRAME.x1 - FRAME.x0),
+  (FRAME.y1 - y) / (FRAME.y1 - FRAME.y0),
+];
+
+// How long a line through p, along x (axis 0) or y (1), stays inside the
+// rings either side of p: twice the nearer side, the room a label centred
+// on p has along that axis.
+function spanAt(rings: Point[][], p: Point, axis: 0 | 1) {
+  const other = axis === 0 ? 1 : 0;
+  const cuts: number[] = [];
+  for (const points of rings) {
+    points.forEach((a, i) => {
+      const b = points[(i + 1) % points.length];
+      if (a[other] <= p[other] === b[other] <= p[other]) return;
+      const t = (p[other] - a[other]) / (b[other] - a[other]);
+      cuts.push(a[axis] + t * (b[axis] - a[axis]));
+    });
+  }
+  const before = Math.max(...cuts.filter((c) => c <= p[axis]));
+  const after = Math.min(...cuts.filter((c) => c >= p[axis]));
+  return 2 * Math.min(p[axis] - before, after - p[axis]);
+}
+
+export const roomAt = (rings: Point[][], p: Point) => ({
+  width: spanAt(rings, p, 0),
+  height: spanAt(rings, p, 1),
+});
+
+// Water: thin lines along a pool, every `gap` m.
+export function water([x0, x1, y0, y1]: Rect, gap: number) {
+  const out: string[] = [];
+  for (let y = y0 + gap; y < y1 - gap / 4; y += gap) out.push(line([x0, y], [x1, y]));
+  return out.join("");
+}
+
 // Reed slats across a pergola canopy, every 0.3 m.
 export function slats([x0, x1, y0, y1]: Rect) {
   const out: string[] = [];

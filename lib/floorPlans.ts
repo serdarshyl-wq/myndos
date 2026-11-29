@@ -2,13 +2,17 @@ import plans from "@/lib/plans/plans.json";
 import summary from "@/lib/plans/summary.json";
 import {
   box,
+  corners,
   doorSwing,
   hostWall,
   line,
   openingMarks,
   railing,
   ring,
+  roomAt,
+  share,
   slats,
+  water,
   FRAME,
   VIEW_BOX,
   stairLines,
@@ -27,8 +31,20 @@ import {
 // A surface: an opaque mix of obsidian into bone, `tint` per cent.
 export type PlanFill = { d: string; tint: number };
 // What the room list names: lit when it or its row is hovered or focused.
-// under: on the ground, drawn under the floor's own surfaces (the roofs over it).
-export type PlanItem = { id: string; name: string; m2: number; d: string; evenOdd?: boolean; under?: boolean };
+// n: its number in the list (the plan shows it where the name does not fit).
+// label: where its name is centred (shares of the frame) and the room it has
+// there, in metres. under: on the ground, drawn under the floor's own
+// surfaces (the roofs over it).
+export type PlanItem = {
+  id: string;
+  name: string;
+  m2: number;
+  n: number;
+  d: string;
+  label: { at: Point; width: number; height: number };
+  evenOdd?: boolean;
+  under?: boolean;
+};
 export type PlanBase = typeof PLAN_BASE;
 export type PlanFloor = {
   id: "ground" | "upper" | "roof";
@@ -43,7 +59,7 @@ export type PlanFloor = {
 };
 
 type Wall = { id: string; kind: string; rect: Rect };
-type Room = { id: string; name: string; polygon: Point[]; net_m2: number };
+type Room = { id: string; name: string; polygon: Point[]; net_m2: number; label: Point | null };
 type FloorData = { walls: Wall[]; doors: Door[]; openings: string[]; rooms: Room[] };
 type Layer = Record<string, unknown>;
 
@@ -97,8 +113,30 @@ const bounds = (points: Point[]): Rect => {
   return [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
 };
 
+// A listed room or area: its outline (one or more rings) and where its name
+// goes (the plan's own label point, else `at`).
+const item = (
+  id: string,
+  name: string,
+  m2: number,
+  n: number,
+  rings: Point[][],
+  at: Point,
+  extra?: Pick<PlanItem, "evenOdd" | "under">,
+): PlanItem => ({
+  id,
+  name,
+  m2,
+  n,
+  d: rings.map(ring).join(""),
+  label: { at: share(at), ...roomAt(rings, at) },
+  ...extra,
+});
+
 // The ground around the house, under every floor: terrace, court and pool;
-// and the frame (scale: the share of its width that is 5 m).
+// and the frame (scale: the share of its width that is 5 m). The water is
+// bone with thin lines along it, the step at its head clear; the infinity
+// edge one line.
 export const PLAN_BASE = {
   viewBox: VIEW_BOX,
   aspect: (FRAME.x1 - FRAME.x0) / (FRAME.y1 - FRAME.y0),
@@ -108,9 +146,12 @@ export const PLAN_BASE = {
     { d: court.walls.map((w) => box(w.rect)).join(""), tint: 30 },
     { d: box(decks.planter.rect), tint: 12 },
     { d: box(pool.coping.rect), tint: 9 },
-    { d: box(pool.water.rect), tint: 15 },
-    { d: box(pool.entry_step.rect) + box(pool.catch_basin.rect), tint: 21 },
+    { d: box(pool.water.rect), tint: 0 },
+    { d: box(pool.catch_basin.rect), tint: 14 },
   ] satisfies PlanFill[],
+  faint:
+    water([pool.water.rect[0], pool.entry_step.rect[0], pool.inner[0][1], pool.water.rect[3]], 0.25) +
+    box(pool.entry_step.rect),
   details: line([pool.water.rect[0], pool.inner[0][1]], [pool.water.rect[1], pool.inner[0][1]]),
 };
 
@@ -141,11 +182,21 @@ function interior(id: "ground" | "upper") {
   }
   const pieces = (kind: (w: Wall) => boolean) =>
     walls.filter(kind).flatMap((w) => wallPieces(w.rect, cuts.get(w)!)).map(box).join("");
-  const [stair] = floor(id).layers.stairs as unknown as Stair[];
+  const [stair] = floor(id).layers.stairs as unknown as (Stair & { bottom_landing: Point[] })[];
   details.push(stairLines(stair));
+  // The stair has no label point: its name goes on the landing at its foot.
+  const [sx0, sx1, ly0, ly1] = [...bounds(stair.winders).slice(0, 2), ...bounds(stair.bottom_landing).slice(2)];
+  const landing: Point = [(sx0 + sx1) / 2, (ly0 + ly1) / 2];
+  // The kitchen's point is beside its island; its name goes in front of the
+  // island and the counter instead, where it has the kitchen's whole width.
+  const front = (r: Room): Point => {
+    const [x0, x1, y0] = bounds(r.polygon);
+    return [(x0 + x1) / 2, (y0 + Math.min(fittings.island.rect[2], fittings.side_counter.rect[2])) / 2];
+  };
+  const at = (r: Room) => (r.id === "kitchen" ? front(r) : (r.label ?? landing));
   return {
     rooms: { d: rooms.map((r) => ring(r.polygon)).join(""), tint: 0 },
-    items: rooms.map((r) => ({ id: r.id, name: r.name, m2: r.net_m2, d: ring(r.polygon) })),
+    items: rooms.map((r, i) => item(r.id, r.name, r.net_m2, i + 1, [r.polygon], at(r))),
     details: details.join(""),
     faint: faint.join(""),
     walls: pieces((w) => w.kind !== "partition"),
@@ -165,6 +216,7 @@ const glass = terrace.glass_railing.map(railing).join("");
 const ground = interior("ground");
 const first = interior("upper");
 const area = (m2: number) => Math.round(m2 * 100) / 100;
+const terraces = summary.terraces_m2;
 
 export const PLAN_FLOORS: PlanFloor[] = [
   {
@@ -202,19 +254,17 @@ export const PLAN_FLOORS: PlanFloor[] = [
       { d: box(lounge.fire_table.rect), tint: 30 },
       { d: box(roofs.chimney.rect), tint: 60 },
     ],
+    // Name points: the terrace above its lounge, the deck east of the
+    // pergola, the court clear of the roof over it, the middle of the pool.
     items: [
-      { id: "roof_terrace", name: "Roof terrace", m2: area(summary.terraces_m2.upper_terrace_plus_3_30), d: ring(terrace.polygon) },
-      { id: "terrace_step", name: "Terrace step", m2: area(summary.terraces_m2.terrace_step_plus_3_60), d: ring(step.polygon) },
-      {
-        id: "pool_terrace",
-        name: "Pool terrace",
-        m2: area(summary.terraces_m2.pool_terrace_paving_0_00),
-        d: ring(DECK_OUTLINE) + ring(HOUSE),
+      item("roof_terrace", "Roof terrace", area(terraces.upper_terrace_plus_3_30), 1, [terrace.polygon], [-6.4, 7.4]),
+      item("terrace_step", "Terrace step", area(terraces.terrace_step_plus_3_60), 2, [step.polygon], [-2.65, 5.1]),
+      item("pool_terrace", "Pool terrace", area(terraces.pool_terrace_paving_0_00), 3, [DECK_OUTLINE, HOUSE], [8, -4.4], {
         evenOdd: true,
         under: true,
-      },
-      { id: "entry_court", name: "Entry court", m2: area(summary.terraces_m2.entry_court_0_00), d: ring(COURT), under: true },
-      { id: "pool", name: "Pool", m2: summary.pool.water_area_m2, d: box(bounds(pool.inner)), under: true },
+      }),
+      item("entry_court", "Entry court", area(terraces.entry_court_0_00), 4, [COURT], [0, 15.2], { under: true }),
+      item("pool", "Pool", summary.pool.water_area_m2, 5, [corners(bounds(pool.inner))], [-4.5, -9.4], { under: true }),
     ],
     details: glass + [...lounge.l_bench.back_upstands, ...lounge.l_bench.seats, lounge.fire_table.rect].map(box).join(""),
     faint: slats(pergola.canopy.rect),

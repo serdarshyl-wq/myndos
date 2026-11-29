@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import PlanDrawing from "@/components/ui/PlanDrawing";
+import PlanLabels from "@/components/ui/PlanLabels";
 import PlanLegend from "@/components/ui/PlanLegend";
 import { PILL, PillFace } from "@/components/ui/PillButton";
 import type { PlanBase, PlanFloor } from "@/lib/floorPlans";
@@ -52,7 +53,7 @@ export default function PlanViewer({ base, floors, compact = false }: Props) {
       {/* Sized by its proportions, so the browser can leave it undrawn until
           it nears the screen (content-visibility) without the page's height
           changing under the scroll triggers below. */}
-      <div className="[content-visibility:auto]" style={{ aspectRatio: base.aspect }}>
+      <div className="relative [content-visibility:auto]" style={{ aspectRatio: base.aspect }}>
         <PlanDrawing
           base={base}
           floors={floors}
@@ -61,6 +62,7 @@ export default function PlanViewer({ base, floors, compact = false }: Props) {
           onLight={compact ? undefined : setHovered}
           label={compact ? `${floor.label} plan` : undefined}
         />
+        <PlanLabels floors={floors} shown={shown} frameWidth={5 / base.scale} numbered={!compact} />
       </div>
       <PlanLegend scale={base.scale} />
     </figure>
@@ -115,9 +117,15 @@ export default function PlanViewer({ base, floors, compact = false }: Props) {
                   onClick={() => setPinned(pinned === item.id ? null : item.id)}
                   className={`flex w-full items-baseline justify-between gap-6 border-b border-obsidian/15 px-4 py-3 text-left font-satoshi text-base font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-obsidian ${lit === item.id ? "bg-obsidian/5" : ""}`}
                 >
-                  <span>
-                    {item.name}
-                    <span className="sr-only">,</span>
+                  <span className="flex items-baseline gap-4">
+                    {/* The number the plan shows where the name does not fit. */}
+                    <span aria-hidden className="w-6 text-xs tracking-[0.2em] text-obsidian/60 tabular-nums">
+                      {String(item.n).padStart(2, "0")}
+                    </span>
+                    <span>
+                      {item.name}
+                      <span className="sr-only">,</span>
+                    </span>
                   </span>
                   <span className="tabular-nums">{area(item.m2)}</span>
                 </button>

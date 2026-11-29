@@ -48,6 +48,7 @@ export default function PlanDrawing({ base, floors, shown, lit, onLight, label }
       className="block h-auto w-full"
     >
       <Fills fills={base.fills} />
+      <path d={base.faint} className="fill-none stroke-obsidian/35" strokeWidth={0.75} {...LINE} />
       <path d={base.details} className="fill-none stroke-obsidian/50" strokeWidth={1} {...LINE} />
       {floors.map((floor, i) => (
         <g
