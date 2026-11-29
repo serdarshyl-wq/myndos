@@ -18,18 +18,22 @@ const coverScale = (stage: HTMLElement) =>
 // panel slides in from the right while the plan grows or shrinks (from its top
 // left) to fill the left column, its plot numbers scaled back so they read the
 // same; panTo moves it across. Narrow: the panel rises from below. Reduced
-// motion: the panel fades in. Anything an earlier timeline left is cleared
-// first.
+// motion: the panel fades in. Beside the plan, a bone strip the header's
+// height ([data-header-veil]) fades in under the header, so no page text
+// shows behind it. Anything an earlier timeline left is cleared first.
 export function splitTimeline(stage: HTMLElement, aside: HTMLElement, reduced: boolean) {
   const numbers = stage.querySelectorAll("[data-plot-number]");
-  gsap.set([stage, aside, ...numbers], { clearProps: "transform,opacity,visibility" });
+  const veil = document.querySelector<HTMLElement>("[data-header-veil]");
+  gsap.set([stage, aside, ...numbers, veil], { clearProps: "transform,opacity,visibility" });
+  gsap.set(veil, { height: headerHeight() });
   const tl = gsap.timeline({ paused: true, defaults: { duration: SPLIT.duration, ease: SPLIT.ease } });
-  if (reduced) return tl.fromTo(aside, { autoAlpha: 0 }, { autoAlpha: 1, duration: SPLIT.fade, ease: "none" });
+  if (reduced) return tl.fromTo([aside, veil], { autoAlpha: 0 }, { autoAlpha: 1, duration: SPLIT.fade, ease: "none" });
   if (matchMedia(NARROW).matches) return tl.fromTo(aside, { yPercent: 100 }, { yPercent: 0 });
   const scale = coverScale(stage);
   const y = headerHeight() - stage.getBoundingClientRect().top;
   return tl
     .fromTo(aside, { xPercent: 100 }, { xPercent: 0 }, 0)
+    .fromTo(veil, { autoAlpha: 0 }, { autoAlpha: 1 }, 0)
     .fromTo(stage, { y: 0, scale: 1, transformOrigin: "0% 0%" }, { y, scale }, 0)
     .fromTo(numbers, { scale: 1, transformOrigin: "50% 50%" }, { scale: 1 / scale }, 0);
 }

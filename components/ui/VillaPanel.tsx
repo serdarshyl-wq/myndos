@@ -4,6 +4,7 @@ import type { RefObject } from "react";
 import EnquiryForm from "@/components/ui/EnquiryForm";
 import FloorPlan from "@/components/ui/FloorPlan";
 import MiniPlan from "@/components/ui/MiniPlan";
+import { PILL, PillFace } from "@/components/ui/PillButton";
 import StatusMark from "@/components/ui/StatusMark";
 import VillaGallery from "@/components/ui/VillaGallery";
 import { useDialog } from "@/hooks/useDialog";
@@ -143,9 +144,9 @@ export default function VillaPanel({
               <button
                 type="button"
                 onClick={onSeeAvailable}
-                className="mt-6 h-12 rounded-full bg-obsidian px-8 font-satoshi text-sm font-medium tracking-[0.2em] text-bone uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obsidian"
+                className={`${PILL} mt-6 border-obsidian tracking-[0.2em] uppercase`}
               >
-                See available villas
+                <PillFace label="See available villas" tone="dark" className="flex h-12 items-center px-8" />
               </button>
             </div>
           ) : (

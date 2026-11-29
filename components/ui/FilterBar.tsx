@@ -1,7 +1,8 @@
+import { PILL, PillFace } from "@/components/ui/PillButton";
 import { ROW_CHIPS, SORTS, STATUS_CHIPS, type VillaFilters } from "@/lib/villaFilters";
 
-const CHIP =
-  "h-11 rounded-full border px-5 font-satoshi text-sm font-medium transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian";
+const SELECT =
+  "h-11 rounded-full border border-obsidian/20 bg-bone px-5 font-satoshi text-sm font-medium text-obsidian focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian";
 
 function Chips<T>({
   label,
@@ -24,9 +25,9 @@ function Chips<T>({
             type="button"
             aria-pressed={on}
             onClick={() => onChange(chip.value)}
-            className={`${CHIP} ${on ? "border-obsidian bg-obsidian text-bone" : "border-obsidian/20 text-obsidian hover:border-obsidian"}`}
+            className={`${PILL} ${on ? "border-obsidian" : "border-obsidian/20"}`}
           >
-            {chip.label}
+            <PillFace label={chip.label} tone={on ? "dark" : "light"} className="flex h-11 items-center px-5" />
           </button>
         );
       })}
@@ -52,7 +53,7 @@ export default function FilterBar({
         <select
           value={filters.sort}
           onChange={(event) => onChange({ sort: event.target.value as VillaFilters["sort"] })}
-          className={`${CHIP} border-obsidian/20 bg-bone text-obsidian`}
+          className={SELECT}
         >
           {SORTS.map(({ label, value }) => (
             <option key={value} value={value}>

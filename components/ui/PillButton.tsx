@@ -7,32 +7,59 @@ type PillButtonProps = {
   attrs?: Record<`data-${string}`, string>;
 };
 
-const LINE = "transition-[clip-path] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]";
+type Tone = "light" | "dark";
 
-// The site's rounded button: obsidian label on bone. Hover / focus: a line
-// rises from the bottom edge, and below it the label is bone. With "fill" the
-// background there is obsidian, so the colours invert along that line; with
-// "clear" the bone falls away above the line too, and only the label is left.
-// The overlay overhangs the button by a pixel, and the bone sits on the label
-// below it rather than on the button, so the rounded clip leaves no bone rim.
-export default function PillButton({ label, onClick, href, hover = "fill", className, attrs }: PillButtonProps) {
-  const clear = hover === "clear";
-  const style = `group inline-block overflow-hidden rounded-full font-satoshi text-base font-medium text-obsidian focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone ${className ?? ""}`;
-  const face = (
+// A rounded button on the bone page, around a PillFace.
+export const PILL =
+  "group relative overflow-hidden rounded-full border font-satoshi text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian";
+
+const LINE = "transition-[clip-path] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]";
+const FACE: Record<Tone, string> = { light: "bg-bone text-obsidian", dark: "bg-obsidian text-bone" };
+// Light: it overhangs the button by a pixel (over any border), so the rounded
+// clip leaves no bone rim. Dark: it stays inside, so the obsidian border
+// still draws the button on the bone page.
+const RISE: Record<Tone, string> = { light: "-inset-px bg-obsidian text-bone", dark: "inset-0 bg-bone text-obsidian" };
+
+// The site's pill hover, shared by every rounded button: on hover / focus a
+// line rises from the bottom edge, and below it the colours swap. Light is
+// obsidian on bone; dark the other way. With `clear` the bone falls away above
+// the line too and only the label is left (bone, for buttons over pictures).
+// Its button is the group, clips it (rounded-full, overflow-hidden) and is
+// positioned; `className` sizes the face.
+export function PillFace({
+  label,
+  tone = "light",
+  clear = false,
+  className,
+}: {
+  label: string;
+  tone?: Tone;
+  clear?: boolean;
+  className: string;
+}) {
+  return (
     <>
       <span
-        className={`block bg-bone px-6 py-3 ${clear ? `${LINE} [clip-path:inset(0_0_0_0)] group-hover:[clip-path:inset(0_0_100%_0)] group-focus-visible:[clip-path:inset(0_0_100%_0)]` : ""}`}
+        className={`block ${className} ${FACE[tone]} ${clear ? `${LINE} [clip-path:inset(0_0_0_0)] group-hover:[clip-path:inset(0_0_100%_0)] group-focus-visible:[clip-path:inset(0_0_100%_0)]` : ""}`}
       >
         {label}
       </span>
       <span
         aria-hidden
-        className={`absolute -inset-px flex items-center justify-center text-bone ${clear ? "" : "bg-obsidian"} ${LINE} [clip-path:inset(100%_0_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)]`}
+        className={`absolute flex items-center justify-center ${clear ? "-inset-px text-bone" : RISE[tone]} ${LINE} [clip-path:inset(100%_0_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)]`}
       >
         {label}
       </span>
     </>
   );
+}
+
+// The site's rounded button over pictures: obsidian label on bone, with the
+// shared pill hover (PillFace); "fill" turns it obsidian, "clear" leaves the
+// label alone.
+export default function PillButton({ label, onClick, href, hover = "fill", className, attrs }: PillButtonProps) {
+  const style = `group inline-block overflow-hidden rounded-full font-satoshi text-base font-medium text-obsidian focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone ${className ?? ""}`;
+  const face = <PillFace label={label} clear={hover === "clear"} className="px-6 py-3" />;
 
   return href ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={style} {...attrs}>

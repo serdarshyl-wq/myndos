@@ -13,10 +13,10 @@ export default function VillasHead() {
     <header className="grid grid-cols-[1fr_auto] items-end gap-12 px-8 pt-28 pb-6 text-obsidian">
       <div>
         {/* TODO: copy */}
-        <h1 className="font-zodiak text-[3.5vw] leading-none font-normal">Villas</h1>
+        <h1 className="scroll-mt-24 font-zodiak text-[3.5vw] leading-none font-normal">Villas</h1>
         {/* TODO: copy (short text under the title) */}
       </div>
-      <dl className="flex gap-12">
+      <dl className="flex scroll-mt-24 gap-12">
         {STATUSES.map((status) => (
           <div key={status} className="flex flex-col-reverse gap-2">
             <dt className="flex items-center gap-3 font-satoshi text-sm font-medium tracking-[0.2em] uppercase">

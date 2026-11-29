@@ -8,20 +8,10 @@ const Y0 = (y0 - PAD) * PLAN_H;
 const W = (x1 - x0 + 2 * PAD) * PLAN_W;
 const H = (y1 - y0 + 2 * PAD) * PLAN_H;
 
-// The 24 plots in small, one filled: a card's corner, the villa sheet's top.
-export default function MiniPlan({
-  id,
-  className = "w-28 shrink-0",
-}: {
-  id: number;
-  className?: string;
-}) {
+// The 24 plots in small, one filled: the villa sheet's top (narrow screens).
+export default function MiniPlan({ id, className }: { id: number; className: string }) {
   return (
-    <svg
-      viewBox={`${X0} ${Y0} ${W} ${H}`}
-      aria-hidden
-      className={`h-auto ${className}`}
-    >
+    <svg viewBox={`${X0} ${Y0} ${W} ${H}`} aria-hidden className={`h-auto ${className}`}>
       {PLAN_PLOTS.map((plot) => (
         <polygon
           key={plot.id}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { PILL, PillFace } from "@/components/ui/PillButton";
 import { sendEnquiry, type Enquiry } from "@/lib/enquiry";
 import { villaNumber } from "@/lib/villas";
 
@@ -61,10 +62,14 @@ export default function EnquiryForm({ villa, kind }: { villa: number; kind: Enqu
       <button
         type="submit"
         disabled={state !== "idle"}
-        className="mt-2 h-12 rounded-full bg-obsidian font-satoshi text-sm font-medium tracking-[0.2em] text-bone uppercase disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-obsidian"
+        className={`${PILL} mt-2 border-obsidian tracking-[0.2em] uppercase disabled:opacity-60`}
       >
         {/* TODO: copy */}
-        {kind === "waitlist" ? "Join the waitlist" : "Send request"}
+        <PillFace
+          label={kind === "waitlist" ? "Join the waitlist" : "Send request"}
+          tone="dark"
+          className="flex h-12 items-center justify-center"
+        />
       </button>
       <p role="status" className="min-h-5 font-satoshi text-sm text-obsidian">
         {/* TODO: copy */}

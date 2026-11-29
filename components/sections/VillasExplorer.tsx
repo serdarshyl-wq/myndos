@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
-import { LazyMotion } from "motion/react";
 import SitePlan from "@/components/sections/SitePlan";
 import VillaList from "@/components/sections/VillaList";
+import FilterBar from "@/components/ui/FilterBar";
 import VillaPanel from "@/components/ui/VillaPanel";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useVillaFilters } from "@/hooks/useVillaFilters";
@@ -11,14 +11,13 @@ import { useVillaPanel } from "@/hooks/useVillaPanel";
 import { filterVillas } from "@/lib/villaFilters";
 import { stepIn } from "@/lib/villas";
 
-// Motion's layout features (cards moving to new places) load after the page.
-const motionFeatures = () => import("motion/react").then((mod) => mod.domMax);
-
-// The Villas page: its head, the site plan, the list, and the detail panel.
-// Plan and list share what is hovered and picked: a hovered card lifts its
-// plot, a hovered plot lights its card. The filters (kept in the URL) choose
-// the cards and fade the other plots. A plot or a card opens its villa
-// (useVillaPanel: the plan shrinks aside for the panel).
+// The Villas page: its head, the filters, the site plan, the list, and the
+// detail panel. Plan and list share what is hovered and picked: a hovered row
+// lights its plot, a hovered plot lights its row. The filters (kept in the
+// URL) choose the rows and fade the other plots. A plot or a row opens its
+// villa (useVillaPanel: the plan moves aside for the panel). While it is
+// open, a bone strip under the header ([data-header-veil]) hides the page
+// behind it.
 export default function VillasExplorer({ head }: { head: ReactNode }) {
   const plan = useRef<HTMLElement>(null);
   const [filters, setFilters] = useVillaFilters();
@@ -37,8 +36,11 @@ export default function VillasExplorer({ head }: { head: ReactNode }) {
   );
 
   return (
-    <LazyMotion features={motionFeatures} strict>
+    <>
       {head}
+      <div className="scroll-mt-24 px-8 pb-6">
+        <FilterBar filters={filters} onChange={setFilters} />
+      </div>
       <SitePlan
         ref={plan}
         hover={openId === null ? hover : null}
@@ -48,16 +50,18 @@ export default function VillasExplorer({ head }: { head: ReactNode }) {
         onHover={setHover}
         onOpen={openVilla}
       />
+      {/* A change of filters starts the list over at its first rows. */}
       <VillaList
+        key={`${filters.status}-${filters.row}-${filters.sort}`}
         villas={villas}
-        filters={filters}
         hover={hover}
         picked={picked}
-        reduced={reduced}
-        onFilters={setFilters}
         onHover={setHover}
         onOpen={openVilla}
       />
+      {openId !== null && (
+        <div data-header-veil aria-hidden className="pointer-events-none invisible fixed inset-x-0 top-0 z-44 bg-bone" />
+      )}
       <VillaPanel
         ref={panel}
         id={openId}
@@ -66,6 +70,6 @@ export default function VillasExplorer({ head }: { head: ReactNode }) {
         onStep={(step) => openId && openVilla(stepIn(villas, openId, step), step)}
         onSeeAvailable={seeAvailable}
       />
-    </LazyMotion>
+    </>
   );
 }

@@ -20,6 +20,10 @@ export const ROW_CHIPS: { label: string; value: number | null }[] = [
   { label: "Row 2", value: 2 },
   { label: "Row 3", value: 3 },
 ];
+// The list under the plan shows this many rows, and this many more per
+// "View more"; a change of filters starts it over.
+export const LIST_STEP = 8;
+
 export const SORTS: { label: string; value: VillaSort }[] = [
   { label: "Villa no", value: "number" },
   { label: "Plot size, largest first", value: "plot" },
