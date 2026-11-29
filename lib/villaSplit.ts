@@ -9,7 +9,12 @@ export const SPLIT = {
   fade: 0.2, // s, reduced motion
   scrollFirst: 0.8, // s, the page scrolls to the plan first
   swap: { x: 24, duration: 0.35 }, // px, s: the panel's content changing villa
+  // s: the quote's lines rising over the plan as it shrinks (wide screens)
+  quote: { at: 0.3, line: 0.7, stagger: 0.12, ease: "power3.out" },
 };
+
+// Over the shrunk plan, in the room it leaves above it.
+export const SPLIT_QUOTE = ["Above the harbour", "of ancient Myndos."];
 
 // The panel's pictures, the same for all 24 villas: the first is shown large
 // on opening; the strip under it picks the others.

@@ -4,6 +4,7 @@ import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
 import { LazyMotion } from "motion/react";
 import SitePlan from "@/components/sections/SitePlan";
 import VillaList from "@/components/sections/VillaList";
+import SplitQuote from "@/components/ui/SplitQuote";
 import VillaPanel from "@/components/ui/VillaPanel";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useVillaFilters } from "@/hooks/useVillaFilters";
@@ -39,15 +40,19 @@ export default function VillasExplorer({ head }: { head: ReactNode }) {
   return (
     <LazyMotion features={motionFeatures} strict>
       {head}
-      <SitePlan
-        ref={plan}
-        hover={openId === null ? hover : null}
-        picked={picked}
-        open={openId}
-        kept={kept}
-        onHover={setHover}
-        onOpen={openVilla}
-      />
+      <div className="relative">
+        <SitePlan
+          ref={plan}
+          hover={openId === null ? hover : null}
+          picked={picked}
+          open={openId}
+          kept={kept}
+          onHover={setHover}
+          onOpen={openVilla}
+        />
+        {/* Only beside the shrunk plan; with reduced motion the plan stays whole. */}
+        {openId !== null && !reduced && <SplitQuote />}
+      </div>
       <VillaList
         villas={villas}
         filters={filters}
