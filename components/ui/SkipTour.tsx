@@ -20,7 +20,7 @@ export default function SkipTour() {
       label={TOUR_SKIP.label}
       onClick={skip}
       attrs={{ "data-tour": "skip" }}
-      className="invisible absolute right-8 bottom-8 z-10 opacity-0 motion-reduce:hidden"
+      className="tour-skip invisible absolute z-10 opacity-0 motion-reduce:hidden"
     />
   );
 }

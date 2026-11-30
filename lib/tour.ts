@@ -118,10 +118,8 @@ export const TOUR_ROOM = { far: 0.03, near: 0.1, onDive: 0.4 };
 
 // Stop texts (lib/constants.ts: TOUR_STOPS), bottom left over the scene.
 // Durations are in screens of scroll.
+// The stop texts' sizes and places: tour.css.
 export const TOUR_TEXT = {
-  titleSize: 3.6, // vw
-  textSize: 1.04, // vw
-  textWidth: 23, // vw
   // Soft dark shadow under the light text, like the hero title's; in em.
   textShadow: "0 0.05em 0.29em rgba(42, 39, 37, 0.45)",
   // Where in the scroll a stop's text opens (screens): `settle` into the

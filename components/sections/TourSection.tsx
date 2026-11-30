@@ -22,12 +22,12 @@ export default function TourSection() {
       <h2 id="tour-heading" className="sr-only">
         Villa tour
       </h2>
-      <TourStage className="relative h-svh overflow-hidden bg-bone text-obsidian">
+      <TourStage className="tour-stage relative overflow-hidden bg-bone text-obsidian">
         <Marquee
           text={text}
           separator={separator}
           repeat={repeat}
-          className="tour-marquee absolute inset-x-0 top-1/2 -translate-y-1/2 font-satoshi leading-none font-medium uppercase"
+          className="tour-marquee absolute inset-x-0 -translate-y-1/2 font-satoshi leading-none font-medium uppercase"
           attrs={{ "data-tour": "marquee" }}
         />
 

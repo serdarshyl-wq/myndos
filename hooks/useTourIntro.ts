@@ -112,6 +112,9 @@ export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: bool
               ease: WAVE_EASE,
               duration: letter,
               stagger: (openTime.title - letter) / Math.max(chars.length - 1, 1),
+              // 2D moves: with 3D ones every rising letter became a compositor
+              // layer of its own, too many for a phone's GPU (as in About).
+              force3D: false,
             },
             0,
           );
