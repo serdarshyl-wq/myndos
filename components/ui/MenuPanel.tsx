@@ -62,10 +62,17 @@ export default function MenuPanel({
               >
                 {SITE_PAGES.map(({ label, href }) => (
                   // Each link rises out from under its own row (leading 1.2 keeps the
-                  // descenders inside the link's own clip). Picking another page
-                  // leaves the menu to close under the page transition's fog
-                  // (Header); picking this page closes it at once.
-                  <li key={href} className="overflow-hidden pb-[0.15em]" onClick={href === page ? onClose : undefined}>
+                  // descenders inside the link's own clip). Picking one leaves the
+                  // menu to close under the page transition's clouds (Header);
+                  // only this page under another query (/villas?villa=07) goes
+                  // without them, and closes it at once.
+                  <li
+                    key={href}
+                    className="overflow-hidden pb-[0.15em]"
+                    onClick={() => {
+                      if (href === page && location.search) onClose();
+                    }}
+                  >
                     <m.div
                       variants={{
                         hidden: { y: "110%" },

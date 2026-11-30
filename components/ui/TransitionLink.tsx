@@ -2,21 +2,26 @@
 
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import { useTransitionGo } from "@/components/TransitionProvider";
+import { usePageNavigate } from "@/components/PageTransition";
 
-// Every link of the site: Next's Link (prefetching on hover as ever), whose
-// click to another page of the site goes through the page transition
-// (TransitionProvider). Others (mail, phone, another site, the same page, a
-// new tab) it leaves alone.
-export default function TransitionLink({ href, onClick, ...props }: ComponentProps<typeof Link> & { href: string }) {
-  const go = useTransitionGo();
+// Every link of the site: Next's Link (prefetching as ever). Next decides
+// what it navigates itself (not a new tab, a modified click, a download or
+// another site) and asks first (onNavigate); those go through the page
+// transition (PageTransition) instead. A place on this page (#plans) or this
+// page under another query (/villas?villa=07 -> /villas) stays Next's own.
+export default function TransitionLink({ href, onNavigate, ...props }: ComponentProps<typeof Link> & { href: string }) {
+  const navigate = usePageNavigate();
 
   return (
     <Link
       href={href}
-      onClick={(event) => {
-        onClick?.(event);
-        go?.(event, href);
+      onNavigate={(event) => {
+        onNavigate?.(event);
+        if (!navigate) return;
+        const url = new URL(href, location.href);
+        if (url.pathname === location.pathname && (url.hash !== "" || url.search !== location.search)) return;
+        event.preventDefault();
+        navigate(href);
       }}
       {...props}
     />
