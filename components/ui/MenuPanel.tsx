@@ -11,7 +11,7 @@ import { MENU } from "@/lib/menu";
 // grow to cover the screen, in px.
 export type MenuOrigin = { x: number; y: number; r: number };
 
-const SMALL = "font-satoshi text-base leading-[1.2] font-medium focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-obsidian";
+const SMALL = "menu-small font-satoshi text-base leading-[1.2] font-medium focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-obsidian";
 
 // The menu panel (lib/menu.ts): bone with obsidian text, under the header.
 // The site's pages in the middle, the e-mail address and the WhatsApp number
@@ -44,7 +44,7 @@ export default function MenuPanel({
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-44 flex flex-col bg-bone px-8 pb-8 text-obsidian"
+            className="menu-panel fixed inset-0 z-44 flex flex-col bg-bone px-8 pb-8 text-obsidian"
             initial={{ clipPath: circle(0) }}
             animate={{ clipPath: circle(origin.r) }}
             exit={{ clipPath: circle(0) }}
@@ -52,7 +52,7 @@ export default function MenuPanel({
           >
             <nav aria-label="Main" className="flex flex-1 items-center justify-center">
               <m.ul
-                className="flex flex-col items-center gap-[1.2vw]"
+                className="menu-links flex flex-col items-center gap-[1.2vw]"
                 initial="hidden"
                 animate="shown"
                 exit="hidden"
@@ -82,7 +82,7 @@ export default function MenuPanel({
                       <WaveLink
                         href={href}
                         label={label}
-                        className="font-satoshi text-[3.5vw] leading-[1.2] font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-obsidian"
+                        className="menu-link font-satoshi text-[3.5vw] leading-[1.2] font-medium whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-obsidian"
                       />
                     </m.div>
                   </li>

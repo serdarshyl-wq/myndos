@@ -56,7 +56,7 @@ export default function MenuButton({
           style={{ rotate: `${angle}deg` }}
         />
       ))}
-      <span aria-hidden className="absolute left-full ml-2 overflow-hidden">
+      <span aria-hidden className="menu-word absolute left-full ml-2 overflow-hidden">
         <span
           className={`block font-satoshi text-sm leading-none font-medium tracking-[0.2em] uppercase transition-transform ${EASE} ${open ? "translate-y-0" : "translate-y-full group-hover:translate-y-0 group-focus-visible:translate-y-0"}`}
         >

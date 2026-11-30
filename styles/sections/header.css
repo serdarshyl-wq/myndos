@@ -1,4 +1,4 @@
-/* Header (components/Header.tsx, components/ui/MenuButton.tsx)
+/* Header (components/Header.tsx, components/ui/MenuButton.tsx, MenuPanel.tsx)
    Mobile: the logo and the menu mark shrink together, 5/6 of their desktop
    size at 375 px; the CTA is the fluid PillButton (styles/ui/pill-button.css). */
 .header-bar {
@@ -11,4 +11,28 @@
 
 .menu-button {
   @apply max-md:-translate-x-[2.8vw] max-md:text-[clamp(0.8333rem,3.56vw,1rem)];
+}
+
+/* Mobile: no "Menu" / "Close" word, the mark alone (the dots, the X). */
+.menu-word {
+  @apply max-md:hidden;
+}
+
+/* Menu panel. Mobile: "Buying in Turkey", the longest link, fills about
+   three quarters of the width; on a short screen (a phone on its side) the
+   height sets the size instead, so the five links still fit. */
+.menu-panel {
+  @apply max-md:px-gutter max-md:pb-gutter;
+}
+
+.menu-links {
+  @apply max-md:gap-[clamp(0.25rem,min(3.2vw,1.5svh),1rem)];
+}
+
+.menu-link {
+  @apply max-md:text-[clamp(1rem,min(8.5vw,5svh),3.5rem)];
+}
+
+.menu-small {
+  @apply max-md:text-[clamp(0.875rem,4vw,1rem)];
 }
