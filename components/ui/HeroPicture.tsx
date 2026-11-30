@@ -2,10 +2,13 @@ import type { Ref } from "react";
 import { preload } from "react-dom";
 import { getImageProps } from "next/image";
 
-// Art direction: the portrait photograph below Tailwind's md (the mobile
-// layout), the landscape one from md up.
+// Art direction: the landscape photograph from Tailwind's md up and on a phone
+// on its side (the land variant, app/globals.css), the portrait one on the
+// upright phone.
 const MD = "(min-width: 48rem)";
-const BELOW_MD = `not all and ${MD}`;
+const LAND = "(orientation: landscape) and (max-height: 31.25rem)";
+const WIDE = `${MD}, ${LAND}`;
+const TALL = `not (${MD} or (${LAND}))`;
 
 const common = {
   alt: "Stone villa with an infinity pool on an olive-covered hillside above the sea at sunset",
@@ -25,7 +28,7 @@ const tall = getImageProps({
 
 export default function HeroPicture({ ref }: { ref: Ref<HTMLImageElement> }) {
   // Each screen preloads only its own photograph.
-  for (const [props, media] of [[wide, MD], [tall, BELOW_MD]] as const) {
+  for (const [props, media] of [[wide, WIDE], [tall, TALL]] as const) {
     preload(props.src, {
       as: "image",
       imageSrcSet: props.srcSet,
@@ -37,7 +40,7 @@ export default function HeroPicture({ ref }: { ref: Ref<HTMLImageElement> }) {
 
   return (
     <picture>
-      <source media={MD} srcSet={wide.srcSet} sizes={wide.sizes} />
+      <source media={WIDE} srcSet={wide.srcSet} sizes={wide.sizes} />
       <img ref={ref} {...tall} alt={common.alt} className="object-cover object-top" />
     </picture>
   );

@@ -89,7 +89,7 @@ export default function MenuPanel({
                 ))}
               </m.ul>
             </nav>
-            <div className="flex items-end justify-between">
+            <div className="menu-contact flex items-end justify-between">
               <div className="flex flex-col items-start gap-4">
                 <WaveLink href={`mailto:${email}`} label={email} className={SMALL} />
                 <WaveLink href={WHATSAPP_URL} label={phone} external className={SMALL} />

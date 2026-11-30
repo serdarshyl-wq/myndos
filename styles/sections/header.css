@@ -13,26 +13,35 @@
   @apply max-md:-translate-x-[2.8vw] max-md:text-[clamp(0.8333rem,3.56vw,1rem)];
 }
 
-/* Mobile: no "Menu" / "Close" word, the mark alone (the dots, the X). */
+/* Mobile, and a phone on its side (land): no "Menu" / "Close" word, the mark
+   alone (the dots, the X). */
 .menu-word {
-  @apply max-md:hidden;
+  @apply max-md:hidden land:hidden;
 }
 
 /* Menu panel. Mobile: "Buying in Turkey", the longest link, fills about
-   three quarters of the width; on a short screen (a phone on its side) the
-   height sets the size instead, so the five links still fit. */
+   three quarters of the width; on a short screen the height sets the size
+   instead, so the five links still fit.
+   A phone on its side (land): the links take the height from under the
+   header (about 5.6rem tall there) to the bottom margin, sized by it to fit;
+   the contact links stay in the bottom corners, clear of them at the sides,
+   and keep their upright size (svh on its side is vw upright). */
 .menu-panel {
-  @apply max-md:px-gutter max-md:pb-gutter;
+  @apply max-md:px-gutter max-md:pb-gutter land:pt-[5.75rem];
+}
+
+.menu-contact {
+  @apply land:absolute land:inset-x-gutter land:bottom-gutter;
 }
 
 .menu-links {
-  @apply max-md:gap-[clamp(0.25rem,min(3.2vw,1.5svh),1rem)];
+  @apply max-md:gap-[clamp(0.25rem,min(3.2vw,1.5svh),1rem)] land:gap-[1.5svh];
 }
 
 .menu-link {
-  @apply max-md:text-[clamp(1rem,min(8.5vw,5svh),3.5rem)];
+  @apply max-md:text-[clamp(1rem,min(8.5vw,5svh),3.5rem)] land:text-[5.5svh];
 }
 
 .menu-small {
-  @apply max-md:text-[clamp(0.875rem,4vw,1rem)];
+  @apply max-md:text-[clamp(0.875rem,4vw,1rem)] land:text-[clamp(0.875rem,4svh,1rem)];
 }
