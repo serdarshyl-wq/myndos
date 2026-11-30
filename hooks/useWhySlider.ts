@@ -8,7 +8,7 @@ import { holdScroll, releaseScroll } from "@/lib/scroll";
 import { menuOpen } from "@/lib/menu";
 import { listenSteps } from "@/lib/stepInput";
 import { WHY_CAPTION, WHY_ROWS, WHY_SLIDER, WHY_WINDOW } from "@/lib/why";
-import { boxOf, placeOf } from "@/lib/whySlider";
+import { boxOf, layOut, placeOf } from "@/lib/whySlider";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -16,8 +16,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // window on the first photograph to the full screen (only --why-open is
 // tweened; globals.css turns it into the window's clip). There the stage holds
 // the scroll and the slider takes over, one step per wheel move: the steps
-// play in time, not with the scroll (lib/whySlider places the cards); the
-// first one waits until the caption has fully risen. Past the last slide, or
+// play in time, not with the scroll (lib/whySlider places the cards and the
+// details, stacked on an upright phone); the first one waits until the
+// caption has fully risen. Past the last slide, or
 // back before the full screen, the scroll is let go again; and coming back
 // into the stage from either side, it is held again.
 // Reduced motion: none of it; WhyStack shows the slides one under the other.
@@ -28,6 +29,8 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
       if (reduced || !root) return;
       const q = gsap.utils.selector(root);
       const cards: HTMLElement[] = q('[data-why="card"]');
+      const details: HTMLElement[] = q('[data-why="details"]');
+      const [free] = q('[data-why="free"]');
       const { grow, ease, hold } = WHY_WINDOW;
       const { duration, ease: moveEase, incoming, textDelay, wheelGap, swipe } = WHY_SLIDER;
       const last = cards.length;
@@ -43,10 +46,10 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
       // full screen.
       let caption: gsap.core.Tween | undefined;
 
-      const place = () => {
-        const { clientWidth: w, clientHeight: h } = root;
-        cards.forEach((card, i) => gsap.set(card, boxOf(placeOf(i, step), w, h)));
-      };
+      // The stage as last measured, the details placed on it; the cards are
+      // placed (and moved) on it too.
+      let measured = layOut(root, free, details);
+      const place = () => cards.forEach((card, i) => gsap.set(card, boxOf(placeOf(i, step), measured)));
       place();
 
       const pinned = ScrollTrigger.create({
@@ -56,7 +59,10 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
         pin: true,
       });
       const spacer = pinned.pin?.parentElement ?? root;
-      const at = (screens: number) => () => `top+=${screens * innerHeight} top`;
+      // Screens as the pin measures them (100vh: on a phone, the screen with
+      // the browser bar slid away), so the scroll is held with the window
+      // fully open.
+      const at = (screens: number) => `top top-=${screens * 100}%`;
 
       gsap.fromTo(
         cards[0],
@@ -110,12 +116,18 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
         onLeaveBack: () => texts[0].outBack(),
       });
 
+      // The first card's window clip (globals.css: [data-window]) does nothing
+      // once the window is open, but kept on while the card shrinks, with its
+      // rounded corners, it cost a phone a frame of ~80 ms: off while the
+      // slider is away from the full screen, back once it has returned.
+      const windowClip = (on: boolean) => cards[0].toggleAttribute("data-window", on);
+
       const move = (to: number) => {
         const from = step;
         const forward = to > from;
-        const { clientWidth: w, clientHeight: h } = root;
         step = to;
         busy = true;
+        if (from === 0) windowClip(false);
         cards.forEach((card, i) => {
           const a = placeOf(i, from);
           const b = placeOf(i, to);
@@ -124,7 +136,7 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
           const late = a === "below" || a === "above" ? incoming : 0;
           // "auto": only the box is taken over; the first card keeps its scrubbed
           // window, which the way back up still needs.
-          gsap.to(card, { ...boxOf(b, w, h), duration, ease: moveEase, delay: late, overwrite: "auto" });
+          gsap.to(card, { ...boxOf(b, measured), duration, ease: moveEase, delay: late, overwrite: "auto" });
         });
         if (forward) {
           texts[from].out();
@@ -134,7 +146,10 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
           const back = texts[to].inBack(textDelay);
           if (to === 0) caption = back;
         }
-        gsap.delayedCall(duration + incoming, () => (busy = false));
+        gsap.delayedCall(duration + incoming, () => {
+          busy = false;
+          if (step === 0) windowClip(true);
+        });
       };
 
       const stopListening = listenSteps(
@@ -150,9 +165,12 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
         { wheelGap, swipe },
       );
 
-      // A new screen size moves every card to its place at once.
+      // A new screen size (a phone turned: another layout) moves every card
+      // and the details to their places at once.
       const replace = () => {
-        if (!busy) place();
+        if (busy) return;
+        measured = layOut(root, free, details);
+        place();
       };
       ScrollTrigger.addEventListener("refresh", replace);
 
@@ -160,6 +178,7 @@ export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: bool
         stopListening();
         ScrollTrigger.removeEventListener("refresh", replace);
         if (held) releaseScroll();
+        windowClip(true);
       };
     },
     { scope: stage, dependencies: [reduced], revertOnUpdate: true },

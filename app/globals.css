@@ -106,13 +106,17 @@ html[data-dialog-open] {
 /* Section 5 part 2 window. --why-open runs 0 -> 1 with the scroll
    (useWhySlider). The full-screen photograph is clipped to a centred square of
    side --why-side, whose edges and radius move out to the screen's as it
-   opens; the picture itself never moves. */
+   opens; the picture itself never moves. The stage is as tall as the screen
+   with the browser bar slid away (styles/sections/why.css); the square
+   centres on the screen the bar leaves, so it sits half the bar's height
+   (--why-bar) higher. */
 [data-window] {
   --why-open: 0;
   --why-in: calc((1 - var(--why-open)) / 2);
   clip-path: inset(
+    calc((100% - var(--why-bar) - var(--why-side)) * var(--why-in))
     calc((100% - var(--why-side)) * var(--why-in))
-    calc((100% - var(--why-side)) * var(--why-in))
+    calc((100% + var(--why-bar) - var(--why-side)) * var(--why-in))
     round calc(var(--why-radius) * 2 * var(--why-in))
   );
 }

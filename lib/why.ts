@@ -47,13 +47,20 @@ export const WHY_ROWS = {
 // start rising `lead` screens of scroll before the window is fully open.
 export const WHY_CAPTION = { lead: 0.3 };
 
-// The details beside the big card (lib/constants.ts: WHY_SLIDES).
-export const WHY_DETAIL = {
-  width: "20vw",
-  labelSize: 0.62, // rem
-  titleSize: 2.75, // vw
-  textSize: 0.72, // vw
-  tagSize: 0.58, // rem
+// The details beside the big card (lib/constants.ts: WHY_SLIDES). Their
+// sizes: styles/sections/why.css.
+export const WHY_DETAIL = { width: "20vw" };
+
+// The slider on an upright phone (globals.css: the `stack` variant), on the
+// screen the browser bar leaves free: the big card across the top, a gutter
+// from the edges; the details under it; under them, at the bottom, the small
+// cards of the slide before (left) and after (right). Cards come in from the
+// right and leave to the left. The big card takes the height the others
+// leave (lib/whySlider.ts: stackedFrame).
+export const WHY_STACKED = {
+  small: 0.28, // width, a share of the stage's; height from WHY_SLIDER.small.aspect
+  gap: 1.25, // rem, above and below the details
+  radius: { big: 20, small: 12 }, // px
 };
 
 // Their column starts where the small card at the bottom right does.

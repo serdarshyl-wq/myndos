@@ -12,7 +12,7 @@ import { WHY_COLUMN_LEFT, WHY_DETAIL, WHY_SLIDER, WHY_WINDOW } from "@/lib/why";
 const { big, small } = WHY_SLIDER;
 const BELOW: CSSProperties = {
   left: WHY_COLUMN_LEFT,
-  top: `calc(100svh + ${big.inset}rem)`,
+  top: `calc(100lvh + ${big.inset}rem)`,
   width: `${small.width * 100}vw`,
   aspectRatio: small.aspect,
   borderRadius: small.radius,
@@ -27,13 +27,17 @@ const WINDOW = {
 // Reduced motion: not shown (WhyStack instead).
 export default function WhySlider() {
   return (
-    <WhyStage className="relative h-svh overflow-hidden bg-bone motion-reduce:hidden">
+    <WhyStage className="why-stage relative overflow-hidden bg-bone motion-reduce:hidden">
+      {/* The screen the browser bar leaves free, a gutter in from each side:
+          the slider's stacked layout on an upright phone is measured on it. */}
+      <div data-why="free" aria-hidden className="invisible absolute inset-x-gutter top-0 h-svh" />
       {WHY_SLIDES.map((slide, i) => (
         <WhyDetails
           key={slide.image}
           index={i}
           className="pointer-events-none absolute inset-y-0 flex flex-col justify-center"
           style={{ left: WHY_COLUMN_LEFT, width: WHY_DETAIL.width }}
+          attrs={{ "data-why": "details" }}
         />
       ))}
       {WHY_SLIDES.map((slide, i) => (
@@ -44,12 +48,13 @@ export default function WhySlider() {
           className="absolute z-10 overflow-hidden"
           style={i === 0 ? WINDOW : BELOW}
         >
-          {/* The first starts full screen; the others are at most the big card. */}
+          {/* The first starts full screen; the others are at most the big
+              card, across an upright phone. */}
           <Image
             src={slide.image}
             alt={slide.alt}
             fill
-            sizes={i === 0 ? "100vw" : `${big.width * 100}vw`}
+            sizes={i === 0 ? "100vw" : `(width < 48rem) and (orientation: portrait) 100vw, ${big.width * 100}vw`}
             className="object-cover"
           />
         </div>
