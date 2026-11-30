@@ -6,6 +6,7 @@
 @import "../styles/sections/tour.css";
 @import "../styles/sections/surroundings.css";
 @import "../styles/sections/why.css";
+@import "../styles/sections/cta.css";
 
 /* land: a phone on its side, a landscape screen no taller than 500 px (every
    phone, no tablet). Used in styles/, and in components/ui/HeroPicture.tsx. */

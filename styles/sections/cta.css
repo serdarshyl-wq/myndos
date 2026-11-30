@@ -1,0 +1,27 @@
+/* Final CTA (components/sections/FinalCta.tsx).
+   Desktop: the title at the bottom left, the text and the link beside it at
+   the bottom right (22vw), 10svh from the bottom, over a shade in that corner.
+   Narrow screens: the three one under the other.
+   Upright phone: over the sea and the horizon of the photograph, centred on
+   35 % of the height (it covers the screen, as tall as the stage, its horizon
+   about a third of the way down: the title just above it, the text and the
+   link over the sea); no shade. Title 30 px, text 14 px, link 18 px at 375. */
+.cta-copy {
+  @apply inset-x-8 bottom-[10svh] gap-8 [--cta-col:22vw] stack:inset-x-gutter stack:top-[35%] stack:bottom-auto stack:-translate-y-1/2 stack:gap-4;
+}
+
+.cta-title {
+  @apply text-[8vw] stack:text-[clamp(1.75rem,8vw,3.5rem)];
+}
+
+.cta-text {
+  @apply mb-8 text-[length:max(0.8vw,0.875rem)] stack:mb-4 stack:text-[clamp(0.875rem,3.73vw,1.0625rem)];
+}
+
+.cta-link {
+  @apply text-[1.125rem] stack:text-[clamp(1rem,4.8vw,1.25rem)];
+}
+
+.cta-shade {
+  @apply stack:hidden;
+}

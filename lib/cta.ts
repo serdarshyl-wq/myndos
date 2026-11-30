@@ -25,9 +25,6 @@ export const CTA = {
   // The title's lines rise one after the other out from under their own rows
   // while the window opens, starting this share of the way into it.
   lines: { at: 0.4, duration: 0.9, stagger: 0.2, ease: "power3.out" },
-  bottom: "10svh", // the title and the button column, from the bottom of the screen
-  titleSize: 8, // vw
-  textSize: 0.8, // vw, never under 0.875rem
-  textWidth: 22, // vw, the text and the link under it, beside the title
+  // Places and sizes of the title, the text and the link: styles/sections/cta.css.
   shade: 0.55, // opacity of the obsidian shading the bottom right corner, under the text
 };
