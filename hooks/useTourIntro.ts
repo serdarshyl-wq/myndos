@@ -3,10 +3,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useLateGSAP } from "@/hooks/useLateGSAP";
-import { WAVE_EASE } from "@/lib/constants";
 import { TOUR_INTRO, TOUR_SKIP, TOUR_TEXT, tourImageSchedule, tourSchedule } from "@/lib/tour";
 import type { TourMode } from "@/lib/tourMode";
-import { addCameraTour, addImageTour } from "@/lib/tourMotion";
+import { addCameraTour, addImageTour, oneText, stopReveal } from "@/lib/tourMotion";
 import { setTourView, type TourView } from "@/lib/tourView";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -74,39 +73,19 @@ export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: bool
       // own seconds once the scroll reaches its opening point, and closes the
       // same way (faster) once the scroll reaches its closing point, in
       // either direction. So they come in smoothly however fast one scrolls.
-      const { open: openTime, close: closeSpeed, textEase } = TOUR_TEXT;
+      // In the image tour the title and the text rise together, and one text
+      // never cuts another short (oneText).
+      const texts: gsap.core.Timeline[] = q('[data-tour="stop"]').map((block: HTMLElement) =>
+        stopReveal(block, images),
+      );
+      const one = images ? oneText(texts) : undefined;
       const spacer = root.parentElement ?? root; // the pin spacer
-      const at = (screens: number) => () => `top+=${screens * innerHeight} top`;
-      q('[data-tour="stop"]').forEach((block: HTMLElement, i: number) => {
-        const chars = block.querySelectorAll("[data-char]");
-        const text = block.querySelector('[data-tour="stop-text"]');
-        const letter = openTime.letter;
-        const reveal = gsap
-          .timeline({ paused: true })
-          .fromTo(
-            chars,
-            { y: 0, yPercent: 110 },
-            {
-              yPercent: 0,
-              ease: WAVE_EASE,
-              duration: letter,
-              stagger: (openTime.title - letter) / Math.max(chars.length - 1, 1),
-              // 2D moves: with 3D ones every rising letter became a compositor
-              // layer of its own, too many for a phone's GPU (as in About).
-              force3D: false,
-            },
-            0,
-          );
-        if (text) {
-          reveal.fromTo(
-            text,
-            { y: 0, yPercent: 100 },
-            { yPercent: 0, ease: textEase, duration: openTime.text },
-            openTime.title - openTime.text * 0.5,
-          );
-        }
-        const show = () => reveal.timeScale(1).play();
-        const hide = () => reveal.timeScale(closeSpeed).reverse();
+      // Screens as the pin measures them (100vh: on a phone, the screen with
+      // the browser bar slid away), so the texts keep to the pictures.
+      const at = (screens: number) => `top top-=${screens * 100}%`;
+      texts.forEach((reveal, i) => {
+        const show = one ? () => one.show(i) : () => reveal.timeScale(1).play();
+        const hide = one ? () => one.hide(i) : () => reveal.timeScale(TOUR_TEXT.close).reverse();
         const { open, close } = stops[i].text;
         ScrollTrigger.create({
           trigger: spacer,
