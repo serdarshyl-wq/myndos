@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type FocusEvent, type PointerEvent } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Chars from "@/components/ui/Chars";
@@ -79,10 +79,16 @@ export default function WaveLink({
     { scope: root, dependencies: [reduced], revertOnUpdate: true },
   );
 
+  // No hover on touch: a tap fires enter and focus too, so only a mouse and
+  // keyboard focus play it.
   const handlers = {
-    onMouseEnter: () => hover.current?.play(),
-    onMouseLeave: () => hover.current?.reverse(),
-    onFocus: () => hover.current?.play(),
+    onPointerEnter: (event: PointerEvent) => {
+      if (event.pointerType === "mouse") hover.current?.play();
+    },
+    onPointerLeave: () => hover.current?.reverse(),
+    onFocus: (event: FocusEvent<HTMLElement>) => {
+      if (event.currentTarget.matches(":focus-visible")) hover.current?.play();
+    },
     onBlur: () => hover.current?.reverse(),
   };
   const classes = `inline-block ${className}`;

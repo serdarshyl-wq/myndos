@@ -1,13 +1,13 @@
 "use client";
 
 import { useCallback, useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { LazyMotion, domAnimation, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import Chars from "@/components/ui/Chars";
 import HeroLinks from "@/components/ui/HeroLinks";
+import HeroPicture from "@/components/ui/HeroPicture";
 import IntroCounter from "@/components/ui/IntroCounter";
 import ScrollCue from "@/components/ui/ScrollCue";
 import { useHeroEnter } from "@/hooks/useHeroEnter";
@@ -82,25 +82,16 @@ export default function IntroHero() {
               is cut off, the house sits lower and the title + links sit on sky.
               h-[110%] = how much is cut; larger cuts more. */}
           <div ref={mediaZoom} className="absolute inset-x-0 top-0 h-[110%]">
-            <Image
-              ref={heroImage}
-              src="/images/hero.webp"
-              alt="Stone villa with an infinity pool on an olive-covered hillside above the sea at sunset"
-              fill
-              preload
-              fetchPriority="high"
-              sizes="100vw"
-              className="object-cover object-top"
-            />
+            <HeroPicture ref={heroImage} />
           </div>
           {/* Darkening layer over the photo: opacity-40 = 40 % */}
           <div aria-hidden className="absolute inset-0 bg-obsidian opacity-0" />
         </div>
-        <div className="absolute top-33 left-8 z-10 flex flex-col gap-10 text-obsidian">
+        <div className="hero-head absolute top-33 left-8 z-10 flex flex-col gap-10 text-obsidian">
           <p
             ref={heroLogo}
             data-hero-logo
-            className="font-satoshi text-[10rem] leading-none font-medium"
+            className="hero-logo font-satoshi text-[10rem] leading-none font-medium"
             style={{ textShadow: HERO_TITLE_SHADOW }}
           >
             {LOGO_TEXT}
@@ -108,23 +99,24 @@ export default function IntroHero() {
           <HeroLinks />
         </div>
 
-        <p className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-center font-satoshi text-lg leading-snug font-medium text-bone">
-          {HERO_LINES.map((line) => (
-            // Each line rises out of its own clipped row.
-            <span key={line} className="block overflow-hidden whitespace-nowrap">
-              <span
-                data-enter="hero-line"
-                className="block"
-                style={{ transform: "translateY(100%)" }}
-              >
-                {line}
+        <div className="hero-foot absolute inset-x-0 bottom-8 z-10 flex justify-center">
+          <p className="hero-text text-center font-satoshi text-lg leading-snug font-medium text-bone">
+            {HERO_LINES.map((line) => (
+              // Each line rises out of its own clipped row.
+              <span key={line} className="hero-line block overflow-hidden whitespace-nowrap">
+                <span
+                  data-enter="hero-line"
+                  className="block"
+                  style={{ transform: "translateY(100%)" }}
+                >
+                  {line}
+                </span>
               </span>
-            </span>
-          ))}
-        </p>
-
-        <div className="absolute right-8 bottom-8 z-10 text-obsidian">
-          <ScrollCue />
+            ))}
+          </p>
+          <div className="hero-scroll absolute right-8 bottom-0 text-obsidian">
+            <ScrollCue />
+          </div>
         </div>
       </section>
 
