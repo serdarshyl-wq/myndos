@@ -128,11 +128,14 @@ export function useAboutStory(
           ).to(slider, toSlot(), shrinkAt);
         }
 
+        // 2D moves (force3D: false): with 3D ones every letter on its way up
+        // became a compositor layer of its own (40 at once), each clipped by
+        // its line, too much for a phone's GPU. Flat, a line simply repaints.
         q("[data-story-line]").forEach((row, i) => {
           tl.fromTo(
             row.querySelectorAll("[data-char]"),
             { y: 0, yPercent: 130 },
-            { yPercent: 0, ease: WAVE_EASE, duration: line.duration, stagger: line.stagger },
+            { yPercent: 0, ease: WAVE_EASE, duration: line.duration, stagger: line.stagger, force3D: false },
             textAt + i * line.gap,
           );
         });

@@ -1,10 +1,15 @@
+import { isScrollLocked } from "@/lib/scroll";
+
 // The scroll animations of the sections below the first screen are not set up
-// all at once with the page's first render (on a phone that was one ~0.5 s
-// task in the middle of the intro): each waits its turn and runs in a task of
-// its own. A setup that pins makes ScrollTrigger measure the whole page in the
-// next frame, so the next setup waits a frame more and the two never share
-// one. The last pin's measuring covers everything set up before it; what is
-// set up after measures itself. Used through hooks/useLateGSAP.
+// with the page's first render (on a phone that was one ~0.5 s task).
+// While the intro plays (the scroll is locked) they go one at a time, each in
+// a task of its own, so the intro keeps its frames. A setup that pins makes
+// ScrollTrigger measure the whole page in the next frame, so the next one
+// waits a frame more and the two never share one; the last pin's measuring
+// covers everything set up before it, and what comes after measures itself.
+// Without the intro (a reload, a page coming in under the transition's fog)
+// nothing moves yet: the rest go at once, so they are in before the first
+// scroll. Used through hooks/useLateGSAP.
 const queue: (() => void)[] = [];
 let running = false;
 
@@ -13,13 +18,10 @@ const later = (run: () => void) =>
   requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(run)));
 
 function next() {
-  const run = queue.shift();
-  if (!run) {
-    running = false;
-    return;
-  }
-  run();
-  later(next);
+  if (isScrollLocked()) queue.shift()?.();
+  else for (const run of queue.splice(0)) run();
+  if (queue.length) later(next);
+  else running = false;
 }
 
 // Queues a setup; the returned function takes it out again if it has not run.
