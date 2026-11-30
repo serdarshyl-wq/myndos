@@ -1,9 +1,6 @@
-// Section 5, Why Myndos: layout. Texts are in lib/constants.ts (WHY_LABEL,
-// WHY_LINES).
-export const WHY = {
-  labelSize: 0.75, // rem
-  sentenceSize: 6.2, // vw
-};
+// Section 5, Why Myndos: timing and the slider's layout. Texts are in
+// lib/constants.ts (WHY_LABEL, WHY_LINES, WHY_SLIDES); the sizes of part 1 and
+// of the caption in styles/sections/why.css.
 
 // Part 2: the first slide's photograph fills the screen but shows only
 // through a square window in the middle. Once the stage fills the screen it
@@ -48,12 +45,7 @@ export const WHY_ROWS = {
 
 // The caption over the full-screen photograph, at the bottom left. Its rows
 // start rising `lead` screens of scroll before the window is fully open.
-export const WHY_CAPTION = {
-  lead: 0.3,
-  bottom: "10svh", // from the bottom of the screen; left: 2rem
-  labelSize: 0.7, // rem
-  titleSize: 6.6, // vw
-};
+export const WHY_CAPTION = { lead: 0.3 };
 
 // The details beside the big card (lib/constants.ts: WHY_SLIDES).
 export const WHY_DETAIL = {

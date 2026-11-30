@@ -1,0 +1,25 @@
+/* Section 5, Why Myndos (components/sections/Why.tsx).
+   Part 1: the small label over the sentence. Desktop: 0.75rem and 6.2vw.
+   Mobile: 13 px and 32 px at 375 (two lines that fit between the margins). */
+.why-label {
+  @apply text-[0.75rem] max-md:text-[clamp(0.8125rem,3.47vw,1rem)];
+}
+
+.why-sentence {
+  @apply text-[6.2vw] max-md:text-[clamp(1.75rem,8.5vw,3.5rem)];
+}
+
+/* Part 2: the caption at the bottom left of the harbour photograph
+   (components/ui/WhyCaption.tsx). Desktop: 2rem from the left, 0.7rem and
+   6.6vw. Mobile: a gutter from the left, 12 px and 36 px at 375. */
+.why-caption {
+  @apply bottom-[10svh] left-8 max-md:left-gutter;
+}
+
+.why-caption-label {
+  @apply text-[0.7rem] max-md:text-[clamp(0.75rem,3.2vw,0.875rem)];
+}
+
+.why-caption-title {
+  @apply text-[6.6vw] max-md:text-[clamp(2rem,9.6vw,4rem)];
+}
