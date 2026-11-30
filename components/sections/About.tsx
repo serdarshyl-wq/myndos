@@ -5,16 +5,7 @@ import AboutText from "@/components/ui/AboutText";
 import Clouds from "@/components/ui/Clouds";
 import FogRise from "@/components/ui/FogRise";
 import Slider from "@/components/ui/Slider";
-import {
-  ABOUT_CARDS,
-  ABOUT_HEADING,
-  ABOUT_HEIGHT,
-  ABOUT_SLIDER,
-  ABOUT_SLIDES,
-  CARD_ROTATE,
-  cardSide,
-  vwBox,
-} from "@/lib/about";
+import { ABOUT_CARDS, ABOUT_HEADING, ABOUT_SLIDES, CARD_ROTATE } from "@/lib/about";
 import { SLIDER_INTERVAL } from "@/lib/constants";
 import { fogPullLead } from "@/lib/fog";
 
@@ -23,10 +14,8 @@ import { fogPullLead } from "@/lib/fog";
 // in one smooth move from the first scroll, then with the scroll (FogRise; the
 // section is pulled up so the rise starts at once). Its stage then pins: part 1
 // (cards round a slider) turns into part 2 (the sentence), with the slider
-// carried across.
+// carried across. Part 1's layout: styles/sections/about.css.
 export default function About() {
-  const { lines, box, size } = ABOUT_HEADING;
-
   return (
     <section
       aria-labelledby="about-heading"
@@ -41,20 +30,14 @@ export default function About() {
           className="relative -mt-0.5 overflow-x-clip bg-bone text-obsidian"
         >
           {/* Part 1. At least a full screen tall, as the pinned stage. */}
-          <div className="relative" style={{ height: `max(${ABOUT_HEIGHT}vw, 100svh)` }}>
+          <div className="about-part1 relative">
             <h2
               id="about-heading"
               data-reveal="heading"
               data-story="heading"
-              className="absolute text-center font-zodiak leading-[1.2] font-normal"
-              style={{
-                left: `${box.left}vw`,
-                top: `${box.top}vw`,
-                width: `${box.width}vw`,
-                fontSize: `${size}vw`,
-              }}
+              className="about-box about-heading absolute text-center font-zodiak leading-[1.2] font-normal"
             >
-              {lines.map((line) => (
+              {ABOUT_HEADING.map((line) => (
                 <span key={line} className="block whitespace-nowrap">
                   {line}
                 </span>
@@ -67,18 +50,12 @@ export default function About() {
               // tilted box itself that would move the pivot of the tilt.
               <div
                 key={card.src}
-                data-story={`card-${cardSide(card)}`}
-                className="absolute"
-                style={{ ...vwBox(card.box), transform: `rotate(${card.flip ? -CARD_ROTATE : CARD_ROTATE}deg)` }}
+                data-story={`card-${card.side}`}
+                className={`about-box about-card about-card-${card.place} absolute`}
+                style={{ transform: `rotate(${card.flip ? -CARD_ROTATE : CARD_ROTATE}deg)` }}
               >
                 <div data-reveal="card" className="absolute inset-0 overflow-hidden rounded-2xl">
-                  <Image
-                    src={card.src}
-                    alt={card.alt}
-                    fill
-                    sizes={`${card.box.width}vw`}
-                    className="object-cover"
-                  />
+                  <Image src={card.src} alt={card.alt} fill sizes={card.sizes} className="object-cover" />
                 </div>
               </div>
             ))}
@@ -88,8 +65,7 @@ export default function About() {
               interval={SLIDER_INTERVAL}
               sizes="90vw"
               label="Villa exteriors"
-              className="absolute z-20 rounded-2xl"
-              style={vwBox(ABOUT_SLIDER)}
+              className="about-box about-slider absolute z-20 rounded-2xl"
               attrs={{ "data-reveal": "slider", "data-story": "slider" }}
             />
           </div>

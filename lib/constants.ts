@@ -33,11 +33,23 @@ export const HERO_ENTER_LINES = { duration: 1, stagger: 0.12, ease: "power4.out"
 export const LINK_LINE = { duration: 0.5, ease: "power3.inOut" };
 export const LINK_LINE_LAG = 0.15; // s the new underline starts after the old one leaves
 
+// Below Tailwind's md: the mobile layout (styles/).
+export const MOBILE = "(width < 48rem)";
+
 // About entrance, replayed each time its content scrolls into view (and rewound
 // once it is fully off screen). at = seconds after the heading starts.
 export const ABOUT_REVEAL = {
   start: "top 75%", // scrolling down: content top reaches 75 % of the screen
+  // Mobile: the cards start further down the stage and the fog rise still
+  // holds it below its place, so the entrance waits until they are in view.
+  startMobile: "top 55%",
   end: "bottom 25%", // scrolling back up: content bottom comes back above 25 %
+  // Scrolling back up, rewound where the content has left the screen. Mobile:
+  // the fog rise holds it below the screen while its place is still at 65 %
+  // of it; well before the start, so a scroll stepping back and on across the
+  // start leaves the entrance shown.
+  rewindAt: "top bottom",
+  rewindAtMobile: "top 65%",
   heading: { scale: 0.6, tween: { duration: 1.2, ease: "expo.out" } },
   cards: {
     at: 0.1,

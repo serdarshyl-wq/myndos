@@ -2,7 +2,7 @@ import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ABOUT_SLIDER, STORY, STORY_TEXT } from "@/lib/about";
+import { STORY, STORY_TEXT } from "@/lib/about";
 import { WAVE_EASE } from "@/lib/constants";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -33,12 +33,22 @@ export function useAboutStory(
 
       const vw = () => innerWidth / 100;
       const vh = () => innerHeight / 100;
-      // Slot position relative to the stage; both move together, so this
-      // holds pinned or not. Read again on every refresh (resize).
-      const slotBox = () => {
-        const s = slot.getBoundingClientRect();
+      // A box relative to the stage; both move together, so this holds pinned
+      // or not. Read again on every refresh (resize).
+      const boxOf = (el: Element) => {
+        const s = el.getBoundingClientRect();
         const r = root.getBoundingClientRect();
         return { left: s.left - r.left, top: s.top - r.top, width: s.width, height: s.height };
+      };
+      // The slider's place in part 1 as styles/sections/about.css sets it,
+      // read with the story's own inline box set aside.
+      const home = () => {
+        const { style } = slider as HTMLElement;
+        const story = style.cssText;
+        style.left = style.top = style.width = style.height = "";
+        const box = boxOf(slider);
+        style.cssText = story;
+        return box;
       };
       const { big, out, grow, shrink, line, note, hold } = STORY;
       const textAt = shrink.at + shrink.duration * STORY.textAt;
@@ -67,10 +77,10 @@ export function useAboutStory(
         .fromTo(
           slider,
           {
-            left: () => ABOUT_SLIDER.left * vw(),
-            top: () => ABOUT_SLIDER.top * vw(),
-            width: () => ABOUT_SLIDER.width * vw(),
-            height: () => ABOUT_SLIDER.height * vw(),
+            left: () => home().left,
+            top: () => home().top,
+            width: () => home().width,
+            height: () => home().height,
           },
           {
             left: () => big.left * vw(),
@@ -85,10 +95,10 @@ export function useAboutStory(
         .to(
           slider,
           {
-            left: () => slotBox().left,
-            top: () => slotBox().top,
-            width: () => slotBox().width,
-            height: () => slotBox().height,
+            left: () => boxOf(slot).left,
+            top: () => boxOf(slot).top,
+            width: () => boxOf(slot).width,
+            height: () => boxOf(slot).height,
             borderRadius: 8,
             ease: shrink.ease,
             duration: shrink.duration,

@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { STORY_TRIGGER_ID } from "@/hooks/useAboutStory";
-import { ABOUT_REVEAL } from "@/lib/constants";
+import { ABOUT_REVEAL, MOBILE } from "@/lib/constants";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -24,7 +24,9 @@ export function useAboutReveal(
   useGSAP(
     () => {
       if (reduced) return;
-      const { start, end, heading, cards, slider } = ABOUT_REVEAL;
+      const { start, startMobile, end, rewindAt, rewindAtMobile, heading, cards, slider } = ABOUT_REVEAL;
+      // Read again on every refresh: the screen may cross md.
+      const mobile = () => matchMedia(MOBILE).matches;
       const reveal = gsap
         .timeline({ paused: true })
         .from('[data-reveal="heading"]', { scale: heading.scale, ...heading.tween }, 0)
@@ -41,7 +43,10 @@ export function useAboutReveal(
         )
         .from('[data-reveal="slider"]', { autoAlpha: 0, ...slider.tween }, slider.at);
 
-      const replay = () => reveal.restart();
+      // Plays on from where it is: once shown, crossing the start again (the
+      // scroll stepping back and on) leaves it shown; only a rewind (below)
+      // sends it back to the start.
+      const replay = () => reveal.play();
       // Never rewind while the story is pinned: that would hide the slider
       // the story is carrying (and the stage is on screen anyway).
       const rewind = () => {
@@ -55,7 +60,7 @@ export function useAboutReveal(
       // Play: well inside the screen, scrolling down or back up.
       ScrollTrigger.create({
         trigger,
-        start,
+        start: () => (mobile() ? startMobile : start),
         end,
         onEnter: replay,
         onEnterBack: replay,
@@ -68,7 +73,7 @@ export function useAboutReveal(
       // Rewind: only when the content has left the screen entirely.
       ScrollTrigger.create({
         trigger,
-        start: "top bottom",
+        start: () => (mobile() ? rewindAtMobile : rewindAt),
         end: "bottom top",
         onLeave: rewind,
         onLeaveBack: rewind,

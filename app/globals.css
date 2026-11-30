@@ -2,18 +2,17 @@
 @import "../styles/ui/pill-button.css";
 @import "../styles/sections/header.css";
 @import "../styles/sections/intro-hero.css";
+@import "../styles/sections/about.css";
 
 /* land: a phone on its side, a landscape screen no taller than 500 px (every
    phone, no tablet). Used in styles/, and in components/ui/HeroPicture.tsx. */
 @custom-variant land (@media (orientation: landscape) and (max-height: 31.25rem));
 
 :root {
-  --background: #ffffff;
   --foreground: #171717;
 }
 
 @theme inline {
-  --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-bone: #ede6d6;
   --color-obsidian: #2a2725; 
@@ -43,8 +42,11 @@
   }
 }
 
+/* The page's ground is bone, like every full-screen stage. On a phone the
+   browser bar slides away and the screen grows past those 100svh stages; the
+   strip it opens under them shows this ground, so the stage reads as going on. */
 body {
-  background: var(--background);
+  @apply bg-bone;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
