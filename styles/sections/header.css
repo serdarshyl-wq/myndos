@@ -1,0 +1,14 @@
+/* Header (components/Header.tsx, components/ui/MenuButton.tsx)
+   Mobile: the logo and the menu mark shrink together, 5/6 of their desktop
+   size at 375 px; the CTA is the fluid PillButton (styles/ui/pill-button.css). */
+.header-bar {
+  @apply max-md:px-gutter max-md:py-[clamp(0.875rem,4.27vw,1.5rem)];
+}
+
+.header-logo {
+  @apply max-md:text-[clamp(1.125rem,5.33vw,1.5rem)];
+}
+
+.menu-button {
+  @apply max-md:-translate-x-[2.8vw] max-md:text-[clamp(0.8333rem,3.56vw,1rem)];
+}

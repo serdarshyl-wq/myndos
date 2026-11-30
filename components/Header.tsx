@@ -70,14 +70,13 @@ export default function Header() {
     <>
       <header
         ref={header}
-        className="fixed inset-x-0 top-0 z-45 grid grid-cols-[1fr_auto_1fr] items-center px-8 py-6 text-bone mix-blend-difference motion-safe:[transform:translateY(-100%)]"
+        className="header-bar fixed inset-x-0 top-0 z-45 grid grid-cols-[1fr_auto_1fr] items-center px-8 py-6 text-bone mix-blend-difference motion-safe:[transform:translateY(-100%)]"
       >
         <TransitionLink
           href="/"
           aria-label="Myndos Villas, home"
           data-header-logo
-          className="justify-self-start font-satoshi leading-none font-medium motion-safe:invisible"
-          style={{ fontSize: `${HEADER.logoSize}rem` }}
+          className="header-logo justify-self-start font-satoshi text-2xl leading-none font-medium motion-safe:invisible"
         >
           {LOGO_TEXT}
         </TransitionLink>

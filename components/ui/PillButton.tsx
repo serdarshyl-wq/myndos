@@ -60,8 +60,9 @@ export function PillFace({
 // shared pill hover (PillFace); "fill" turns it obsidian, "clear" leaves the
 // label alone.
 export default function PillButton({ label, onClick, href, hover = "fill", className, attrs }: PillButtonProps) {
-  const style = `group inline-block overflow-hidden rounded-full font-satoshi text-base font-medium text-obsidian focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone ${className ?? ""}`;
-  const face = <PillFace label={label} clear={hover === "clear"} className="px-6 py-3" />;
+  const style = `pill-button group inline-block overflow-hidden rounded-full font-satoshi font-medium whitespace-nowrap text-obsidian focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone ${className ?? ""}`;
+  // In em: the padding follows the fluid label size (styles/ui/pill-button.css).
+  const face = <PillFace label={label} clear={hover === "clear"} className="px-[1.5em] py-[0.75em]" />;
 
   return href ? (
     <TransitionLink href={href} className={style} {...attrs}>

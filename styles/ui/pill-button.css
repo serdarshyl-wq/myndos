@@ -1,0 +1,5 @@
+/* PillButton (components/ui/PillButton.tsx), on every screen: the label runs
+   in a straight line from 13 px at 375 px wide to 16 px at 1920, up to 18 px. */
+.pill-button {
+  @apply text-[clamp(0.8125rem,0.767rem_+_0.1942vw,1.125rem)] leading-normal;
+}

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "../styles/ui/pill-button.css";
+@import "../styles/sections/header.css";
 @import "../styles/sections/intro-hero.css";
 
 :root {
@@ -10,7 +12,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-bone: #ede6d6;
-  --color-obsidian: #2a2725;
+  --color-obsidian: #2a2725; 
   /* A step lighter than obsidian: a card on an obsidian ground (Section 4). */
   --color-obsidian-raised: #35312e;
   /* Mobile side margin (left-gutter, px-gutter…): 24 px at 375, 2rem from 500. */

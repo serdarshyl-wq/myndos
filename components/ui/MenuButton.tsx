@@ -1,20 +1,22 @@
 import type { MouseEvent } from "react";
 
+// Sizes are in em of the button (1rem on desktop), so one font size scales
+// the whole mark (styles/sections/header.css).
 // Each dot moves this far towards the middle of the square on hover / focus:
-// of the 0.5rem gap between two dots, 0.2rem is left, so they never meet.
+// of the 0.5em gap between two dots, 0.2em is left, so they never meet.
 const TOWARD = [
-  "group-hover:translate-x-[0.15rem] group-hover:translate-y-[0.15rem] group-focus-visible:translate-x-[0.15rem] group-focus-visible:translate-y-[0.15rem]",
-  "group-hover:-translate-x-[0.15rem] group-hover:translate-y-[0.15rem] group-focus-visible:-translate-x-[0.15rem] group-focus-visible:translate-y-[0.15rem]",
-  "group-hover:translate-x-[0.15rem] group-hover:-translate-y-[0.15rem] group-focus-visible:translate-x-[0.15rem] group-focus-visible:-translate-y-[0.15rem]",
-  "group-hover:-translate-x-[0.15rem] group-hover:-translate-y-[0.15rem] group-focus-visible:-translate-x-[0.15rem] group-focus-visible:-translate-y-[0.15rem]",
+  "group-hover:translate-x-[0.15em] group-hover:translate-y-[0.15em] group-focus-visible:translate-x-[0.15em] group-focus-visible:translate-y-[0.15em]",
+  "group-hover:-translate-x-[0.15em] group-hover:translate-y-[0.15em] group-focus-visible:-translate-x-[0.15em] group-focus-visible:translate-y-[0.15em]",
+  "group-hover:translate-x-[0.15em] group-hover:-translate-y-[0.15em] group-focus-visible:translate-x-[0.15em] group-focus-visible:-translate-y-[0.15em]",
+  "group-hover:-translate-x-[0.15em] group-hover:-translate-y-[0.15em] group-focus-visible:-translate-x-[0.15em] group-focus-visible:-translate-y-[0.15em]",
 ];
-// Open: every dot runs into the middle and shrinks away (0.4rem = half a dot
+// Open: every dot runs into the middle and shrinks away (0.4em = half a dot
 // plus half the gap) while the two bars of an X draw out from there.
 const INTO = [
-  "translate-x-[0.4rem] translate-y-[0.4rem]",
-  "-translate-x-[0.4rem] translate-y-[0.4rem]",
-  "translate-x-[0.4rem] -translate-y-[0.4rem]",
-  "-translate-x-[0.4rem] -translate-y-[0.4rem]",
+  "translate-x-[0.4em] translate-y-[0.4em]",
+  "-translate-x-[0.4em] translate-y-[0.4em]",
+  "translate-x-[0.4em] -translate-y-[0.4em]",
+  "-translate-x-[0.4em] -translate-y-[0.4em]",
 ];
 const EASE = "duration-500 ease-[cubic-bezier(0.65,0,0.35,1)]";
 
@@ -36,13 +38,13 @@ export default function MenuButton({
       aria-expanded={open}
       aria-controls="site-menu"
       onClick={onToggle}
-      className="group relative flex size-8 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone"
+      className="menu-button group relative flex size-[2em] items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bone"
     >
-      <span aria-hidden className="grid grid-cols-2 gap-[0.5rem]">
+      <span aria-hidden className="grid grid-cols-2 gap-[0.5em]">
         {TOWARD.map((toward, i) => (
           <span
             key={toward}
-            className={`size-[0.3rem] rounded-full bg-current transition-[translate,scale] ${EASE} ${open ? `scale-0 ${INTO[i]}` : toward}`}
+            className={`size-[0.3em] rounded-full bg-current transition-[translate,scale] ${EASE} ${open ? `scale-0 ${INTO[i]}` : toward}`}
           />
         ))}
       </span>
@@ -50,7 +52,7 @@ export default function MenuButton({
         <span
           key={angle}
           aria-hidden
-          className={`absolute h-0.5 w-5 bg-current transition-[scale] ${EASE} ${open ? "scale-x-100" : "scale-x-0"}`}
+          className={`absolute h-[0.125em] w-[1.25em] bg-current transition-[scale] ${EASE} ${open ? "scale-x-100" : "scale-x-0"}`}
           style={{ rotate: `${angle}deg` }}
         />
       ))}
