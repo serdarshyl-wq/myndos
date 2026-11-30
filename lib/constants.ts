@@ -115,9 +115,6 @@ export const LOGO_TEXT = "MYNDOS";
 // intro logo's transform and matches exactly when it lands.
 export const HERO_TITLE_SHADOW = "0 0.02em 0.12em rgba(42, 39, 37, 0.45)";
 export const HERO_TITLE_SHADOW_NONE = "0 0.02em 0.12em rgba(42, 39, 37, 0)";
-export const LOGO_SIDE_GAP = 17; // rem, each side
-// Measured from Satoshi 500 (canvas measureText, 2026-11-27), in em.
-export const LOGO_INK_WIDTH = 4.1678;
 // Left side bearing (0.0781) is wider than the right (0.0299): shift left by half
 // the difference so the ink, not the advance box, is centred.
 export const LOGO_INK_SHIFT = -0.0241;

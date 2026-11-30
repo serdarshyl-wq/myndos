@@ -16,8 +16,6 @@ import { useIntroProgress } from "@/hooks/useIntroProgress";
 import {
   HERO_TITLE_SHADOW,
   LOGO_INK_SHIFT,
-  LOGO_INK_WIDTH,
-  LOGO_SIDE_GAP,
   LOGO_TEXT,
   WAVE_EASE,
   WAVE_INTRO,
@@ -30,9 +28,6 @@ const HERO_LINES = [
   "Twenty-four stone villas on the hillside above Gümüşlük.",
   "Every terrace faces west, to the islands and the evening sun.",
 ];
-
-// The logo's ink spans the viewport minus LOGO_SIDE_GAP on each side.
-const logoSize = `calc((100vw - ${2 * LOGO_SIDE_GAP}rem) / ${LOGO_INK_WIDTH})`;
 
 export default function IntroHero() {
   const hero = useRef<HTMLElement>(null);
@@ -154,8 +149,8 @@ export default function IntroHero() {
         >
           <p
             ref={logo}
-            className="relative font-satoshi leading-none font-medium"
-            style={{ fontSize: logoSize, left: `${LOGO_INK_SHIFT}em` }}
+            className="intro-logo relative font-satoshi leading-none font-medium"
+            style={{ left: `${LOGO_INK_SHIFT}em` }}
           >
             <Chars text={LOGO_TEXT} name="logo" below />
           </p>

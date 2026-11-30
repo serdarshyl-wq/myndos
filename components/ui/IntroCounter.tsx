@@ -29,7 +29,7 @@ export default function IntroCounter({
   return (
     <p
       aria-hidden
-      className="absolute right-8 bottom-8 flex overflow-hidden font-satoshi text-6xl leading-none font-medium tabular-nums"
+      className="intro-counter absolute right-8 bottom-8 flex overflow-hidden font-satoshi text-6xl leading-none font-medium tabular-nums"
     >
       <AnimatePresence initial={false}>
         {complete && (

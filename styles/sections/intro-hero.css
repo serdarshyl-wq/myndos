@@ -1,0 +1,13 @@
+/* Intro & Hero (components/sections/IntroHero.tsx) */
+
+/* "MYNDOS" in Satoshi 500 has 4.1678em of ink. Desktop: the ink spans the
+   screen minus 17rem a side. Mobile: 72vw, the share it has at 1920 px. */
+.intro-logo {
+  @apply text-[calc((100vw-34rem)/4.1678)] max-md:text-[clamp(3.45rem,17.28vw,8.28rem)];
+}
+
+.intro-counter {
+  @apply max-md:right-[clamp(1.25rem,6.4vw,2rem)]
+    max-md:bottom-[clamp(1.25rem,6.4vw,2rem)]
+    max-md:text-[clamp(1.75rem,8.5vw,3.75rem)];
+}
