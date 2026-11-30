@@ -54,3 +54,40 @@
 .about-card-bathroom {
   @apply [--x:72.6] [--y:28.2] [--w:25] [--h:19.8] max-md:[--x:14] max-md:[--y:42] max-md:[--w:38] max-md:[--h:30];
 }
+
+/* About, part 2 (components/ui/AboutText.tsx): a large sentence with the
+   slider's landing slot at the start of its first line, a rule, a note.
+   --story is the sentence's size.
+   Desktop: vw from the stage's top left corner, measured at 1920 px.
+   Mobile: the sentence fills the width between the side margins (its first
+   line, slot included, is 12.16 em) and the block sits round the middle of
+   the screen, the slot in the same proportion as on desktop.
+   Reduced motion: no story; part 2 stands below part 1 (with its own photo
+   in the slot), a screen tall on mobile. */
+.about-part2 {
+  @apply [--story:4.4vw] max-md:[--story:clamp(1.375rem,7.1vw,3.25rem)] max-md:[--story-top:calc(50svh_-_3.8*var(--story))] motion-reduce:relative motion-reduce:h-[40vw] max-md:motion-reduce:h-svh;
+}
+
+.about-sentence {
+  @apply top-[12.5vw] left-[18.1vw] w-[79vw] text-(length:--story) max-md:top-(--story-top) max-md:right-gutter max-md:left-gutter max-md:w-auto;
+}
+
+.about-slot {
+  @apply h-[4.3vw] w-[8.9vw] max-md:h-[0.977em] max-md:w-[2.023em];
+}
+
+.about-slot img {
+  @apply motion-reduce:block;
+}
+
+.about-rule {
+  @apply top-[31vw] left-[18.1vw] w-[79vw] max-md:top-[calc(var(--story-top)_+_4.2*var(--story))] max-md:right-gutter max-md:left-gutter max-md:w-auto;
+}
+
+.about-note-box {
+  @apply top-[32.6vw] left-[18.1vw] w-[18.5vw] max-md:top-[calc(var(--story-top)_+_4.57*var(--story))] max-md:left-gutter max-md:w-[65vw];
+}
+
+.about-note {
+  @apply text-[0.9vw] max-md:text-[clamp(0.875rem,3.73vw,1.0625rem)];
+}

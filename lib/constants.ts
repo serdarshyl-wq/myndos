@@ -35,6 +35,9 @@ export const LINK_LINE_LAG = 0.15; // s the new underline starts after the old o
 
 // Below Tailwind's md: the mobile layout (styles/).
 export const MOBILE = "(width < 48rem)";
+// gsap.matchMedia conditions for the two layouts: animations built for one
+// are built again when the screen crosses md.
+export const LAYOUTS = { mobile: MOBILE, desktop: "(width >= 48rem)" };
 
 // About entrance, replayed each time its content scrolls into view (and rewound
 // once it is fully off screen). at = seconds after the heading starts.

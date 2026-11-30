@@ -75,15 +75,6 @@ html[data-intro="skip"] [data-intro-root] {
   [data-enter] {
     transform: none !important;
   }
-
-  /* No pinned story: About part 2 sits below part 1, with its own thumbnail. */
-  [data-story="part2"] {
-    position: relative;
-    height: 40vw;
-  }
-  [data-story="slot"] img {
-    display: block;
-  }
 }
 
 /* Section 3 window. --tour-open runs 0 -> 1 with the scroll (useTourIntro).

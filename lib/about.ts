@@ -73,7 +73,7 @@ export const ABOUT_CARDS: Card[] = [
 // About, part 2: a large Satoshi sentence that opens line by line (the intro
 // logo's wave), the slider shrunk into a thumbnail at the start of its first
 // line, a rule that fills as the text opens, and a short note under it.
-// Positions in vw from the top of the pinned stage (= the screen).
+// Its layout is in styles/sections/about.css.
 export const STORY_TEXT = {
   lines: [
     "Twenty-four homes in",
@@ -82,22 +82,23 @@ export const STORY_TEXT = {
     "and the long evening light.",
   ],
   note: "Each villa follows the slope it stands on: two floors stepping down to a terrace and an infinity pool that face the sea.",
-  box: { left: 18.1, top: 12.5, width: 79 },
-  size: 4.4, // vw
-  thumb: { width: 8.9, height: 4.3 }, // the slider's landing slot, vw
-  rule: { top: 31, width: 79 },
-  noteBox: { top: 32.6, width: 18.5 },
-  noteSize: 0.9, // vw
+  // The slot's photo (reduced motion only): 8.9vw wide from md up, about
+  // 15vw below (2 em of the sentence).
+  slotSizes: "(min-width: 48rem) 8.9vw, 15vw",
 };
 
 // Scroll story, in timeline units (the pin turns them into scroll distance).
+// Mobile: a pin 35 % shorter and no grow: once the cards have left, the
+// slider drops straight from its place in part 1 into its slot.
 export const STORY = {
   pin: "+=475%", // scroll distance the stage stays pinned
+  pinMobile: "+=308.75%",
   big: { left: 5, top: 5, width: 90, height: 90 }, // slider at full size, % of the screen
   out: { at: 0, duration: 1 }, // cards leave, heading fades
   grow: { at: 0.2, duration: 1.2 }, // slider grows to `big`
-  // Slider drops into its slot: quicker than the grow, not abrupt.
-  shrink: { at: 1.9, duration: 1.4, ease: "power2.inOut" },
+  // Slider drops into its slot: quicker than the grow, not abrupt. Mobile:
+  // as soon as the cards have left.
+  shrink: { at: 1.9, atMobile: 1, duration: 1.4, ease: "power2.inOut" },
   // Share of the shrink after which the text starts. With the shrink's
   // power2.inOut ease, 0.6 is where the slider is ~30 % of the screen wide
   // (measured at 1920 px).
