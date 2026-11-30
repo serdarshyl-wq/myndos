@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useLateGSAP } from "@/hooks/useLateGSAP";
 import { CTA } from "@/lib/cta";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -14,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // Reduced motion: none of it; the window stands open (globals.css) and the
 // title stands.
 export function useCtaOpen(stage: RefObject<HTMLElement | null>, reduced: boolean) {
-  useGSAP(
+  useLateGSAP(
     () => {
       const root = stage.current;
       if (reduced || !root) return;

@@ -20,6 +20,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
 import type { TourTier } from "@/lib/device";
+import { scrollStill } from "@/lib/scroll";
 import { installBlenderAgX } from "@/lib/three/agx";
 import { applyTourMaterials, createSky } from "@/lib/three/tourMaterials";
 import { createTourPath, readTourStops } from "@/lib/three/tourPath";
@@ -42,6 +43,10 @@ export type TourScene = Awaited<ReturnType<typeof createTourScene>>;
 // the canvas, from the same camera and with the same crop as the render that
 // sits under it. Rendering is on demand: a frame is drawn only when the view
 // changes (setView) or the canvas changes size.
+// Once the files are in, each heavy step (parsing a model, building the
+// materials and the reflections, compiling, sending a texture to the graphics
+// card) runs on its own, when the page has stopped scrolling for a moment
+// (lib/scroll: scrollStill): none of them lands in a scrubbed scroll.
 export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier) {
   const files = manifest.tiers[tier];
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
@@ -57,20 +62,33 @@ export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier)
     return texture;
   };
 
-  const [villa, context, villaLightmap, contextLightmap, env, sky] = await Promise.all([
-    gltf.loadAsync(ASSETS + files.villa),
-    gltf.loadAsync(ASSETS + files.context),
+  // The models come in as bytes: they are parsed one at a time below.
+  const bytes = (file: string) =>
+    fetch(ASSETS + file).then((response) => {
+      if (!response.ok) throw new Error(`${file}: ${response.status}`);
+      return response.arrayBuffer();
+    });
+  const fail = (error: unknown): never => {
+    ktx2.dispose();
+    renderer.dispose();
+    throw error;
+  };
+
+  const [villaBytes, contextBytes, villaLightmap, contextLightmap, env, sky] = await Promise.all([
+    bytes(files.villa),
+    bytes(files.context),
     lightmap(files.villaLightmap),
     lightmap(files.contextLightmap),
     // Small HDR, already turned to the scene's sky rotation: reflections + haze colour.
     new HDRLoader().loadAsync(ASSETS + files.env),
     // 8-bit sky image: the sRGB curve of value / skyScale.
     new TextureLoader().loadAsync(ASSETS + files.sky),
-  ]).catch((error) => {
-    ktx2.dispose();
-    renderer.dispose();
-    throw error;
-  });
+  ]).catch(fail);
+  await scrollStill();
+  const villa = await gltf.parseAsync(villaBytes, ASSETS).catch(fail);
+  await scrollStill();
+  const context = await gltf.parseAsync(contextBytes, ASSETS).catch(fail);
+  await scrollStill();
   env.mapping = EquirectangularReflectionMapping;
   env.wrapS = RepeatWrapping;
   sky.colorSpace = SRGBColorSpace;
@@ -85,6 +103,7 @@ export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier)
   scene.add(world);
   applyTourMaterials(villa.scene, context.scene, { env, sky, villaLightmap, contextLightmap });
 
+  await scrollStill();
   const pmrem = new PMREMGenerator(renderer);
   const reflections = pmrem.fromEquirectangular(env);
   pmrem.dispose();
@@ -152,10 +171,27 @@ export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier)
     renderer.dispose();
   };
 
+  // A texture is sent to the graphics card on its own, decoded off the main
+  // thread first, not with the frame that first shows it.
+  const upload = async (texture: Texture) => {
+    await scrollStill();
+    const { image } = texture;
+    if (image instanceof HTMLImageElement) await image.decode();
+    if (!disposed) renderer.initTexture(texture);
+  };
+
+  await scrollStill();
   await renderer.compileAsync(scene, camera);
+  for (const texture of [villaLightmap, contextLightmap, env, sky]) await upload(texture);
+  await scrollStill();
   resize();
-  // The room pictures are not part of the first frame: fetch them after it.
-  void rooms.load().then(() => (disposed ? rooms.dispose() : draw()));
+  // The room pictures are not part of the first frame: fetched after it, and
+  // uploaded before their stops first show them.
+  void rooms.load().then(async (textures) => {
+    for (const texture of textures) await upload(texture);
+    if (disposed) rooms.dispose();
+    else draw();
+  });
 
   return { resize, setView, dispose };
 }

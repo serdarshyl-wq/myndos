@@ -4,6 +4,9 @@ export const INTRO_HOLD_AT = 90; // the counter waits here until the files are i
 
 export const INTRO_OUTRO_DELAY = 0.4; // s at 100 before the backdrop leaves
 export const INTRO_OUTRO_DURATION = 1.1; // s, backdrop wipe and logo move
+// GSAP lag smoothing while the intro plays: a frame longer than 50 ms counts
+// as 16 ms, so the intro pauses through it rather than skip ahead.
+export const INTRO_LAG = [50, 16] as const; // ms
 
 // Wave: letters rise from below their own line and overshoot a little.
 // One ease for the intro logo and every WaveLink, so they read as one motion.

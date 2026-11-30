@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useLateGSAP } from "@/hooks/useLateGSAP";
 import { fogRiseLength, fogWay, type FogRise } from "@/lib/fog";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -17,7 +18,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // the triggers inside measure the content where it will be.
 // Reduced motion: none of it.
 export function useFogRise(content: RefObject<HTMLElement | null>, reduced: boolean, rise: FogRise) {
-  useGSAP(
+  useLateGSAP(
     () => {
       const el = content.current;
       const section = el?.parentElement;

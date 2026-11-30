@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useLateGSAP } from "@/hooks/useLateGSAP";
 import { STORY, STORY_TEXT } from "@/lib/about";
 import { LAYOUTS, WAVE_EASE } from "@/lib/constants";
 
@@ -24,7 +25,7 @@ export function useAboutStory(
   stage: RefObject<HTMLElement | null>,
   reduced: boolean,
 ) {
-  useGSAP(
+  useLateGSAP(
     () => {
       const root = stage.current;
       if (reduced || !root) return;
@@ -36,22 +37,34 @@ export function useAboutStory(
       const vw = () => innerWidth / 100;
       const vh = () => innerHeight / 100;
       // A box relative to the stage; both move together, so this holds pinned
-      // or not. Read again on every refresh (resize).
+      // or not. Read again on every refresh (resize), once: GSAP asks for its
+      // four sides one after the other in the same task.
       const boxOf = (el: Element) => {
         const s = el.getBoundingClientRect();
         const r = root.getBoundingClientRect();
         return { left: s.left - r.left, top: s.top - r.top, width: s.width, height: s.height };
       };
+      const once = (read: () => ReturnType<typeof boxOf>) => {
+        let box: ReturnType<typeof boxOf> | undefined;
+        return () => {
+          if (!box) {
+            box = read();
+            queueMicrotask(() => (box = undefined));
+          }
+          return box;
+        };
+      };
       // The slider's place in part 1 as styles/sections/about.css sets it,
       // read with the story's own inline box set aside.
-      const home = () => {
+      const home = once(() => {
         const { style } = slider as HTMLElement;
         const story = style.cssText;
         style.left = style.top = style.width = style.height = "";
         const box = boxOf(slider);
         style.cssText = story;
         return box;
-      };
+      });
+      const slotBox = once(() => boxOf(slot));
       const { big, out, grow, shrink, line, note, hold } = STORY;
       const { lines } = STORY_TEXT;
       const longest = Math.max(...lines.map((l) => l.length));
@@ -62,10 +75,10 @@ export function useAboutStory(
         height: () => home().height,
       });
       const toSlot = () => ({
-        left: () => boxOf(slot).left,
-        top: () => boxOf(slot).top,
-        width: () => boxOf(slot).width,
-        height: () => boxOf(slot).height,
+        left: () => slotBox().left,
+        top: () => slotBox().top,
+        width: () => slotBox().width,
+        height: () => slotBox().height,
         borderRadius: 8,
         ease: shrink.ease,
         duration: shrink.duration,

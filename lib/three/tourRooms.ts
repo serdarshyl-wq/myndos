@@ -46,7 +46,8 @@ const VEIL_SIZE = 60;
 // apply(view, camera) moves the camera towards the window (view.dive) and
 // pushes into the picture with parallax from its depth map (view.dive, then
 // view.room). Nothing shows until load() has fetched the pictures, each
-// pictureWidth px wide (a copy, lib/imageLoader.ts; Infinity: the original).
+// pictureWidth px wide (a copy, lib/imageLoader.ts; Infinity: the original);
+// it returns them, for the scene to send to the graphics card ahead of time.
 export function createTourRooms(villa: Object3D, stops: TourStopPose[], pictureWidth: number) {
   const portals = new Group();
   const ray = new Raycaster();
@@ -104,11 +105,11 @@ export function createTourRooms(villa: Object3D, stops: TourStopPose[], pictureW
     return { ...room, centre, forward, walk, portal, uniforms, aspect: 0 };
   });
 
-  const load = () => {
+  const load = async () => {
     const loader = new TextureLoader();
-    return Promise.all(
+    const loaded = await Promise.all(
       rooms.map(async (room) => {
-        if (!room) return;
+        if (!room) return [];
         const [map, depth] = await Promise.all([
           loader.loadAsync(imageAt(room.image, pictureWidth)),
           loader.loadAsync(room.depth),
@@ -117,8 +118,10 @@ export function createTourRooms(villa: Object3D, stops: TourStopPose[], pictureW
         room.uniforms.uMap.value = map;
         room.uniforms.uDepth.value = depth;
         room.aspect = map.image.width / map.image.height;
+        return [map, depth];
       }),
     );
+    return loaded.flat();
   };
 
   const fill = new Vector3();

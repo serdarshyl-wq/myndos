@@ -1,3 +1,4 @@
+import gsap from "gsap";
 import type Lenis from "lenis";
 
 // First-visit scroll lock. The <head> script (lib/intro.ts) sets
@@ -6,16 +7,18 @@ import type Lenis from "lenis";
 // stopped until the intro and the hero entrance have finished.
 let lenis: Lenis | null = null;
 
-const isLocked = () =>
+export const isScrollLocked = () =>
   document.documentElement.hasAttribute("data-scroll-lock");
 
 export function registerLenis(instance: Lenis | null) {
   lenis = instance;
-  if (instance && isLocked()) instance.stop();
+  if (instance && isScrollLocked()) instance.stop();
 }
 
 export function unlockScroll() {
   document.documentElement.removeAttribute("data-scroll-lock");
+  // The page scrolls now: no lag smoothing (components/SmoothScrollProvider).
+  gsap.ticker.lagSmoothing(0);
   lenis?.start();
 }
 
@@ -61,4 +64,23 @@ export function pauseScroll() {
 export function resumeScroll() {
   if (paused) lenis?.start();
   paused = false;
+}
+
+// Resolves once the page has not scrolled for `quiet` ms and a frame has been
+// drawn since: one-off heavy work (setting up the tour's 3D scene) then runs
+// in a task of its own, never in the middle of a scrubbed scroll.
+export function scrollStill(quiet = 150) {
+  return new Promise<void>((resolve) => {
+    let timer = 0;
+    const still = () => {
+      removeEventListener("scroll", moved);
+      requestAnimationFrame(() => setTimeout(resolve));
+    };
+    const moved = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(still, quiet);
+    };
+    addEventListener("scroll", moved, { passive: true });
+    moved();
+  });
 }

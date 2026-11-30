@@ -6,7 +6,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { registerLenis } from "@/lib/scroll";
+import { INTRO_LAG } from "@/lib/constants";
+import { isScrollLocked, registerLenis } from "@/lib/scroll";
+import { settingUp } from "@/lib/setupQueue";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -23,12 +25,17 @@ export default function SmoothScrollProvider({
   // the one before hidden, its pins taken down), measure them all again,
   // once the change has settled (next frame).
   useEffect(() => {
+    // No refresh on the window's load (one long task in the middle of the
+    // intro): the sections' pins measure the page as they are set up
+    // (lib/setupQueue), and this observer catches what changes later.
+    ScrollTrigger.config({ autoRefreshEvents: "visibilitychange,DOMContentLoaded,resize" });
     let height = document.body.scrollHeight;
     let frame = 0;
     const observer = new ResizeObserver(() => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        if (document.body.scrollHeight === height) return;
+        // Sections still setting up: their pins have the page measured.
+        if (settingUp() || document.body.scrollHeight === height) return;
         ScrollTrigger.refresh();
         height = document.body.scrollHeight;
       });
@@ -52,8 +59,11 @@ export default function SmoothScrollProvider({
     // One RAF loop: GSAP's ticker drives Lenis (ticker time is in seconds).
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
-    // Lag smoothing would let scrubbed animations fall behind the scroll position.
-    gsap.ticker.lagSmoothing(0);
+    // Lag smoothing would let scrubbed animations fall behind the scroll
+    // position: off. While the intro holds the scroll it is on, so a long frame
+    // pauses the intro instead of making it skip ahead (unlockScroll turns it off).
+    if (isScrollLocked()) gsap.ticker.lagSmoothing(...INTRO_LAG);
+    else gsap.ticker.lagSmoothing(0);
 
     return () => {
       gsap.ticker.remove(raf);

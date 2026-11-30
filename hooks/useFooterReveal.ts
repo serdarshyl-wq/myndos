@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useLateGSAP } from "@/hooks/useLateGSAP";
 import { FOOTER } from "@/lib/footer";
 import { rowMotion } from "@/lib/rows";
 import { WHY_ROWS } from "@/lib/why";
@@ -16,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // than with the scroll, and sink back on the way up.
 // Reduced motion: none of it; the footer simply follows and its title stands.
 export function useFooterReveal(footer: RefObject<HTMLElement | null>, reduced: boolean) {
-  useGSAP(
+  useLateGSAP(
     () => {
       const root = footer.current;
       if (reduced || !root) return;

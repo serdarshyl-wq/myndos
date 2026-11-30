@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useLateGSAP } from "@/hooks/useLateGSAP";
 import { STORY_TRIGGER_ID } from "@/hooks/useAboutStory";
 import { ABOUT_REVEAL, LAYOUTS } from "@/lib/constants";
 
@@ -21,7 +22,7 @@ export function useAboutReveal(
   root: RefObject<HTMLElement | null>,
   reduced: boolean,
 ) {
-  useGSAP(
+  useLateGSAP(
     () => {
       const stage = root.current;
       if (reduced || !stage) return;

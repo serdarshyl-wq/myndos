@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useLateGSAP } from "@/hooks/useLateGSAP";
 import { SURROUNDINGS } from "@/lib/surroundings";
 import { fogRiseLength } from "@/lib/fog";
 
@@ -13,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // bottom, and the second text card rises from below into the right half.
 // Reduced motion: none of it; the slides stand one under the other.
 export function useSurroundings(stage: RefObject<HTMLElement | null>, reduced: boolean) {
-  useGSAP(
+  useLateGSAP(
     () => {
       const root = stage.current;
       if (reduced || !root) return;

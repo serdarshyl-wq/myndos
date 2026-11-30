@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useLateGSAP } from "@/hooks/useLateGSAP";
 import { rowMotion } from "@/lib/rows";
 import { holdScroll, releaseScroll } from "@/lib/scroll";
 import { menuOpen } from "@/lib/menu";
@@ -21,7 +22,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // into the stage from either side, it is held again.
 // Reduced motion: none of it; WhyStack shows the slides one under the other.
 export function useWhySlider(stage: RefObject<HTMLElement | null>, reduced: boolean) {
-  useGSAP(
+  useLateGSAP(
     () => {
       const root = stage.current;
       if (reduced || !root) return;

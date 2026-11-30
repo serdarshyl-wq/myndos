@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useLateGSAP } from "@/hooks/useLateGSAP";
 import { WAVE_EASE } from "@/lib/constants";
 import { TOUR_INTRO, TOUR_PATH, TOUR_SKIP, TOUR_TEXT, TOUR_TIMING, tourSchedule } from "@/lib/tour";
 import { setTourView, type TourView } from "@/lib/tourView";
@@ -23,7 +24,7 @@ export const TOUR_TRIGGER_ID = "tour";
 // with the camera's arrival and departure outside, with the room inside.
 // Reduced motion: none of it; the small window and the still strip remain.
 export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: boolean) {
-  useGSAP(
+  useLateGSAP(
     () => {
       const root = stage.current;
       if (reduced || !root) return;
