@@ -28,7 +28,8 @@ export default function SmoothScrollProvider({
     // No refresh on the window's load (one long task in the middle of the
     // intro): the sections' pins measure the page as they are set up
     // (lib/setupQueue), and this observer catches what changes later.
-    ScrollTrigger.config({ autoRefreshEvents: "visibilitychange,DOMContentLoaded,resize" });
+    // The browser bar sliding in and out is not a resize to measure for.
+    ScrollTrigger.config({ autoRefreshEvents: "visibilitychange,DOMContentLoaded,resize", ignoreMobileResize: true });
     let height = document.body.scrollHeight;
     let frame = 0;
     const observer = new ResizeObserver(() => {

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import TourCanvas from "@/components/three/TourCanvas";
+import TourImages from "@/components/ui/TourImages";
 import Marquee from "@/components/ui/Marquee";
 import SkipTour from "@/components/ui/SkipTour";
 import TourStage from "@/components/ui/TourStage";
@@ -48,6 +49,7 @@ export default function TourSection() {
               data-tour="hero"
               className="object-cover"
             />
+            <TourImages />
             <TourStops />
           </div>
         </div>

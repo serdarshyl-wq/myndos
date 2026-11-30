@@ -5,6 +5,7 @@ import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import PageTransition from "@/components/PageTransition";
 import { satoshi, zodiak } from "@/lib/fonts";
 import { INTRO_SKIP_SCRIPT } from "@/lib/intro";
+import { TOUR_MODE_SCRIPT } from "@/lib/tourMode";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // The skip script sets data-intro before hydration.
+    // The head scripts set data-intro and data-tour-mode before hydration.
     <html
       lang="en"
       className={`${satoshi.variable} ${zodiak.variable} h-full antialiased`}
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: INTRO_SKIP_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: TOUR_MODE_SCRIPT }} />
         <noscript>
           <style>
             {"[data-intro-root]{display:none}[data-hero-logo],[data-header-logo],[data-fog-hold]{visibility:visible!important}header{transform:none!important}[data-enter]{transform:none!important}[data-story=part2]{position:relative!important;height:40vw}[data-story=slot] img{display:block!important}"}

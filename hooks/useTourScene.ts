@@ -11,10 +11,10 @@ import { onTourView } from "@/lib/tourView";
 // the scroll, then marks the canvas ready once its first frame is drawn and
 // lets the scene follow the scroll. Until then, and if loading fails, the
 // render under it stays.
-export function useTourScene(canvas: RefObject<HTMLCanvasElement | null>, reduced: boolean) {
+export function useTourScene(canvas: RefObject<HTMLCanvasElement | null>, off: boolean) {
   useEffect(() => {
     const el = canvas.current;
-    if (reduced || !el) return;
+    if (off || !el) return;
     let cancelled = false;
     let scene: TourScene | undefined;
     // The canvas' own size, not the window's: while the stage is pinned it
@@ -58,5 +58,5 @@ export function useTourScene(canvas: RefObject<HTMLCanvasElement | null>, reduce
       scene?.dispose();
       delete el.dataset.ready;
     };
-  }, [canvas, reduced]);
+  }, [canvas, off]);
 }

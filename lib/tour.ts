@@ -109,6 +109,24 @@ export function tourSchedule() {
   return { stops, end: at };
 }
 
+// The image tour (lib/tourMode.ts): after the window opens, each stop's
+// photograph (the 3D tour's room pictures; the opening one first) rests for
+// `rest`, then the next one fades in over it for `fade` while it settles from
+// a slight zoom; into a room behind glass (a stop with a window) from a
+// stronger one, as if stepping in. Screens of scroll: the pin is 5 screens.
+export const TOUR_IMAGES = { rest: 0.4, fade: 0.2, zoom: 1.06, zoomInside: 1.15, ease: "power2.out" };
+
+// When each stop happens in the image tour, in screens from the pin's start:
+// arrive, its photograph fully in; text as in tourSchedule.
+export function tourImageSchedule() {
+  const { rest, fade } = TOUR_IMAGES;
+  const stops = TOUR_PATH.map((_, i) => {
+    const arrive = TOUR_INTRO.grow + i * (rest + fade);
+    return { arrive, text: { open: arrive, close: arrive + rest } };
+  });
+  return { stops, end: stops[stops.length - 1].arrive + rest };
+}
+
 // A room picture is pushed into as the scroll goes on: every point grows away
 // from the centre, by `far` where the depth map is black and by `near` where
 // it is white, which reads as parallax. onDive: the share of that push that

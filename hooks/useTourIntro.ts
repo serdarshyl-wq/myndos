@@ -4,7 +4,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useLateGSAP } from "@/hooks/useLateGSAP";
 import { WAVE_EASE } from "@/lib/constants";
-import { TOUR_INTRO, TOUR_PATH, TOUR_SKIP, TOUR_TEXT, TOUR_TIMING, tourSchedule } from "@/lib/tour";
+import { TOUR_INTRO, TOUR_SKIP, TOUR_TEXT, tourImageSchedule, tourSchedule } from "@/lib/tour";
+import type { TourMode } from "@/lib/tourMode";
+import { addCameraTour, addImageTour } from "@/lib/tourMotion";
 import { setTourView, type TourView } from "@/lib/tourView";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -15,30 +17,29 @@ export const TOUR_TRIGGER_ID = "tour";
 // Section 3, scrubbed by scroll while the stage is pinned. First the window on
 // the render opens from its small frame to the full screen while the marquee
 // fades (only --tour-open is tweened; tour.css turns it into the window's
-// and the picture's transforms). Then the tour: the camera rests at every stop
-// and travels to the next in between; at a stop with a room it flies straight
-// to the glass, stays inside the room, and backs out again. The timeline only
-// moves three numbers (lib/tourView); the 3D scene follows them. Each stop's
-// text opens (the title in the intro logo's letter wave, the text rising out
-// of its own row) and sinks back at the times lib/tour.ts: tourSchedule gives:
-// with the camera's arrival and departure outside, with the room inside.
+// and the picture's transforms). Then the tour, in its mode (lib/tourMode.ts,
+// lib/tourMotion.ts): the 3D camera from stop to stop, or the stops'
+// photographs one over the other. Each stop's text opens (the title in the
+// intro logo's letter wave, the text rising out of its own row) and sinks back
+// at the times its schedule gives (lib/tour.ts).
 // Reduced motion: none of it; the small window and the still strip remain.
-export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: boolean) {
+export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: boolean, mode: TourMode) {
   useLateGSAP(
     () => {
       const root = stage.current;
       if (reduced || !root) return;
       const q = gsap.utils.selector(root);
       const { grow, ease, marqueeOut } = TOUR_INTRO;
-      const { leg, travelEase, dive, room, back, roomEase, heroOut } = TOUR_TIMING;
-      const { stops, end } = tourSchedule();
+      const images = mode === "images";
+      const camera = images ? undefined : tourSchedule();
+      const { stops, end } = camera ?? tourImageSchedule();
       const last = stops.length - 1;
       const view: TourView = { travel: 0, dive: 0, room: 0 };
 
       const timeline = gsap
         .timeline({
           defaults: { ease: "none" },
-          onUpdate: () => setTourView(view),
+          onUpdate: images ? undefined : () => setTourView(view),
           scrollTrigger: {
             id: TOUR_TRIGGER_ID,
             trigger: root,
@@ -64,32 +65,10 @@ export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: bool
           { autoAlpha: 1, duration: TOUR_SKIP.fade },
           grow,
         )
-        .to(q('[data-tour="skip"]'), { autoAlpha: 0, duration: TOUR_SKIP.fade }, stops[last].arrive)
-        // The photograph gives way to the 3D scene; then the camera sets off.
-        .fromTo(
-          q('[data-tour="hero"]'),
-          { "--tour-hero-out": 0 },
-          { "--tour-hero-out": 1, duration: heroOut },
-          stops[0].depart - heroOut,
-        );
+        .to(q('[data-tour="skip"]'), { autoAlpha: 0, duration: TOUR_SKIP.fade }, stops[last].arrive);
 
-      stops.forEach(({ arrive, inside, out, depart }, i) => {
-        if (TOUR_PATH[i].room) {
-          timeline
-            .to(view, { dive: 1, ease: roomEase, duration: dive }, arrive)
-            .to(view, { room: 1, ease: roomEase, duration: room }, inside);
-          // Out again (not at the last stop, where the tour ends inside): the
-          // push unwinds as the camera backs away.
-          if (i < last) {
-            timeline
-              .to(view, { room: 0, ease: roomEase, duration: back }, out)
-              .to(view, { dive: 0, ease: roomEase, duration: back }, out);
-          }
-        }
-        if (i < last) {
-          timeline.to(view, { travel: i + 1, ease: travelEase, duration: leg }, depart);
-        }
-      });
+      if (camera) addCameraTour(timeline, camera.stops, view, q('[data-tour="hero"]'));
+      else addImageTour(timeline, stops, q('[data-tour="image"]'));
 
       // The stop texts play in time, not with the scroll: each opens over its
       // own seconds once the scroll reaches its opening point, and closes the
@@ -143,6 +122,6 @@ export function useTourIntro(stage: RefObject<HTMLElement | null>, reduced: bool
 
       return () => setTourView({ travel: 0, dive: 0, room: 0 });
     },
-    { scope: stage, dependencies: [reduced], revertOnUpdate: true },
+    { scope: stage, dependencies: [reduced, mode], revertOnUpdate: true },
   );
 }
