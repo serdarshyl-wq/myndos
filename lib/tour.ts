@@ -12,13 +12,11 @@ export const TOUR_MARQUEE = {
   text: "MYNDOS VILLAS",
   separator: "—",
   repeat: 4, // per half of the strip; one half must be wider than the screen
-  size: 10, // rem
 };
 
 // The stage pins once it fills the screen. Durations are in screens of scroll.
+// The window's size and corners, and the marquee's size: tour.css.
 export const TOUR_INTRO = {
-  scale: 0.35, // the window on the render starts at 35 % of the screen
-  radius: 16, // px, as seen at the start; gone at full screen
   grow: 1, // the window opens to the full screen
   ease: "none",
   marqueeOut: 1, // share of the growth over which the marquee fades

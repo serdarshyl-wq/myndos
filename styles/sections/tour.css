@@ -1,0 +1,34 @@
+/* Section 3 (components/sections/TourSection.tsx).
+   The window on the render: a full-screen box scaled down to --tour-sx by
+   --tour-sy, with the media inside scaled back up by the inverse on each axis,
+   so the picture stays put while the window opens by transform alone.
+   --tour-open runs 0 -> 1 with the scroll (useTourIntro); the radius is
+   divided by the scale on each axis to show at its real size, and closes as
+   the window opens.
+   Desktop: 35 % of the screen. Mobile: a landscape window, 60 % of the width
+   by 18 % of the height; a phone on its side keeps the desktop one. */
+.tour-frame {
+  @apply [--tour-sx:0.35] [--tour-sy:0.35] max-md:[--tour-sx:0.6] max-md:[--tour-sy:0.18] land:[--tour-sx:0.35] land:[--tour-sy:0.35];
+  --tour-open: 0;
+  --tour-radius: 16px;
+  --tour-wx: calc(var(--tour-sx) + (1 - var(--tour-sx)) * var(--tour-open));
+  --tour-wy: calc(var(--tour-sy) + (1 - var(--tour-sy)) * var(--tour-open));
+  transform: scale(var(--tour-wx), var(--tour-wy));
+  border-radius: calc(var(--tour-radius) * (1 - var(--tour-open)) / var(--tour-wx)) /
+    calc(var(--tour-radius) * (1 - var(--tour-open)) / var(--tour-wy));
+}
+
+.tour-media {
+  transform: scale(calc(1 / var(--tour-wx)), calc(1 / var(--tour-wy)));
+}
+
+/* The opening photograph fades as --tour-hero-out runs 0 -> 1 (useTourIntro),
+   but only once the 3D scene under it has drawn: until then it stays. */
+.tour-media:has(canvas[data-ready]) [data-tour="hero"] {
+  opacity: calc(1 - var(--tour-hero-out, 0));
+}
+
+/* The marquee behind the window: 10rem; mobile 12vw (45 px at 375). */
+.tour-marquee {
+  @apply text-[10rem] max-md:text-[clamp(2.25rem,12vw,10rem)];
+}

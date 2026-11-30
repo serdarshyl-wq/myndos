@@ -1,11 +1,10 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import TourCanvas from "@/components/three/TourCanvas";
 import Marquee from "@/components/ui/Marquee";
 import SkipTour from "@/components/ui/SkipTour";
 import TourStage from "@/components/ui/TourStage";
 import TourStops from "@/components/ui/TourStops";
-import { TOUR_IMAGE, TOUR_INTRO, TOUR_MARQUEE } from "@/lib/tour";
+import { TOUR_IMAGE, TOUR_MARQUEE } from "@/lib/tour";
 
 // Section 3. A photograph of the villa fills the screen but shows only through
 // a small window in the middle, in front of a marquee. Once the stage fills the
@@ -14,9 +13,9 @@ import { TOUR_IMAGE, TOUR_INTRO, TOUR_MARQUEE } from "@/lib/tour";
 // the section comes near; when the camera sets off the photograph fades out
 // and the camera tours the villa, with a title and a short text at each stop.
 // Reduced motion / no JS: the small window and the still strip, nothing else.
+// Layout: styles/sections/tour.css.
 export default function TourSection() {
-  const { text, separator, repeat, size } = TOUR_MARQUEE;
-  const { scale, radius } = TOUR_INTRO;
+  const { text, separator, repeat } = TOUR_MARQUEE;
 
   return (
     <section aria-labelledby="tour-heading" className="relative z-30">
@@ -28,27 +27,24 @@ export default function TourSection() {
           text={text}
           separator={separator}
           repeat={repeat}
-          className="absolute inset-x-0 top-1/2 -translate-y-1/2 font-satoshi leading-none font-medium uppercase"
-          style={{ fontSize: `${size}rem` }}
+          className="tour-marquee absolute inset-x-0 top-1/2 -translate-y-1/2 font-satoshi leading-none font-medium uppercase"
           attrs={{ "data-tour": "marquee" }}
         />
 
         {/* The window: a full-screen box scaled down, with the media inside
-            scaled back up by the inverse (globals.css), so the window opens by
+            scaled back up by the inverse (tour.css), so the window opens by
             transform alone. */}
-        <div
-          data-tour="frame"
-          className="absolute inset-0 overflow-hidden will-change-transform"
-          style={{ "--tour-scale": scale, "--tour-radius": `${radius}px` } as CSSProperties}
-        >
-          <div data-tour="media" className="absolute inset-0 will-change-transform">
+        <div data-tour="frame" className="tour-frame absolute inset-0 overflow-hidden will-change-transform">
+          <div data-tour="media" className="tour-media absolute inset-0 will-change-transform">
             <TourCanvas />
-            {/* Over the 3D scene until the camera sets off (globals.css). */}
+            {/* Over the 3D scene until the camera sets off (tour.css). */}
             <Image
               src={TOUR_IMAGE.src}
               alt={TOUR_IMAGE.alt}
               fill
-              sizes="100vw"
+              // Cover: on a portrait screen it is as wide as 179 % of the
+              // screen's height (2752 x 1536).
+              sizes="max(100vw, 179vh)"
               data-tour="hero"
               className="object-cover"
             />

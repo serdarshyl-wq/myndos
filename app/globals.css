@@ -3,6 +3,7 @@
 @import "../styles/sections/header.css";
 @import "../styles/sections/intro-hero.css";
 @import "../styles/sections/about.css";
+@import "../styles/sections/tour.css";
 
 /* land: a phone on its side, a landscape screen no taller than 500 px (every
    phone, no tablet). Used in styles/, and in components/ui/HeroPicture.tsx. */
@@ -75,26 +76,6 @@ html[data-intro="skip"] [data-intro-root] {
   [data-enter] {
     transform: none !important;
   }
-}
-
-/* Section 3 window. --tour-open runs 0 -> 1 with the scroll (useTourIntro).
-   The frame is the window: a full-screen box scaled down to --tour-scale. The
-   media inside is scaled by the inverse, so it stays put at full size while
-   the window opens. The radius is divided by the scale to show at its real
-   size, and closes as the window opens. */
-[data-tour="frame"] {
-  --tour-open: 0;
-  --tour-window: calc(var(--tour-scale) + (1 - var(--tour-scale)) * var(--tour-open));
-  transform: scale(var(--tour-window));
-  border-radius: calc(var(--tour-radius) * (1 - var(--tour-open)) / var(--tour-window));
-}
-[data-tour="media"] {
-  transform: scale(calc(1 / var(--tour-window)));
-}
-/* The opening photograph fades as --tour-hero-out runs 0 -> 1 (useTourIntro),
-   but only once the 3D scene under it has drawn: until then it stays. */
-[data-tour="media"]:has(canvas[data-ready]) [data-tour="hero"] {
-  opacity: calc(1 - var(--tour-hero-out, 0));
 }
 
 /* A rising section's content waits unseen until useFogRise first places it

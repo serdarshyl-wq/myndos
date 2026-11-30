@@ -14,7 +14,7 @@ export const TOUR_TRIGGER_ID = "tour";
 
 // Section 3, scrubbed by scroll while the stage is pinned. First the window on
 // the render opens from its small frame to the full screen while the marquee
-// fades (only --tour-open is tweened; globals.css turns it into the window's
+// fades (only --tour-open is tweened; tour.css turns it into the window's
 // and the picture's transforms). Then the tour: the camera rests at every stop
 // and travels to the next in between; at a stop with a room it flies straight
 // to the glass, stays inside the room, and backs out again. The timeline only
