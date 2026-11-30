@@ -41,6 +41,13 @@ export const MOBILE = "(width < 48rem)";
 // gsap.matchMedia conditions for the two layouts: animations built for one
 // are built again when the screen crosses md.
 export const LAYOUTS = { mobile: MOBILE, desktop: "(width >= 48rem)" };
+// The same for a layout that stacks on an upright phone while a phone on its
+// side keeps the desktop one (globals.css: the `stack` and `land` variants).
+export const STACKED = "(width < 48rem) and (orientation: portrait), (width < 48rem) and (height > 31.25rem)";
+export const STACK_LAYOUTS = {
+  stacked: STACKED,
+  side: "(width >= 48rem), (orientation: landscape) and (height <= 31.25rem)",
+};
 
 // About entrance, replayed each time its content scrolls into view (and rewound
 // once it is fully off screen). at = seconds after the heading starts.

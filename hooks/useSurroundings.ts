@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useLateGSAP } from "@/hooks/useLateGSAP";
+import { STACK_LAYOUTS } from "@/lib/constants";
 import { SURROUNDINGS } from "@/lib/surroundings";
 import { fogRiseLength } from "@/lib/fog";
 
@@ -12,6 +13,9 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 // slides from the right half to the left one, over the first text card. Inside
 // it the second photograph comes in from the top as the first leaves at the
 // bottom, and the second text card rises from below into the right half.
+// Upright phone (the text cards above the photographs): the second text card
+// comes down from above the stage over the first, as the second photograph
+// rises from below it over the first.
 // Reduced motion: none of it; the slides stand one under the other.
 export function useSurroundings(stage: RefObject<HTMLElement | null>, reduced: boolean) {
   useLateGSAP(
@@ -41,8 +45,9 @@ export function useSurroundings(stage: RefObject<HTMLElement | null>, reduced: b
       });
       const spacer = pinned.pin?.parentElement ?? root;
 
-      gsap
-        .timeline({
+      // Built again when the screen changes layout (a phone turned).
+      gsap.matchMedia(root).add(STACK_LAYOUTS, ({ conditions }) => {
+        const timeline = gsap.timeline({
           defaults: { ease, duration: move },
           scrollTrigger: {
             trigger: spacer,
@@ -51,12 +56,26 @@ export function useSurroundings(stage: RefObject<HTMLElement | null>, reduced: b
             scrub: lag,
             invalidateOnRefresh: true,
           },
-        })
-        .fromTo(photos, { x: 0 }, { x: () => -across() }, hold)
-        .fromTo(q('[data-surround="photo-out"]'), { y: 0, yPercent: 0 }, { yPercent: 100 }, hold)
-        .fromTo(q('[data-surround="photo-in"]'), { y: 0, yPercent: -100 }, { yPercent: 0 }, hold)
-        .fromTo(card, { y: 0, yPercent: 110 }, { yPercent: 0, ease: cardEase }, hold)
-        .to({}, { duration: hold });
+        });
+        if (conditions?.stacked) {
+          // From just outside the stage: above its top, below its bottom.
+          timeline
+            .fromTo(
+              card,
+              { y: () => -(card.offsetTop + card.offsetHeight), yPercent: 0 },
+              { y: 0, ease: cardEase },
+              hold,
+            )
+            .fromTo(photos[1], { y: () => root.clientHeight - photos[1].offsetTop }, { y: 0 }, hold);
+        } else {
+          timeline
+            .fromTo(photos, { x: 0 }, { x: () => -across() }, hold)
+            .fromTo(q('[data-surround="photo-out"]'), { y: 0, yPercent: 0 }, { yPercent: 100 }, hold)
+            .fromTo(q('[data-surround="photo-in"]'), { y: 0, yPercent: -100 }, { yPercent: 0 }, hold)
+            .fromTo(card, { y: 0, yPercent: 110 }, { yPercent: 0, ease: cardEase }, hold);
+        }
+        timeline.to({}, { duration: hold });
+      });
     },
     { scope: stage, dependencies: [reduced], revertOnUpdate: true },
   );

@@ -1,0 +1,72 @@
+/* Section 4 (components/sections/Surroundings.tsx).
+   Desktop, and a phone on its side: the pinned stage's two halves, 2rem from
+   the edges and 0.75rem apart (2.375rem = 2rem + half the gap); the first
+   text card left, the second one and the photographs right.
+   Upright phone (stack): one column, a gutter from the edges and 0.75rem
+   between rows; the text cards above take 40 % of the height (more if their
+   text needs it), the photographs below the rest. The stage clips what is
+   still to come in: the second text card above it, the second photograph
+   below it.
+   Reduced motion: no pin; the slides one under the other, two by two on
+   desktop, one by one on an upright phone (text, photograph, text,
+   photograph). */
+.surround-stage {
+  @apply relative motion-safe:h-svh motion-reduce:grid motion-reduce:grid-cols-2 motion-reduce:gap-3 motion-reduce:p-8 stack:grid stack:grid-cols-1 stack:gap-3 stack:p-gutter stack:motion-safe:grid-rows-[minmax(calc((100%_-_0.75rem)*0.4),auto)_1fr] stack:motion-safe:overflow-hidden;
+}
+
+.surround-left {
+  @apply motion-safe:absolute motion-safe:inset-y-8 motion-safe:left-8 motion-safe:w-[calc(50%-2.375rem)];
+}
+
+.surround-right {
+  @apply motion-safe:absolute motion-safe:inset-y-8 motion-safe:right-8 motion-safe:w-[calc(50%-2.375rem)];
+}
+
+/* Later in the file than the halves, so on an upright phone it wins: every
+   card back in the stage's one column. */
+.surround-left,
+.surround-right {
+  @apply motion-reduce:h-[85svh] stack:col-start-1 stack:motion-safe:relative stack:motion-safe:inset-auto stack:motion-safe:w-auto;
+}
+
+/* Each card's row. The second text card waits below the stage on desktop and
+   above it on an upright phone; the second photograph waits below it there,
+   while inside the photograph card on desktop the second picture waits above
+   (useSurroundings). */
+.surround-text-first {
+  @apply stack:row-start-1 stack:motion-reduce:h-auto;
+}
+
+.surround-text-second {
+  @apply motion-safe:[transform:translateY(110%)] motion-reduce:col-start-2 motion-reduce:row-start-2 stack:col-start-1 stack:motion-safe:row-start-1 stack:motion-safe:[transform:translateY(calc(-100%_-_var(--spacing-gutter)))] stack:motion-reduce:row-start-3 stack:motion-reduce:h-auto;
+}
+
+.surround-photo-first {
+  @apply stack:row-start-2 stack:motion-reduce:h-[60svh];
+}
+
+.surround-photo-second {
+  @apply motion-reduce:col-start-1 motion-reduce:row-start-2 stack:motion-safe:row-start-2 stack:motion-safe:[transform:translateY(calc(100%_+_var(--spacing-gutter)))] stack:motion-reduce:row-start-4 stack:motion-reduce:h-[60svh];
+}
+
+.surround-picture-in {
+  @apply motion-safe:[transform:translateY(-100%)] stack:motion-safe:[transform:none];
+}
+
+/* A text card (components/ui/SurroundingsCard.tsx): the title top left, the
+   short text bottom right. Desktop: in vw.
+   Upright phone: the title 32 px at 375, the short text 14 px across the
+   card; pinned, the title starts under the header (header.css: the bar's
+   padding twice and the CTA, about 2.5rem).
+   A phone on its side: sized by the height, the title under the header. */
+.surround-card {
+  @apply p-10 stack:gap-6 stack:p-gutter stack:motion-safe:pt-[calc(2*clamp(0.875rem,4.27vw,1.5rem)_+_2.5rem_-_var(--spacing-gutter))] land:p-6 land:pt-[4.5rem];
+}
+
+.surround-title {
+  @apply text-[4.2vw] stack:text-[clamp(1.75rem,8.5vw,3.5rem)] land:text-[clamp(1.25rem,7.5svh,2.5rem)];
+}
+
+.surround-text {
+  @apply w-[19vw] text-[0.95vw] stack:w-auto stack:self-stretch stack:text-[clamp(0.875rem,3.73vw,1.0625rem)] land:w-[70%] land:text-[clamp(0.75rem,3.2svh,0.875rem)];
+}

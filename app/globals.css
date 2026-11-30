@@ -4,10 +4,20 @@
 @import "../styles/sections/intro-hero.css";
 @import "../styles/sections/about.css";
 @import "../styles/sections/tour.css";
+@import "../styles/sections/surroundings.css";
 
 /* land: a phone on its side, a landscape screen no taller than 500 px (every
    phone, no tablet). Used in styles/, and in components/ui/HeroPicture.tsx. */
 @custom-variant land (@media (orientation: landscape) and (max-height: 31.25rem));
+
+/* stack: an upright phone, below md but not on its side, where a layout
+   stacks while a phone on its side keeps the desktop one. The same split as
+   STACKED (lib/constants.ts). */
+@custom-variant stack {
+  @media (width < 48rem) and (orientation: portrait), (width < 48rem) and (height > 31.25rem) {
+    @slot;
+  }
+}
 
 :root {
   --foreground: #171717;
