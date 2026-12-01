@@ -128,24 +128,11 @@ export const VILLAS_HREF = "/villas";
 // Where every "Book a viewing" goes: the Contact page and its form.
 export const CONTACT_HREF = "/contact";
 
-// The site's pages and social accounts, as the footer and the menu list them.
-// The browser tab's title: the site's name, a long dash, the page's (the
-// home page: what the site is).
-export const SITE_NAME = "Myndos";
-// The live site: shared pages' images and links are given in full on it.
-export const SITE_URL = "https://myndos.temnyy.dev";
-export const pageTitle = (page: string) => `${SITE_NAME} — ${page}`;
-export const HOME_TITLE = pageTitle("Concept Project");
-// The picture shown when a page is shared: the villa at dusk (Section 4's
-// second slide), cut to 1200 x 630. Architecture and Location share their own
-// opening photographs.
-export const SHARE_IMAGE = {
-  url: "/og.jpg",
-  width: 1200,
-  height: 630,
-  alt: "A Myndos villa at dusk, its windows and pool lit against the darkening hillside.",
-};
+// The hero photograph's description: on the page and on its shared picture
+// (lib/heroPicture.ts, lib/seo.ts).
+export const HERO_ALT = "Stone villa with an infinity pool on an olive-covered hillside above the sea at sunset";
 
+// The site's pages and social accounts, as the footer and the menu list them.
 export const SITE_PAGES = [
   { label: "Villas", href: VILLAS_HREF },
   { label: "Architecture", href: "/architecture" },
@@ -153,9 +140,8 @@ export const SITE_PAGES = [
   { label: "Buying in Turkey", href: "/buying-in-turkey" },
   { label: "Contact", href: "/contact" },
 ];
-// TODO: the accounts' real addresses.
-export const INSTAGRAM = { label: "Instagram", href: "https://instagram.com/" };
-export const X_ACCOUNT = { label: "X", href: "https://x.com/" };
+// The maker's account (the project itself has none).
+export const INSTAGRAM = { label: "Instagram", href: "https://www.instagram.com/temnyy.dev/" };
 
 export const LOGO_TEXT = "MYNDOS";
 // Soft dark shadow under the light hero title. In em so it scales with the

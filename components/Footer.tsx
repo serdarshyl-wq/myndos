@@ -55,7 +55,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-bottom grid items-center border-t border-obsidian/20">
-          <WaveLink href={credit.href} label={credit.label} external className={`${SMALL} justify-self-start`} />
+          <WaveLink href={credit.href} label={credit.label} external author className={`${SMALL} justify-self-start`} />
           <p className={`${SMALL} footer-concept`}>{concept}</p>
           <p className={`${SMALL} footer-note`}>{note}</p>
         </div>

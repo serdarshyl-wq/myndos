@@ -1,6 +1,7 @@
 import type { Ref } from "react";
 import { preload } from "react-dom";
-import { HERO_ALT, HERO_PICTURES, HERO_TABLET, HERO_WIDE, heroPhone, heroTall, heroWide } from "@/lib/heroPicture";
+import { HERO_ALT } from "@/lib/constants";
+import { HERO_PICTURES, HERO_TABLET, HERO_WIDE, heroPhone, heroTall, heroWide } from "@/lib/heroPicture";
 
 // The home page's opening photograph, by the screen's shape (lib/heroPicture.ts).
 export default function HeroPicture({ ref }: { ref: Ref<HTMLImageElement> }) {

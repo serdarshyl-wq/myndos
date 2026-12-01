@@ -1,5 +1,6 @@
 import { getImageProps } from "next/image";
 import pictures from "@/lib/imageWidths.json";
+import { HERO_ALT } from "@/lib/constants";
 import { imageAt } from "@/lib/imageLoader";
 
 // The home page's opening photograph (components/ui/HeroPicture.tsx), here so
@@ -15,8 +16,6 @@ export const HERO_TABLET = "(orientation: portrait) and (48rem <= width < 75rem)
 const PHONE = "(orientation: portrait) and (width < 48rem)";
 const PHONE_MAX_WIDTH = 1080;
 const TALL_SRC = "/images/hero-mobile.webp";
-
-export const HERO_ALT = "Stone villa with an infinity pool on an olive-covered hillside above the sea at sunset";
 
 const common = { alt: HERO_ALT, fill: true, preload: true, fetchPriority: "high" } as const;
 

@@ -19,6 +19,7 @@ type Props = {
   href: string;
   label: string;
   external?: boolean; // opens in a new tab, plain <a>
+  author?: boolean; // external, and the site of the page's author (rel="author")
   enter?: string; // data-enter group: the label starts hidden for a page entrance
   className?: string;
 };
@@ -31,6 +32,7 @@ export default function WaveLink({
   href,
   label,
   external = false,
+  author = false,
   enter,
   className = "",
 }: Props) {
@@ -126,7 +128,7 @@ export default function WaveLink({
       ref={root}
       href={href}
       target="_blank"
-      rel="noopener noreferrer"
+      rel={author ? "author noopener noreferrer" : "noopener noreferrer"}
       className={classes}
       {...handlers}
     >

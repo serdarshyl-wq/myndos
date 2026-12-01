@@ -34,7 +34,7 @@ export default function IntroHero() {
   const media = useRef<HTMLDivElement>(null);
   const mediaZoom = useRef<HTMLDivElement>(null);
   const heroImage = useRef<HTMLImageElement>(null);
-  const heroLogo = useRef<HTMLParagraphElement>(null);
+  const heroLogo = useRef<HTMLHeadingElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
   const logoClip = useRef<HTMLDivElement>(null);
   const logo = useRef<HTMLParagraphElement>(null);
@@ -88,14 +88,16 @@ export default function IntroHero() {
           <div aria-hidden className="absolute inset-0 bg-obsidian opacity-0" />
         </div>
         <div className="hero-head absolute top-33 left-8 z-10 flex flex-col gap-10 text-obsidian">
-          <p
+          {/* The page's heading: the logo as it shows, read as "Myndos Villas". */}
+          <h1
             ref={heroLogo}
             data-hero-logo
             className="hero-logo font-satoshi text-[10rem] leading-none font-medium"
             style={{ textShadow: HERO_TITLE_SHADOW }}
           >
             {LOGO_TEXT}
-          </p>
+            <span className="sr-only"> Villas</span>
+          </h1>
           <HeroLinks />
         </div>
 
