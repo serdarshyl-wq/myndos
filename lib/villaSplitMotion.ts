@@ -17,18 +17,22 @@ const coverScale = (stage: HTMLElement) =>
 // The plan and the panel in one paused timeline (lib/villaSplit). Wide: the
 // panel slides in from the right while the plan grows or shrinks (from its top
 // left) to fill the left column, its plot numbers scaled back so they read the
-// same; panTo moves it across. Narrow: the panel rises from below. Reduced
+// same; panTo moves it across. Narrow: the panel rises from below as the veil
+// over the page above it ([data-panel-scrim]) darkens. Reduced
 // motion: the panel fades in. Beside the plan, a bone strip the header's
 // height ([data-header-veil]) fades in under the header, so no page text
 // shows behind it. Anything an earlier timeline left is cleared first.
 export function splitTimeline(stage: HTMLElement, aside: HTMLElement, reduced: boolean) {
   const numbers = stage.querySelectorAll("[data-plot-number]");
   const veil = document.querySelector<HTMLElement>("[data-header-veil]");
-  gsap.set([stage, aside, ...numbers, veil], { clearProps: "transform,opacity,visibility" });
+  const scrim = document.querySelector<HTMLElement>("[data-panel-scrim]");
+  gsap.set([stage, aside, ...numbers, veil, scrim], { clearProps: "transform,opacity,visibility" });
   gsap.set(veil, { height: headerHeight() });
   const tl = gsap.timeline({ paused: true, defaults: { duration: SPLIT.duration, ease: SPLIT.ease } });
-  if (reduced) return tl.fromTo([aside, veil], { autoAlpha: 0 }, { autoAlpha: 1, duration: SPLIT.fade, ease: "none" });
-  if (matchMedia(NARROW).matches) return tl.fromTo(aside, { yPercent: 100 }, { yPercent: 0 });
+  if (reduced) return tl.fromTo([aside, veil, scrim], { autoAlpha: 0 }, { autoAlpha: 1, duration: SPLIT.fade, ease: "none" });
+  if (matchMedia(NARROW).matches) {
+    return tl.fromTo(aside, { yPercent: 100 }, { yPercent: 0 }, 0).fromTo(scrim, { autoAlpha: 0 }, { autoAlpha: 1 }, 0);
+  }
   const scale = coverScale(stage);
   const y = headerHeight() - stage.getBoundingClientRect().top;
   return tl

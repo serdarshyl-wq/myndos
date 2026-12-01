@@ -34,8 +34,9 @@ const ICON =
   "flex size-11 items-center justify-center rounded-full border border-obsidian/20 font-satoshi text-lg text-obsidian transition-colors hover:border-obsidian focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-obsidian";
 
 // The villa detail panel: the right 45% of a wide screen, beside the shrunk
-// site plan; a full-screen sheet from below on narrower ones, the villa marked
-// on a small plan at its top (useVillaSplit moves it). It scrolls on its own
+// site plan; on narrower ones a sheet from below, up to a fifth of the screen
+// from its top, over a dark veil, the villa marked on a small plan at its top
+// (useVillaSplit moves it; styles/sections/villas.css). It scrolls on its own
 // (the smooth scroll, paused for the page, leaves it be), with no bar, like
 // the page.
 // It holds the villa's pictures, its facts, what all villas share, the floor
@@ -64,7 +65,7 @@ export default function VillaPanel({
         aria-modal={narrow}
         aria-labelledby="villa-panel-title"
         data-lenis-prevent
-        className="fixed inset-0 z-46 overflow-y-auto overscroll-contain bg-bone [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-16 text-obsidian lg:left-auto lg:w-[45%] lg:border-l lg:border-obsidian/15"
+        className="villa-panel fixed inset-0 z-47 overflow-y-auto overscroll-contain bg-bone [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-16 text-obsidian lg:left-auto lg:w-[45%] lg:border-l lg:border-obsidian/15"
       >
         <div className="flex items-center justify-between px-8 pt-8">
           <div className="flex gap-2">

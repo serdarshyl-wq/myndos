@@ -2,14 +2,16 @@ import { ROW_ELEVATION } from "@/lib/villas";
 
 // Opening a villa. Wide screens: the detail panel slides in from the right
 // while the site plan fills the column left of it, the open villa in its
-// middle; both stay in view, nothing is dimmed. Narrow screens: the plan stays, the panel rises as a full-screen
-// sheet. Reduced motion: the plan stays, the panel fades in over it.
+// middle; both stay in view, nothing is dimmed. Narrow screens: the plan
+// stays, the panel rises as a sheet to a fifth of the screen from its top,
+// over a dark veil. Reduced motion: the plan stays, the panel fades in over it.
 export const SPLIT = {
   column: 0.55, // the plan's share of the width; the panel takes the other 45%
   duration: 0.6, // s
   ease: "power3.inOut",
   fade: 0.2, // s, reduced motion
   scrollFirst: 0.8, // s, the page scrolls to the plan first
+  sheetTop: 0.2, // narrow screens: the panel's top, a share of the screen (as in styles/sections/villas.css)
   swap: { x: 24, duration: 0.35 }, // px, s: the panel's content changing villa
 };
 

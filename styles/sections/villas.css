@@ -126,3 +126,13 @@
 .villa-status {
   @apply gap-3 text-sm max-md:gap-2 max-md:text-[clamp(0.6875rem,2.93vw,0.8125rem)];
 }
+
+/* The villa panel (components/ui/VillaPanel.tsx). Wide screens: the right
+   45 %, beside the plan. Narrower ones: a sheet from below, its top at a fifth
+   of the screen the browser bar leaves (it grows as the bar slides away), its
+   top corners rounded; over the page above it a dark veil
+   (components/sections/VillasExplorer.tsx: [data-panel-scrim]), which takes no
+   swipe (the page behind stays still) and closes the panel when tapped. */
+.villa-panel {
+  @apply max-lg:top-[20svh] max-lg:rounded-t-[1.5rem];
+}

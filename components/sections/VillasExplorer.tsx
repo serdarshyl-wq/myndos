@@ -17,7 +17,8 @@ import { stepIn } from "@/lib/villas";
 // URL) choose the rows and fade the other plots. A plot or a row opens its
 // villa (useVillaPanel: the plan moves aside for the panel). While it is
 // open, a bone strip under the header ([data-header-veil]) hides the page
-// behind it.
+// behind it; on narrower screens a dark veil ([data-panel-scrim]) lies over
+// the page above the panel.
 // head and plan (the floor plans, for the panel) are rendered on the server.
 export default function VillasExplorer({ head, plan: floorPlans }: { head: ReactNode; plan: ReactNode }) {
   const plan = useRef<HTMLElement>(null);
@@ -62,6 +63,16 @@ export default function VillasExplorer({ head, plan: floorPlans }: { head: React
       />
       {openId !== null && (
         <div data-header-veil aria-hidden className="pointer-events-none invisible fixed inset-x-0 top-0 z-44 bg-bone" />
+      )}
+      {/* Narrow screens: over the page above the panel, under the panel; a tap
+          closes it, a swipe does nothing (Escape and the close button too). */}
+      {openId !== null && (
+        <div
+          data-panel-scrim
+          aria-hidden
+          onClick={close}
+          className="invisible fixed inset-0 z-46 touch-none bg-obsidian/40 lg:hidden"
+        />
       )}
       <VillaPanel
         ref={panel}

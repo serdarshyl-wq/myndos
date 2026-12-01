@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { flushSync } from "react-dom";
+import { NARROW } from "@/hooks/useNarrow";
 import { useVillaSplit } from "@/hooks/useVillaSplit";
 import { scrollToY } from "@/lib/scroll";
 import { readFilters, readVilla, villasUrl } from "@/lib/villaFilters";
@@ -7,11 +8,16 @@ import { SPLIT } from "@/lib/villaSplit";
 
 const wait = (s: number) => new Promise((done) => setTimeout(done, s * 1000));
 
-// The page to the plan, centred if it fits the screen.
-async function toPlan(plan: HTMLElement | null, time: number) {
+// The page to the plan, centred if it fits the screen. Narrow screens, where
+// the panel covers all but the top of the screen: the villa's plot to the
+// middle of that strip.
+async function toPlan(plan: HTMLElement | null, id: number, time: number) {
   if (!plan) return;
-  const { top, height } = plan.getBoundingClientRect();
-  const target = top + scrollY - Math.max(0, (innerHeight - height) / 2);
+  const plot = matchMedia(NARROW).matches ? plan.querySelectorAll("polygon")[id - 1] : null;
+  const { top, height } = (plot ?? plan).getBoundingClientRect();
+  const target = plot
+    ? Math.max(0, top + height / 2 + scrollY - (innerHeight * SPLIT.sheetTop) / 2)
+    : top + scrollY - Math.max(0, (innerHeight - height) / 2);
   if (Math.abs(target - scrollY) < 2) return;
   scrollToY(target, time);
   if (time) await wait(time);
@@ -76,7 +82,7 @@ export function useVillaPanel(plan: RefObject<HTMLElement | null>, reduced: bool
       onPick(id);
       history.pushState({ villa: id }, "", villasUrl(readFilters(location.search), id));
       pushed.current = true;
-      await toPlan(plan.current, reduced ? 0 : SPLIT.scrollFirst);
+      await toPlan(plan.current, id, reduced ? 0 : SPLIT.scrollFirst);
       mount(id);
       await split.open(id);
       busy.current = false;
@@ -108,7 +114,7 @@ export function useVillaPanel(plan: RefObject<HTMLElement | null>, reduced: bool
       if (id === null) return void (was !== null && finishClose());
       if (was !== null) return id !== was && swap(id, id > was ? 1 : -1);
       busy.current = true;
-      await toPlan(plan.current, 0);
+      await toPlan(plan.current, id, 0);
       mount(id);
       await split.open(id, arriving);
       busy.current = false;

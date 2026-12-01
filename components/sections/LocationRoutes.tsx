@@ -9,12 +9,13 @@ const LABEL = "font-satoshi text-xs font-medium tracking-[0.2em] text-obsidian/6
 // as the bearings of Architecture's Light and orientation are, their numbers
 // rolling into place (CountUp), and a note under them. The map's routes
 // start drawing together with the first number (RouteStage, cued by it).
-// Narrow screens: the map above.
+// Narrow screens: the map above; its routes start as it comes well onto the
+// screen.
 export default function LocationRoutes() {
   return (
     <section aria-labelledby="getting-here" className="px-8 pt-32 text-obsidian">
       <RouteStage className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="lg:col-span-7">
+        <div data-route-map className="lg:col-span-7">
           <RouteMap />
         </div>
         <div className="lg:col-span-5">
