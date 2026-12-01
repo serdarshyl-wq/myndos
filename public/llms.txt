@@ -1,6 +1,6 @@
 # Myndos Villas
 
-> A fictional concept project by Temnyy (Serdar Y.): a website for twenty-four imaginary stone villas on the hillside above Gümüşlük, on the Bodrum Peninsula in Turkey. Nothing here is for sale; the villas, their status, the contact details and the viewing form are illustrative.
+> A fictional concept project by Temnyy (Serdar Süheyl Yıldız): a website for twenty-four imaginary stone villas on the hillside above Gümüşlük, on the Bodrum Peninsula in Turkey. Nothing here is for sale; the villas, their status, the contact details and the viewing form are illustrative.
 
 ## About
 
