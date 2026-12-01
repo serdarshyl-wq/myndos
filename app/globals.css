@@ -155,8 +155,3 @@ html[data-dialog-open] {
     --cta-open: 1;
   }
 }
-
-/* The intro logo flies into this spot; the real one appears when it lands. */
-html:not([data-intro="skip"]) [data-hero-logo] {
-  visibility: hidden;
-}

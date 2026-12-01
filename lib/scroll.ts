@@ -15,12 +15,46 @@ export function registerLenis(instance: Lenis | null) {
   if (instance && isScrollLocked()) instance.stop();
 }
 
+// Waiting for the lock to lift (scrollUnlocked).
+const unlockWaiters: (() => void)[] = [];
+
 export function unlockScroll() {
   document.documentElement.removeAttribute("data-scroll-lock");
   // The page scrolls now: no lag smoothing (components/SmoothScrollProvider).
   gsap.ticker.lagSmoothing(0);
   lenis?.start();
+  for (const resolve of unlockWaiters.splice(0)) resolve();
 }
+
+// Resolves once the page has not scrolled for `quiet` ms, or after `max` ms
+// whatever it does, and a frame has been drawn since: a heavy step that cannot
+// be split (the tour's reflections) lands in a pause of the scroll if one comes.
+export function scrollPause(quiet: number, max: number) {
+  return new Promise<void>((resolve) => {
+    let timer = 0;
+    const go = () => {
+      clearTimeout(timer);
+      clearTimeout(limit);
+      removeEventListener("scroll", moved);
+      requestAnimationFrame(() => setTimeout(resolve));
+    };
+    const moved = () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(go, quiet);
+    };
+    const limit = window.setTimeout(go, max);
+    addEventListener("scroll", moved, { passive: true });
+    moved();
+  });
+}
+
+// Resolves once the intro has finished and the page scrolls (at once when it
+// already does): heavy one-off work (the tour's 3D scene) never takes the
+// intro's frames.
+export const scrollUnlocked = () =>
+  isScrollLocked()
+    ? new Promise<void>((resolve) => unlockWaiters.push(resolve))
+    : Promise.resolve();
 
 // Moves the page to y: with Lenis' own smooth scroll when it runs, else the
 // browser's.
@@ -64,23 +98,4 @@ export function pauseScroll() {
 export function resumeScroll() {
   if (paused) lenis?.start();
   paused = false;
-}
-
-// Resolves once the page has not scrolled for `quiet` ms and a frame has been
-// drawn since: one-off heavy work (setting up the tour's 3D scene) then runs
-// in a task of its own, never in the middle of a scrubbed scroll.
-export function scrollStill(quiet = 150) {
-  return new Promise<void>((resolve) => {
-    let timer = 0;
-    const still = () => {
-      removeEventListener("scroll", moved);
-      requestAnimationFrame(() => setTimeout(resolve));
-    };
-    const moved = () => {
-      clearTimeout(timer);
-      timer = window.setTimeout(still, quiet);
-    };
-    addEventListener("scroll", moved, { passive: true });
-    moved();
-  });
 }

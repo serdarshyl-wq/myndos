@@ -7,6 +7,9 @@
 export const BODY = "font-satoshi text-base leading-[1.6] lg:text-[max(0.95vw,1rem)]";
 
 export type Picture = { src: string; alt: string };
+// An inner page's opening photograph (components/sections/PageIntro.tsx),
+// across the page inside its margins.
+export const PAGE_INTRO_SIZES = "calc(100vw - 4rem)";
 
 // A block: a photograph, a title, its text and the lines under it.
 export type Block = {

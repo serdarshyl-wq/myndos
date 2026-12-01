@@ -163,6 +163,10 @@ export const TOUR_SKIP = {
 };
 
 export const TOUR_SCENE = {
-  loadAhead: 1, // screens before the stage at which three.js and the files start loading
+  // Screens before the stage at which three.js and the files start loading,
+  // if the visitor has not moved yet (TOUR_FIRST_MOVES).
+  loadAhead: 2,
   fade: 0.8, // s, the canvas fading in over the render once its first frame is drawn
 };
+// The visitor's first move of any of these starts the 3D tour's loading.
+export const TOUR_FIRST_MOVES = ["pointermove", "wheel", "keydown", "scroll"] as const;

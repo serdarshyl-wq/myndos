@@ -47,12 +47,19 @@ export function useIntroOutro(
     const { at, duration, ease, inset, radius, zoom } = HERO_MEDIA;
     // Scrolling stays locked until both parts of the hero entrance are done.
     let links: gsap.core.Timeline | undefined;
+    // The hero logo is drawn from the first frame, unseen under the intro (so
+    // the page's largest text is painted at once); hidden while the backdrop
+    // wipes away, it takes over when the intro logo lands on it.
+    gsap.set(target.current, { visibility: "hidden" });
 
     gsap
       .timeline({
         delay: INTRO_OUTRO_DELAY,
         defaults: { duration: INTRO_OUTRO_DURATION, ease: "power3.inOut" },
-        onComplete: finishIntro,
+        onComplete: () => {
+          gsap.set(target.current, { clearProps: "visibility" });
+          finishIntro();
+        },
       })
       .set(logoClip.current, { clipPath: "none" })
       .to(backdrop.current, { clipPath: "inset(0% 0% 100% 0%)" }, 0)

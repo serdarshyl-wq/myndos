@@ -1,4 +1,4 @@
-import Image from "next/image";
+import QueuedImage from "@/components/ui/QueuedImage";
 import Chars from "@/components/ui/Chars";
 import { ABOUT_SLIDES, STORY_TEXT } from "@/lib/about";
 
@@ -25,10 +25,9 @@ export default function AboutText() {
                 data-story="slot"
                 className="about-slot relative mr-[0.25em] inline-block overflow-hidden rounded-lg align-baseline"
               >
-                <Image
+                <QueuedImage
                   src={ABOUT_SLIDES[0].src}
                   alt=""
-                  fill
                   sizes={slotSizes}
                   className="hidden object-cover"
                 />

@@ -20,7 +20,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
 import type { TourTier } from "@/lib/device";
-import { scrollStill } from "@/lib/scroll";
+import { scrollPause } from "@/lib/scroll";
 import { installBlenderAgX } from "@/lib/three/agx";
 import { applyTourMaterials, createSky } from "@/lib/three/tourMaterials";
 import { createTourPath, readTourStops } from "@/lib/three/tourPath";
@@ -36,8 +36,19 @@ const FAR = 70000; // the sea plane reaches the horizon
 const MAX_PIXEL_RATIO: Record<TourTier, number> = { desktop: 1.5, mobile: 1.25 };
 // The stops' photographs: the originals on desktop, 1600 px copies on phones.
 const ROOM_PICTURE_WIDTH: Record<TourTier, number> = { desktop: Infinity, mobile: 1600 };
+// The models' packed geometry is unpacked in workers, off the main thread.
+// (Named apart: the React lint rules take `useWorkers` for a hook.)
+const MESHOPT_WORKERS = 2;
+const { useWorkers: setMeshoptWorkers } = MeshoptDecoder;
+// The reflections' shaders compile on the main thread (three.js has no way to
+// do it in the background): that step waits for a pause in the scroll, not
+// longer than `max` ms.
+const REFLECTIONS_PAUSE = { quiet: 150, max: 1000 }; // ms
 
 export type TourScene = Awaited<ReturnType<typeof createTourScene>>;
+
+const nextTask = () =>
+  new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve)));
 
 // Loads the day package of the given tier and draws the tour's first frame on
 // the canvas, from the same camera and with the same crop as the render that
@@ -45,8 +56,10 @@ export type TourScene = Awaited<ReturnType<typeof createTourScene>>;
 // changes (setView) or the canvas changes size.
 // Once the files are in, each heavy step (parsing a model, building the
 // materials and the reflections, compiling, sending a texture to the graphics
-// card) runs on its own, when the page has stopped scrolling for a moment
-// (lib/scroll: scrollStill): none of them lands in a scrubbed scroll.
+// card) runs in a task of its own after a drawn frame (nextTask): never two in
+// one frame, and none but the reflections waits for a pause in the scroll. The shaders
+// compile off the main thread (compileAsync) and the textures go to the
+// graphics card before the first frame, so showing it costs no hitch.
 export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier) {
   const files = manifest.tiers[tier];
   const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
@@ -84,11 +97,13 @@ export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier)
     // 8-bit sky image: the sRGB curve of value / skyScale.
     new TextureLoader().loadAsync(ASSETS + files.sky),
   ]).catch(fail);
-  await scrollStill();
+  await nextTask();
+  setMeshoptWorkers(MESHOPT_WORKERS);
   const villa = await gltf.parseAsync(villaBytes, ASSETS).catch(fail);
-  await scrollStill();
+  await nextTask();
   const context = await gltf.parseAsync(contextBytes, ASSETS).catch(fail);
-  await scrollStill();
+  setMeshoptWorkers(0);
+  await nextTask();
   env.mapping = EquirectangularReflectionMapping;
   env.wrapS = RepeatWrapping;
   sky.colorSpace = SRGBColorSpace;
@@ -103,7 +118,7 @@ export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier)
   scene.add(world);
   applyTourMaterials(villa.scene, context.scene, { env, sky, villaLightmap, contextLightmap });
 
-  await scrollStill();
+  await scrollPause(REFLECTIONS_PAUSE.quiet, REFLECTIONS_PAUSE.max);
   const pmrem = new PMREMGenerator(renderer);
   const reflections = pmrem.fromEquirectangular(env);
   pmrem.dispose();
@@ -174,16 +189,16 @@ export async function createTourScene(canvas: HTMLCanvasElement, tier: TourTier)
   // A texture is sent to the graphics card on its own, decoded off the main
   // thread first, not with the frame that first shows it.
   const upload = async (texture: Texture) => {
-    await scrollStill();
+    await nextTask();
     const { image } = texture;
     if (image instanceof HTMLImageElement) await image.decode();
     if (!disposed) renderer.initTexture(texture);
   };
 
-  await scrollStill();
+  await nextTask();
   await renderer.compileAsync(scene, camera);
   for (const texture of [villaLightmap, contextLightmap, env, sky]) await upload(texture);
-  await scrollStill();
+  await nextTask();
   resize();
   // The room pictures are not part of the first frame: fetched after it, and
   // uploaded before their stops first show them.

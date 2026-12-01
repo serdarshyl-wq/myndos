@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import QueuedImage from "@/components/ui/QueuedImage";
 import CtaStage from "@/components/ui/CtaStage";
 import WaveLink from "@/components/ui/WaveLink";
 import { CONTACT_HREF, HERO_TITLE_SHADOW } from "@/lib/constants";
@@ -32,7 +32,13 @@ export default function FinalCta() {
           <div data-cta="media" className="absolute inset-0 will-change-transform">
             {/* Cover: on a portrait screen it is as wide as 179 % of the
                 screen's height (2752 x 1536), so a phone takes the original. */}
-            <Image src={image.src} alt={image.alt} fill sizes="max(100vw, 179vh)" className="object-cover" />
+            <QueuedImage
+              src={image.src}
+              alt={image.alt}
+              sizes="max(100vw, 179vh)"
+              className="object-cover"
+              phoneCut="screen"
+            />
             {/* Darkens the bottom right corner a little, so the small text
                 reads over whatever lies there in the photograph. */}
             <div

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import QueuedImage from "@/components/ui/QueuedImage";
 import SurroundingsCard from "@/components/ui/SurroundingsCard";
 import SurroundingsStage from "@/components/ui/SurroundingsStage";
 import { SURROUNDINGS_SLIDES, layoutSizes } from "@/lib/constants";
@@ -44,14 +44,14 @@ export default function Surroundings() {
               data-surround={i ? "photo-in" : "photo-out"}
               className={`absolute inset-0 ${i ? "surround-picture-in" : ""}`}
             >
-              <Image
+              <QueuedImage
                 src={slide.image}
                 alt={slide.alt}
-                fill
                 // Covered: desktop, a half as tall as the screen; mobile, the
                 // screen's width by about 60 % of its height.
                 sizes={layoutSizes("max(50vw, calc((100vh - 4rem) * 1.8))", "max(100vw, 108vh)")}
                 className="object-cover"
+                phoneCut="card"
               />
             </div>
           </div>

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import QueuedImage from "@/components/ui/QueuedImage";
 import WhyCaption from "@/components/ui/WhyCaption";
 import WhyDetails from "@/components/ui/WhyDetails";
 import WhyStage from "@/components/ui/WhyStage";
@@ -50,12 +50,12 @@ export default function WhySlider() {
         >
           {/* The first starts full screen; the others are at most the big
               card, across an upright phone. */}
-          <Image
+          <QueuedImage
             src={slide.image}
             alt={slide.alt}
-            fill
             sizes={i === 0 ? "max(100vw, 179vh)" : layoutSizes(`${big.width * 100}vw`, "100vw")}
             className="object-cover"
+            phoneCut={i === 0 ? "screen" : undefined}
           />
         </div>
       ))}

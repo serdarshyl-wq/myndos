@@ -37,8 +37,10 @@ export function addCameraTour(
   });
 }
 
-// A stop's photograph, fetched and decoded ahead (off the main thread):
-// decoded only as it first shows, it stalled a phone for a frame or two.
+// A stop's photograph, shown (under the one before) and decoded ahead, off
+// the main thread: decoded only as it first shows, it stalled a phone for a
+// frame or two. The file is in already: the image queue fetches every stop's
+// before the section is reached (lib/imageQueue.ts).
 const ready = (image: HTMLElement) => {
   if (!image.hidden) return;
   image.hidden = false;
@@ -48,7 +50,7 @@ const ready = (image: HTMLElement) => {
 // The image tour: each stop's photograph (images[k] is stop k + 1's) fades in
 // over the one before while settling from a zoom, stronger into a room behind
 // glass; the one before is then hidden. Each is made ready once the stop
-// before it begins, so only the next one loads ahead.
+// before it begins.
 export function addImageTour(
   timeline: gsap.core.Timeline,
   stops: { arrive: number }[],

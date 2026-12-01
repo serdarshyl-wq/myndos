@@ -1,4 +1,4 @@
-import Image from "next/image";
+import QueuedImage from "@/components/ui/QueuedImage";
 import TourCanvas from "@/components/three/TourCanvas";
 import TourImages from "@/components/ui/TourImages";
 import Marquee from "@/components/ui/Marquee";
@@ -39,15 +39,15 @@ export default function TourSection() {
           <div data-tour="media" className="tour-media absolute inset-0 will-change-transform">
             <TourCanvas />
             {/* Over the 3D scene until the camera sets off (tour.css). */}
-            <Image
+            <QueuedImage
               src={TOUR_IMAGE.src}
               alt={TOUR_IMAGE.alt}
-              fill
               // Cover: on a portrait screen it is as wide as 179 % of the
               // screen's height (2752 x 1536).
               sizes="max(100vw, 179vh)"
-              data-tour="hero"
+              attrs={{ "data-tour": "hero" }}
               className="object-cover"
+              phoneCut="screen"
             />
             <TourImages />
             <TourStops />

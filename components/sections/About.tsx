@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import QueuedImage from "@/components/ui/QueuedImage";
 import AboutStage from "@/components/ui/AboutStage";
 import AboutText from "@/components/ui/AboutText";
 import Clouds from "@/components/ui/Clouds";
@@ -23,7 +23,7 @@ export default function About() {
       style={{ "--about-pull": fogPullLead() } as CSSProperties}
     >
       <FogRise>
-        <Clouds />
+        <Clouds early />
         <AboutStage
           // -mt-0.5 tucks the stage 2 px under the fog: at sub-pixel scroll
           // positions a gap would otherwise show the hero as a thin line.
@@ -55,7 +55,7 @@ export default function About() {
                 style={{ transform: `rotate(${card.flip ? -CARD_ROTATE : CARD_ROTATE}deg)` }}
               >
                 <div data-reveal="card" className="absolute inset-0 overflow-hidden rounded-2xl">
-                  <Image src={card.src} alt={card.alt} fill sizes={card.sizes} className="object-cover" />
+                  <QueuedImage src={card.src} alt={card.alt} sizes={card.sizes} className="object-cover" early />
                 </div>
               </div>
             ))}

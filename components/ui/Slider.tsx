@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import QueuedImage from "@/components/ui/QueuedImage";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import type { Photo } from "@/lib/about";
 
@@ -83,13 +83,8 @@ export default function Slider({
           aria-hidden={i !== active}
           className={`absolute inset-0 ${roleClass[role(i)]}`}
         >
-          <Image
-            src={slide.src}
-            alt={slide.alt}
-            fill
-            sizes={sizes}
-            className="object-cover"
-          />
+          {/* About's slider, on the first screen after the hero: early. */}
+          <QueuedImage src={slide.src} alt={slide.alt} sizes={sizes} className="object-cover" early />
         </div>
       ))}
     </div>

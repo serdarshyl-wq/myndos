@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BODY, type Picture } from "@/lib/page";
+import { BODY, PAGE_INTRO_SIZES, type Picture } from "@/lib/page";
 
 // An inner page's opening: a large title, its sentence, and a photograph
 // across the page. The photograph is the page's largest paint: fetched first,
@@ -18,7 +18,7 @@ export default function PageIntro({ title, text, image }: { title: string; text:
             fill
             preload
             fetchPriority="high"
-            sizes="calc(100vw - 4rem)"
+            sizes={PAGE_INTRO_SIZES}
             className="object-cover"
           />
         </div>

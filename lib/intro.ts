@@ -9,7 +9,7 @@ export const INTRO_SKIP_SCRIPT = `try{history.scrollRestoration="manual"}catch(e
 export const introSkipped = () =>
   document.documentElement.dataset.intro === "skip";
 
-// Hides the intro layer and shows the hero logo (see globals.css); it also
+// Hides the intro layer (see globals.css); it also
 // keeps the intro from replaying after client-side navigation.
 export const finishIntro = () => {
   document.documentElement.dataset.intro = "skip";

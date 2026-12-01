@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import QueuedImage from "@/components/ui/QueuedImage";
 import WhyDetails from "@/components/ui/WhyDetails";
 import { WHY_SLIDES, layoutSizes } from "@/lib/constants";
 import { WHY_DETAIL, WHY_SLIDER } from "@/lib/why";
@@ -19,10 +19,9 @@ export default function WhyStack() {
       {WHY_SLIDES.map((slide, i) => (
         <div key={slide.image} className="why-stack-slide grid items-center justify-center" style={columns}>
           <div className="relative aspect-[864/1016] overflow-hidden" style={{ borderRadius: big.radius }}>
-            <Image
+            <QueuedImage
               src={slide.image}
               alt={slide.alt}
-              fill
               sizes={layoutSizes("45vw", "100vw")}
               className="object-cover"
             />

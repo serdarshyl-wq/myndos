@@ -1,0 +1,35 @@
+{
+  "/images/s3_hero.webp": {
+    "screen": "/images/w/s3_hero-screen.webp"
+  },
+  "/images/s3-pool.webp": {
+    "screen": "/images/w/s3-pool-screen.webp"
+  },
+  "/images/living_room.webp": {
+    "screen": "/images/w/living_room-screen.webp"
+  },
+  "/images/kitchen.webp": {
+    "screen": "/images/w/kitchen-screen.webp"
+  },
+  "/images/bedroom.webp": {
+    "screen": "/images/w/bedroom-screen.webp"
+  },
+  "/images/s3-rooftop.webp": {
+    "screen": "/images/w/s3-rooftop-screen.webp"
+  },
+  "/images/s3-final.webp": {
+    "screen": "/images/w/s3-final-screen.webp"
+  },
+  "/images/s5-harbour.webp": {
+    "screen": "/images/w/s5-harbour-screen.webp"
+  },
+  "/images/s2_rooftop.webp": {
+    "screen": "/images/w/s2_rooftop-screen.webp"
+  },
+  "/images/hero-desktop.webp": {
+    "card": "/images/w/hero-desktop-card.webp"
+  },
+  "/images/s2_luxury_villa.webp": {
+    "card": "/images/w/s2_luxury_villa-card.webp"
+  }
+}

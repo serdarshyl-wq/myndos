@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { layoutSizes } from "@/lib/constants";
 import sitePlan from "@/lib/sitePlan.json";
 
 // The site plan's drawing space: the render's own pixels, so the plot
@@ -12,6 +13,8 @@ export const PLAN_IMAGE = {
   src: "/images/villas.webp",
   alt: "Bird's-eye view of the Myndos Villas site: twenty-four villas on three curved terraces above the bay, with the sea in front.",
 };
+// Across the page; on a phone enlarged to the crop (PLAN_CROP).
+export const PLAN_SIZES = layoutSizes("100vw", "145vw");
 
 // The plots in drawing space: outline points, where the number sits, and the
 // top centre the label hangs from.
