@@ -54,3 +54,75 @@
 .filter-select {
   @apply max-md:min-w-0 max-md:flex-1;
 }
+
+/* The site plan (components/sections/SitePlan.tsx): the whole picture at 16:9.
+   Mobile: cropped to its plots with a margin (lib/sitePlanView.ts:
+   PLAN_CROP): the canvas holding the picture and the plots is enlarged and
+   shifted so the crop fills the plan. Their numbers 2.2 times larger, about
+   12 px at 375. */
+.site-plan {
+  @apply aspect-video max-md:aspect-[calc(16*var(--plan-w))/calc(9*var(--plan-h))];
+}
+
+.site-plan-canvas {
+  @apply max-md:inset-auto max-md:top-[calc(var(--plan-y0)/var(--plan-h)*-100%)] max-md:left-[calc(var(--plan-x0)/var(--plan-w)*-100%)] max-md:h-[calc(100%/var(--plan-h))] max-md:w-[calc(100%/var(--plan-w))];
+}
+
+.site-plan [data-plot-number] {
+  @apply max-md:origin-center max-md:[transform:scale(2.2)] max-md:[transform-box:fill-box];
+}
+
+/* The list of all villas (components/sections/VillaList.tsx).
+   Desktop: the title with the shared facts beside it; a table of five
+   columns: villa, status, plot, row, elevation.
+   Mobile: the title (32 px at 375) over the shared facts, label beside value;
+   the table keeps three columns across the screen (villa 28 px, status
+   11 px, plot 14 px at the right); row and elevation go (the plan shows the
+   rows). */
+.villa-list {
+  @apply px-8 pt-24 pb-32 max-md:px-gutter max-md:pt-16 max-md:pb-24;
+}
+
+.villa-list-head {
+  @apply mb-10 flex-row items-end justify-between gap-12 max-md:mb-8 max-md:flex-col max-md:items-start max-md:gap-5;
+}
+
+.villa-list-title {
+  @apply text-[3vw] max-md:text-[clamp(1.75rem,8.5vw,3.5rem)];
+}
+
+.villa-facts {
+  @apply flex gap-10 text-sm max-md:grid max-md:grid-cols-[auto_1fr] max-md:gap-x-4 max-md:gap-y-2 max-md:text-[clamp(0.8125rem,3.73vw,0.9375rem)];
+}
+
+.villa-fact {
+  @apply flex gap-3 max-md:contents;
+}
+
+.villa-fact-label {
+  @apply max-md:text-[clamp(0.6875rem,2.93vw,0.8125rem)] max-md:leading-[1.6];
+}
+
+.villa-cols {
+  @apply grid-cols-[6rem_1.2fr_1fr_1fr_1.2fr] gap-6 px-4 max-md:grid-cols-[3.5rem_1fr_auto] max-md:gap-4 max-md:px-0;
+}
+
+.villa-col-extra {
+  @apply max-md:hidden;
+}
+
+.villa-col-plot {
+  @apply max-md:text-right;
+}
+
+.villa-row {
+  @apply py-4 text-base max-md:py-3 max-md:text-[clamp(0.875rem,3.73vw,1rem)];
+}
+
+.villa-no {
+  @apply text-3xl max-md:text-[clamp(1.5rem,7.47vw,1.875rem)];
+}
+
+.villa-status {
+  @apply gap-3 text-sm max-md:gap-2 max-md:text-[clamp(0.6875rem,2.93vw,0.8125rem)];
+}

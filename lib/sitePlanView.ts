@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import sitePlan from "@/lib/sitePlan.json";
 
 // The site plan's drawing space: the render's own pixels, so the plot
@@ -31,3 +32,15 @@ export const PLAN = {
 const xs = sitePlan.plots.flatMap(({ corners }) => corners.map(([x]) => x));
 const ys = sitePlan.plots.flatMap(({ corners }) => corners.map(([, y]) => y));
 export const PLOTS_EXTENT = { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+
+// On a phone the plan is cropped to its plots, with this margin round them
+// (shares of the picture), so they are large enough to read and to tap. As CSS
+// variables for styles/sections/villas.css: the crop's left and top edges,
+// its width and height.
+const CROP_MARGIN = { x: 0.016, y: 0.05 };
+export const PLAN_CROP = {
+  "--plan-x0": PLOTS_EXTENT.x0 - CROP_MARGIN.x,
+  "--plan-y0": PLOTS_EXTENT.y0 - CROP_MARGIN.y,
+  "--plan-w": PLOTS_EXTENT.x1 - PLOTS_EXTENT.x0 + 2 * CROP_MARGIN.x,
+  "--plan-h": PLOTS_EXTENT.y1 - PLOTS_EXTENT.y0 + 2 * CROP_MARGIN.y,
+} as CSSProperties;
