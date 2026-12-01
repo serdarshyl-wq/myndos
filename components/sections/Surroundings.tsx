@@ -48,7 +48,9 @@ export default function Surroundings() {
                 src={slide.image}
                 alt={slide.alt}
                 fill
-                sizes={layoutSizes("50vw", "100vw")}
+                // Covered: desktop, a half as tall as the screen; mobile, the
+                // screen's width by about 60 % of its height.
+                sizes={layoutSizes("max(50vw, calc((100vh - 4rem) * 1.8))", "max(100vw, 108vh)")}
                 className="object-cover"
               />
             </div>

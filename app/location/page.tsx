@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
+import { pageTitle } from "@/lib/constants";
 import FeatureBlocks from "@/components/sections/FeatureBlocks";
 import LocationRoutes from "@/components/sections/LocationRoutes";
 import PageClosing from "@/components/sections/PageClosing";
 import PageIntro from "@/components/sections/PageIntro";
 import { LOCATION_IMAGE, LOCATION_TEXT, MYNDOS, VILLAGE } from "@/lib/location";
 
-const title = "Location · Myndos Villas";
+const name = "Location";
+const title = pageTitle(name);
 const description =
   "Above Gümüşlük, on the ancient city of Myndos at the western tip of the Bodrum Peninsula. About an hour from Milas–Bodrum Airport.";
 
 // The shared image is the opening photograph, at its full size.
 export const metadata: Metadata = {
-  title,
+  title: name,
   description,
   openGraph: {
     title,

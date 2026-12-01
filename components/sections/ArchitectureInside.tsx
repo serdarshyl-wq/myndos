@@ -33,7 +33,8 @@ export default function ArchitectureInside() {
                   src={image.src}
                   alt={image.alt}
                   fill
-                  sizes={wide ? "(min-width: 1024px) 48vw, calc(100vw - 4rem)" : "(min-width: 1024px) 31vw, calc(100vw - 4rem)"}
+                  // Covered: a 4:3 box asks 1.35 times its width of the 16:9 photograph.
+                  sizes={wide ? "(min-width: 1024px) 48vw, calc(100vw - 4rem)" : "(min-width: 1024px) 42vw, calc((100vw - 4rem) * 1.35)"}
                   className="object-cover"
                 />
               </div>

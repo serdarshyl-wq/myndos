@@ -129,6 +129,21 @@ export const VILLAS_HREF = "/villas";
 export const CONTACT_HREF = "/contact";
 
 // The site's pages and social accounts, as the footer and the menu list them.
+// The browser tab's title: the site's name, a long dash, the page's (the
+// home page: what the site is).
+export const SITE_NAME = "Myndos";
+export const pageTitle = (page: string) => `${SITE_NAME} — ${page}`;
+export const HOME_TITLE = pageTitle("Concept Project");
+// The picture shown when a page is shared: the villa at dusk (Section 4's
+// second slide), cut to 1200 x 630. Architecture and Location share their own
+// opening photographs.
+export const SHARE_IMAGE = {
+  url: "/og.jpg",
+  width: 1200,
+  height: 630,
+  alt: "A Myndos villa at dusk, its windows and pool lit against the darkening hillside.",
+};
+
 export const SITE_PAGES = [
   { label: "Villas", href: VILLAS_HREF },
   { label: "Architecture", href: "/architecture" },

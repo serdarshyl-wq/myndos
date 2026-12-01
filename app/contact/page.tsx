@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGE, pageTitle } from "@/lib/constants";
 import ContactClosing from "@/components/sections/ContactClosing";
 import ContactVisit from "@/components/sections/ContactVisit";
 import PageIntro from "@/components/sections/PageIntro";
 import { CONTACT_TEXT } from "@/lib/contact";
 
-const title = "Book a viewing · Myndos Villas";
+const name = "Contact";
+const title = pageTitle(name);
 const description = "Arrange a private viewing of Myndos Villas, on site above Gümüşlük or by video call.";
 
 export const metadata: Metadata = {
-  title,
+  title: name,
   description,
-  openGraph: { title, description, type: "website" },
+  openGraph: { title, description, type: "website", images: [SHARE_IMAGE] },
 };
 
 // Contact, where every "Book a viewing" leads: the opening (no photograph),

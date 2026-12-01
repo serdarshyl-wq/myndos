@@ -15,7 +15,9 @@ const common = {
   fetchPriority: "high",
 } as const;
 
-const wide = getImageProps({ ...common, src: "/images/hero.webp", sizes: "100vw" }).props;
+// The box is 110% of the screen tall: covered, the 2752 x 1536 photo shows
+// at least 197vh wide.
+const wide = getImageProps({ ...common, src: "/images/hero.webp", sizes: "max(100vw, 197vh)" }).props;
 // Portrait screens cover by height: the box is 110% of the screen tall and the
 // photo 1536 x 2752, so it shows 61vh wide.
 const tall = getImageProps({

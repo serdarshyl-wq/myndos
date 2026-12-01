@@ -21,9 +21,12 @@ export const ABOUT_SLIDES: Photo[] = [
 // flip: true (the right-hand column) use the same angle the other way.
 export const CARD_ROTATE = -4.2; // deg; negative = counter-clockwise
 
-// A card's width in vw (its --w in about.css) in the mobile layout and the
-// desktop one.
-const cardSizes = (mobile: number, desktop: number) => layoutSizes(`${desktop}vw`, `${mobile}vw`);
+// A card's image width in vw in the mobile layout and the desktop one: its box
+// is [--w, --h] in about.css (units of at most 1vw), and the photograph
+// (2752 x 1536) covers it, so it is as wide as the box or as its height asks.
+const PHOTO = 2752 / 1536;
+const cover = ([w, h]: [number, number]) => `${Math.ceil(Math.max(w, h * PHOTO))}vw`;
+const cardSizes = (mobile: [number, number], desktop: [number, number]) => layoutSizes(cover(desktop), cover(mobile));
 
 export const ABOUT_CARDS: Card[] = [
   {
@@ -31,14 +34,14 @@ export const ABOUT_CARDS: Card[] = [
     alt: "Rows of stone villas stepping down the hillside to the bay",
     place: "villas",
     side: "left",
-    sizes: cardSizes(38, 24.5),
+    sizes: cardSizes([38, 35], [24.5, 22.4]),
   },
   {
     src: "/images/s2_architectural_detail.webp",
     alt: "Stone wall, timber pergola and olive branches at the villa entrance",
     place: "detail",
     side: "right",
-    sizes: cardSizes(24, 13.4),
+    sizes: cardSizes([24, 16], [13.4, 8.9]),
   },
   {
     src: "/images/living_room.webp",
@@ -46,21 +49,21 @@ export const ABOUT_CARDS: Card[] = [
     place: "living",
     side: "right",
     flip: true,
-    sizes: cardSizes(42, 27.1),
+    sizes: cardSizes([42, 24], [27.1, 15.6]),
   },
   {
     src: "/images/kitchen.webp",
     alt: "Kitchen with timber beams, an oak table and an olive-grove window",
     place: "kitchen",
     side: "left",
-    sizes: cardSizes(34, 20.1),
+    sizes: cardSizes([34, 19], [20.1, 11.2]),
   },
   {
     src: "/images/bedroom.webp",
     alt: "Bedroom with floor-to-ceiling glass looking over the sea",
     place: "bedroom",
     side: "left",
-    sizes: cardSizes(36, 21.9),
+    sizes: cardSizes([36, 20.5], [21.9, 12.5]),
   },
   {
     src: "/images/bathroom.webp",
@@ -68,7 +71,7 @@ export const ABOUT_CARDS: Card[] = [
     place: "bathroom",
     side: "right",
     flip: true,
-    sizes: cardSizes(38, 25),
+    sizes: cardSizes([38, 30], [25, 19.8]),
   },
 ];
 

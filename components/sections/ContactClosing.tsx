@@ -7,7 +7,7 @@ import { CONTACT_CLOSING, CONTACT_TEXT } from "@/lib/contact";
 export default function ContactClosing() {
   return (
     <section aria-labelledby="contact-closing" className="relative mt-40 h-[80svh] min-h-[28rem] overflow-hidden">
-      <Image src={CONTACT_CLOSING.src} alt={CONTACT_CLOSING.alt} fill sizes="100vw" className="object-cover" />
+      <Image src={CONTACT_CLOSING.src} alt={CONTACT_CLOSING.alt} fill sizes="max(100vw, 143vh, 50rem)" className="object-cover" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-obsidian/60 to-transparent" />
       <h2
         id="contact-closing"

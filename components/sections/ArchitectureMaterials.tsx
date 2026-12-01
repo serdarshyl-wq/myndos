@@ -29,7 +29,8 @@ export default function ArchitectureMaterials() {
                   src={image.src}
                   alt={image.alt}
                   fill
-                  sizes={last ? "(min-width: 1024px) 18vw, calc(100vw - 4rem)" : "(min-width: 1024px) 18vw, 50vw"}
+                  // Covered: a 3:4 box asks 2.4 times its width of the 16:9 photograph.
+                  sizes={last ? "(min-width: 1024px) 43vw, calc(100vw - 4rem)" : "(min-width: 1024px) 43vw, 120vw"}
                   className="object-cover"
                 />
               </div>

@@ -54,7 +54,7 @@ export default function WhySlider() {
             src={slide.image}
             alt={slide.alt}
             fill
-            sizes={i === 0 ? "100vw" : layoutSizes(`${big.width * 100}vw`, "100vw")}
+            sizes={i === 0 ? "max(100vw, 179vh)" : layoutSizes(`${big.width * 100}vw`, "100vw")}
             className="object-cover"
           />
         </div>
