@@ -35,8 +35,8 @@
 
 /* A slide's details (components/ui/WhyDetails.tsx): in the slider beside the
    big card, on an upright phone under it and across the screen
-   (lib/whySlider.ts). Desktop: in vw (label and tags in rem), 1.5rem between
-   rows. Upright phone: label 11 px, title 26 px, text 13.5 px, tags 10 px at
+   (lib/whySlider.ts). Desktop: in vw (label and tags in rem), the text never
+   under 13 px (a large tablet on its side), 1.5rem between rows. Upright phone: label 11 px, title 26 px, text 13.5 px, tags 10 px at
    375, 0.75rem between rows. A phone on its side: in its narrow column, sized
    by the height. */
 .why-detail-row {
@@ -52,7 +52,7 @@
 }
 
 .why-detail-text {
-  @apply text-[0.72vw] stack:text-[clamp(0.8125rem,3.6vw,1rem)] land:text-[clamp(0.625rem,2.7svh,0.75rem)];
+  @apply text-[max(0.8125rem,0.72vw)] stack:text-[clamp(0.8125rem,3.6vw,1rem)] land:text-[clamp(0.625rem,2.7svh,0.75rem)];
 }
 
 .why-detail-tags {

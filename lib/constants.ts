@@ -132,6 +132,8 @@ export const CONTACT_HREF = "/contact";
 // The browser tab's title: the site's name, a long dash, the page's (the
 // home page: what the site is).
 export const SITE_NAME = "Myndos";
+// The live site: shared pages' images and links are given in full on it.
+export const SITE_URL = "https://myndos.temnyy.dev";
 export const pageTitle = (page: string) => `${SITE_NAME} — ${page}`;
 export const HOME_TITLE = pageTitle("Concept Project");
 // The picture shown when a page is shared: the villa at dusk (Section 4's

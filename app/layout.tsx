@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
-import ViewportBadge from "@/components/ui/ViewportBadge";
 import Header from "@/components/Header";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import PageTransition from "@/components/PageTransition";
 import { satoshi, zodiak } from "@/lib/fonts";
-import { HOME_TITLE, SHARE_IMAGE, pageTitle } from "@/lib/constants";
+import { HOME_TITLE, SHARE_IMAGE, SITE_URL, pageTitle } from "@/lib/constants";
 import { FOOTER } from "@/lib/footer";
 import { INTRO_SKIP_SCRIPT } from "@/lib/intro";
 import { TOUR_MODE_SCRIPT } from "@/lib/tourMode";
 import "./globals.css";
 
 // Every page's title reads "Myndos — <page>" (lib/constants.ts); the home
-// page's says what the site is.
+// page's says what the site is. Shared images are addressed on the live site.
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: HOME_TITLE, template: pageTitle("%s") },
   description: FOOTER.text,
   openGraph: { title: HOME_TITLE, description: FOOTER.text, type: "website", images: [SHARE_IMAGE] },
@@ -44,8 +44,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </PageTransition>
         </SmoothScrollProvider>
-        {/* TEMPORARY: screen size and kind, for testing on devices. */}
-        <ViewportBadge />
       </body>
     </html>
   );
