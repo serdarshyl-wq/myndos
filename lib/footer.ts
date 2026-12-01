@@ -16,4 +16,5 @@ export const FOOTER = {
   concept: "Concept project. Myndos Villas is fictional.",
   note: "Available for freelance projects",
   rowsAt: 0.4, // the title rises once the footer's top is this far down the screen
+  focusScroll: 0.8, // s, the page coming down to a footer link reached with the keyboard
 };

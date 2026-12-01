@@ -13,8 +13,15 @@ export default function Footer() {
   const { title, text, pages, social, credit, concept, note } = FOOTER;
 
   return (
-    <FooterStage className="relative h-svh overflow-hidden bg-bone text-obsidian">
-      <div data-footer="inner" className="footer-inner absolute inset-0 flex flex-col justify-end">
+    <FooterStage className="relative h-svh overflow-hidden bg-bone text-obsidian motion-safe:[clip-path:inset(0)]">
+      {/* Fixed to the bottom of the screen, showing only through the footer,
+          which clips it (clip-path clips fixed content; overflow does not):
+          it holds still as the section before slides up off it. Reduced
+          motion: in the footer, as it scrolls. */}
+      <div
+        data-footer="inner"
+        className="footer-inner flex flex-col justify-end motion-safe:fixed motion-safe:inset-x-0 motion-safe:bottom-0 motion-safe:h-svh motion-reduce:absolute motion-reduce:inset-0"
+      >
         <div className="footer-main grid items-end">
           <div>
             <h2 className="footer-title font-zodiak leading-none font-normal whitespace-nowrap">
