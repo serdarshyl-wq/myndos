@@ -7,13 +7,15 @@ const LINK = "footer-link font-satoshi leading-[1.2] font-medium whitespace-nowr
 const SMALL = "footer-small font-satoshi leading-none font-medium tracking-[0.2em] uppercase";
 
 // The site footer (lib/footer.ts): full screen, bone, uncovered from behind
-// the section before it (FooterStage). Layout and sizes:
-// styles/sections/footer.css.
+// the section before it (FooterStage). As tall as the screen with the browser
+// bar slid away (lvh), so at the end of the page nothing of the section before
+// shows above it; its content keeps to the screen the bar leaves (svh), at the
+// bottom. Layout and sizes: styles/sections/footer.css.
 export default function Footer() {
   const { title, text, pages, social, credit, concept, note } = FOOTER;
 
   return (
-    <FooterStage className="relative h-svh overflow-hidden bg-bone text-obsidian motion-safe:[clip-path:inset(0)]">
+    <FooterStage className="relative h-lvh overflow-hidden bg-bone text-obsidian motion-safe:[clip-path:inset(0)]">
       {/* Fixed to the bottom of the screen, showing only through the footer,
           which clips it (clip-path clips fixed content; overflow does not):
           it holds still as the section before slides up off it. Reduced
