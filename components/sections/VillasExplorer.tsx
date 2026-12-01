@@ -39,7 +39,7 @@ export default function VillasExplorer({ head, plan: floorPlans }: { head: React
   return (
     <>
       {head}
-      <div className="scroll-mt-24 px-8 pb-6">
+      <div className="villas-filters scroll-mt-24">
         <FilterBar filters={filters} onChange={setFilters} />
       </div>
       <SitePlan

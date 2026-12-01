@@ -1,0 +1,56 @@
+/* Villas page: its head (components/sections/VillasHead.tsx) and the filters
+   (components/ui/FilterBar.tsx).
+   Desktop: the title at the left, the three counts at the right; the filters
+   in one row under them, the order at the far right.
+   Mobile: the title (40 px at 375) over the three counts, spread across the
+   row (each a count of 30 px over its sign and label of 10 px); the filters
+   wrap: the status chips, the row chips, then the order across the screen
+   (on a phone on its side the two sets of chips share a row). Chips keep
+   their 44 px height; their labels 13 px. */
+.villas-head {
+  @apply grid-cols-[1fr_auto] gap-12 px-8 pt-28 pb-6 max-md:grid-cols-1 max-md:gap-6 max-md:px-gutter max-md:pt-24;
+}
+
+.villas-title {
+  @apply text-[3.5vw] max-md:text-[clamp(2.25rem,10.67vw,3.5rem)];
+}
+
+.villas-counts {
+  @apply gap-12 max-md:justify-between max-md:gap-2;
+}
+
+.villas-count {
+  @apply text-[2.4vw] max-md:text-[clamp(1.75rem,8vw,2.5rem)];
+}
+
+.villas-status {
+  @apply gap-3 text-sm max-md:gap-2 max-md:text-[clamp(0.625rem,2.67vw,0.75rem)];
+}
+
+.villas-filters {
+  @apply px-8 pb-6 max-md:px-gutter;
+}
+
+.filter-bar {
+  @apply gap-6 max-md:flex-wrap max-md:gap-3;
+}
+
+.filter-divider {
+  @apply max-md:hidden;
+}
+
+.filter-chip {
+  @apply max-md:text-[0.8125rem];
+}
+
+.filter-chip-face {
+  @apply px-5 max-md:px-4;
+}
+
+.filter-sort {
+  @apply ml-auto max-md:ml-0 max-md:w-full;
+}
+
+.filter-select {
+  @apply max-md:min-w-0 max-md:flex-1;
+}

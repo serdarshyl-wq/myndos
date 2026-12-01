@@ -25,9 +25,9 @@ function Chips<T>({
             type="button"
             aria-pressed={on}
             onClick={() => onChange(chip.value)}
-            className={`${PILL} ${on ? "border-obsidian" : "border-obsidian/20"}`}
+            className={`${PILL} filter-chip ${on ? "border-obsidian" : "border-obsidian/20"}`}
           >
-            <PillFace label={chip.label} tone={on ? "dark" : "light"} className="flex h-11 items-center px-5" />
+            <PillFace label={chip.label} tone={on ? "dark" : "light"} className="filter-chip-face flex h-11 items-center" />
           </button>
         );
       })}
@@ -36,6 +36,7 @@ function Chips<T>({
 }
 
 // The list's filters in one row: status chips, row chips, and the order.
+// Mobile: they wrap, the order across the screen (styles/sections/villas.css).
 export default function FilterBar({
   filters,
   onChange,
@@ -44,16 +45,16 @@ export default function FilterBar({
   onChange: (next: Partial<VillaFilters>) => void;
 }) {
   return (
-    <div role="toolbar" aria-label="Filters" className="flex items-center gap-6">
+    <div role="toolbar" aria-label="Filters" className="filter-bar flex items-center">
       <Chips label="Status" chips={STATUS_CHIPS} value={filters.status} onChange={(status) => onChange({ status })} />
-      <span aria-hidden className="h-6 w-px bg-obsidian/20" />
+      <span aria-hidden className="filter-divider h-6 w-px bg-obsidian/20" />
       <Chips label="Row" chips={ROW_CHIPS} value={filters.row} onChange={(row) => onChange({ row })} />
-      <label className="ml-auto flex items-center gap-3 font-satoshi text-sm font-medium text-obsidian">
+      <label className="filter-sort flex items-center gap-3 font-satoshi text-sm font-medium text-obsidian">
         Sort
         <select
           value={filters.sort}
           onChange={(event) => onChange({ sort: event.target.value as VillaFilters["sort"] })}
-          className={SELECT}
+          className={`${SELECT} filter-select`}
         >
           {SORTS.map(({ label, value }) => (
             <option key={value} value={value}>
