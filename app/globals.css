@@ -10,18 +10,30 @@
 @import "../styles/sections/footer.css";
 @import "../styles/sections/villas.css";
 
-/* land: a phone on its side, a landscape screen no taller than 500 px (every
-   phone, no tablet). Used in styles/, and in components/ui/HeroPicture.tsx. */
-@custom-variant land (@media (orientation: landscape) and (max-height: 31.25rem));
-
-/* stack: an upright phone, below md but not on its side, where a layout
-   stacks while a phone on its side keeps the desktop one. The same split as
-   STACKED (lib/constants.ts). */
-@custom-variant stack {
-  @media (width < 48rem) and (orientation: portrait), (width < 48rem) and (height > 31.25rem) {
+/* mobile: the mobile layout, on any screen narrower than 1200 px: phones,
+   tablets held upright, and smaller tablets on their side; from 1200 px (a
+   large tablet on its side, a PC) the desktop one. The same as MOBILE
+   (lib/constants.ts). Used in styles/ in place of Tailwind's max-md, and by
+   the villa panel's sheet (styles/sections/villas.css). */
+@custom-variant mobile {
+  @media (width < 75rem) {
     @slot;
   }
 }
+
+/* stack: the mobile layout but not a phone on its side, where a layout
+   stacks while a phone on its side keeps the desktop one. The same split as
+   STACKED (lib/constants.ts). */
+@custom-variant stack {
+  @media (width < 75rem) and (orientation: portrait), (width < 75rem) and (height > 31.25rem) {
+    @slot;
+  }
+}
+
+/* land: a phone on its side, a landscape screen no taller than 500 px (every
+   phone, no tablet). Used in styles/, and in components/ui/HeroPicture.tsx.
+   Declared after mobile: where both hold, its rules come later and win. */
+@custom-variant land (@media (orientation: landscape) and (max-height: 31.25rem));
 
 :root {
   --foreground: #171717;

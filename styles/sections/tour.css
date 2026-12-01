@@ -18,7 +18,7 @@
    Desktop: 35 % of the screen. Mobile: a landscape window, 60 % of the width
    by 18 % of the height; a phone on its side keeps the desktop one. */
 .tour-frame {
-  @apply [--tour-sx:0.35] [--tour-sy:0.35] max-md:[--tour-sx:0.6] max-md:[--tour-sy:0.18] land:[--tour-sx:0.35] land:[--tour-sy:0.35];
+  @apply [--tour-sx:0.35] [--tour-sy:0.35] mobile:[--tour-sx:0.6] mobile:[--tour-sy:0.18] land:[--tour-sx:0.35] land:[--tour-sy:0.35];
   --tour-open: 0;
   --tour-radius: 16px;
   --tour-wx: calc(var(--tour-sx) + (1 - var(--tour-sx)) * var(--tour-open));
@@ -45,7 +45,7 @@
 
 /* The marquee behind the window: 10rem; mobile 12vw (45 px at 375). */
 .tour-marquee {
-  @apply top-[50svh] text-[10rem] max-md:text-[clamp(2.25rem,12vw,10rem)];
+  @apply top-[50svh] text-[10rem] mobile:text-[clamp(2.25rem,12vw,10rem)];
 }
 
 /* The stop texts, bottom left; the skip button, bottom right. Mobile: the
@@ -53,21 +53,21 @@
    margins), the text 14 px and narrow enough to clear the skip button; a title
    of two sentences takes one line for each, each rising from its own row. */
 .tour-stop {
-  @apply bottom-[calc(2rem_+_var(--tour-bar))] left-8 max-md:bottom-[calc(var(--spacing-gutter)_+_var(--tour-bar))] max-md:left-gutter;
+  @apply bottom-[calc(2rem_+_var(--tour-bar))] left-8 mobile:bottom-[calc(var(--spacing-gutter)_+_var(--tour-bar))] mobile:left-gutter;
 }
 
 .tour-stop-title {
-  @apply text-[3.6vw] [clip-path:inset(-20%_-5%_-8%_-5%)] max-md:text-[clamp(1.75rem,8.5vw,3.5rem)] max-md:[clip-path:none];
+  @apply text-[3.6vw] [clip-path:inset(-20%_-5%_-8%_-5%)] mobile:text-[clamp(1.75rem,8.5vw,3.5rem)] mobile:[clip-path:none];
 }
 
 .tour-stop-line {
-  @apply max-md:block max-md:[clip-path:inset(-20%_-5%_-8%_-5%)];
+  @apply mobile:block mobile:[clip-path:inset(-20%_-5%_-8%_-5%)];
 }
 
 .tour-stop-text {
-  @apply w-[23vw] text-[1.04vw] max-md:w-[58vw] max-md:text-[clamp(0.875rem,3.73vw,1.0625rem)];
+  @apply w-[23vw] text-[1.04vw] mobile:w-[58vw] mobile:text-[clamp(0.875rem,3.73vw,1.0625rem)];
 }
 
 .tour-skip {
-  @apply right-8 bottom-[calc(2rem_+_var(--tour-bar))] max-md:right-gutter max-md:bottom-[calc(var(--spacing-gutter)_+_var(--tour-bar))];
+  @apply right-8 bottom-[calc(2rem_+_var(--tour-bar))] mobile:right-gutter mobile:bottom-[calc(var(--spacing-gutter)_+_var(--tour-bar))];
 }

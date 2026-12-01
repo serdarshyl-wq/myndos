@@ -71,7 +71,7 @@ export default function VillasExplorer({ head, plan: floorPlans }: { head: React
           data-panel-scrim
           aria-hidden
           onClick={close}
-          className="invisible fixed inset-0 z-46 touch-none bg-obsidian/40 lg:hidden"
+          className="panel-scrim invisible fixed inset-0 z-46 touch-none bg-obsidian/40"
         />
       )}
       <VillaPanel

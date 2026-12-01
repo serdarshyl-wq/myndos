@@ -1,7 +1,9 @@
 import { useSyncExternalStore } from "react";
+import { MOBILE } from "@/lib/constants";
 
-// Below Tailwind's lg: the villa panel is a full-screen sheet there.
-export const NARROW = "(max-width: 1023px)";
+// The mobile layout (narrower than 1200 px): the villa panel is a sheet from
+// below there (styles/sections/villas.css), beside the plan from 1200 px up.
+export const NARROW = MOBILE;
 
 const subscribe = (change: () => void) => {
   const list = matchMedia(NARROW);
@@ -9,5 +11,5 @@ const subscribe = (change: () => void) => {
   return () => list.removeEventListener("change", change);
 };
 
-// A screen narrower than lg; false on the server.
+// The mobile layout; false on the server.
 export const useNarrow = () => useSyncExternalStore(subscribe, () => matchMedia(NARROW).matches, () => false);

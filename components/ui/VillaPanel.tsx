@@ -95,7 +95,7 @@ export default function VillaPanel({
             ×
           </button>
         </div>
-        <MiniPlan id={villa.id} className="mx-auto mt-6 w-56 lg:hidden" />
+        <MiniPlan id={villa.id} className="villa-panel-plan mx-auto mt-6 w-56" />
         <div className="mt-6">
           <VillaGallery id={villa.id} row={villa.row} />
         </div>

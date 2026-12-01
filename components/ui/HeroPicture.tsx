@@ -1,14 +1,12 @@
 import type { Ref } from "react";
 import { preload } from "react-dom";
 import { getImageProps } from "next/image";
-
-// Art direction: the landscape photograph from Tailwind's md up and on a phone
-// on its side (the land variant, app/globals.css), the portrait one on the
-// upright phone.
-const MD = "(min-width: 48rem)";
-const LAND = "(orientation: landscape) and (max-height: 31.25rem)";
-const WIDE = `${MD}, ${LAND}`;
-const TALL = `not (${MD} or (${LAND}))`;
+// Art direction by the screen's shape: the portrait photograph on an upright
+// screen in the mobile layout (a phone or tablet held upright), the landscape
+// one on any screen on its side and in the desktop layout (lib/constants.ts:
+// MOBILE, from 1200 px).
+const TALL = "(orientation: portrait) and (width < 75rem)";
+const WIDE = "(orientation: landscape), (width >= 75rem)";
 
 const common = {
   alt: "Stone villa with an infinity pool on an olive-covered hillside above the sea at sunset",

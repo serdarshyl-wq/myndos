@@ -15,9 +15,9 @@ export function placeOf(card: number, step: number): Place {
   return d === 1 ? "next" : "below";
 }
 
-// The stacked layout of an upright phone, in px: the gutter, the big card's
-// height and the top of the small cards' row.
-export type Stacked = { edge: number; big: number; row: number };
+// The stacked layout of the mobile layout, in px: the gutter, the big card's
+// height, the top of the small cards' row and their width.
+export type Stacked = { edge: number; big: number; row: number; small: number };
 
 // The stage the cards are placed on: its width and height, and on an upright
 // phone its stacked layout.
@@ -28,10 +28,11 @@ const smallHeight = (width: number) => width / WHY_SLIDER.small.aspect;
 
 // Measures the stage and places the details (every slide's in the same place).
 // Desktop, and a phone on its side: their column beside the big card.
-// Upright phone, on the free screen (`free`: 100svh tall, a gutter in from
-// each side): the small cards' row at its bottom, the details above it, as
-// tall as the tallest of them (laid across first, to be measured), and the
-// big card above those, taking the height that is left.
+// Mobile layout, on the free screen (`free`: 100svh tall, a gutter in from
+// each side): the small cards' row at its bottom (their width a share of the
+// screen's, held to a share of its height on a screen on its side), the
+// details above it, as tall as the tallest of them (laid across first, to be
+// measured), and the big card above those, taking the height that is left.
 export function layOut(root: HTMLElement, free: HTMLElement, details: HTMLElement[]): Stage {
   const { clientWidth: w, clientHeight: h } = root;
   if (!matchMedia(STACKED).matches) {
@@ -41,10 +42,11 @@ export function layOut(root: HTMLElement, free: HTMLElement, details: HTMLElemen
   gsap.set(details, { left: free.offsetLeft, width: free.offsetWidth, top: 0, bottom: "auto" });
   const edge = free.offsetLeft;
   const gap = WHY_STACKED.gap * rem();
-  const row = free.offsetHeight - edge - smallHeight(WHY_STACKED.small * w);
+  const small = Math.min(WHY_STACKED.small * w, WHY_STACKED.smallMax * free.offsetHeight * WHY_SLIDER.small.aspect);
+  const row = free.offsetHeight - edge - smallHeight(small);
   const top = row - gap - Math.max(...details.map((d) => d.offsetHeight));
   gsap.set(details, { top });
-  return { w, h, stacked: { edge, big: top - gap - edge, row } };
+  return { w, h, stacked: { edge, big: top - gap - edge, row, small } };
 }
 
 // A place as a box on the stage, in px.
@@ -77,9 +79,8 @@ export function boxOf(place: Place, { w, h, stacked }: Stage) {
 // Upright phone: the big card across the top; the small ones in the bottom
 // row, the slide before at the left, the one after at the right; those still
 // to come wait off the right edge, those gone off the left one.
-function stackedBox(place: Exclude<Place, "full">, w: number, { edge, big, row }: Stacked) {
-  const { small, radius } = WHY_STACKED;
-  const width = small * w;
+function stackedBox(place: Exclude<Place, "full">, w: number, { edge, big, row, small: width }: Stacked) {
+  const { radius } = WHY_STACKED;
   const card = (left: number) => ({ left, top: row, width, height: smallHeight(width), borderRadius: radius.small });
 
   switch (place) {

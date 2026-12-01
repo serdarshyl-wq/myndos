@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
+import ViewportBadge from "@/components/ui/ViewportBadge";
 import Header from "@/components/Header";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import PageTransition from "@/components/PageTransition";
@@ -38,6 +39,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </PageTransition>
         </SmoothScrollProvider>
+        {/* TEMPORARY: screen size and kind, for testing on devices. */}
+        <ViewportBadge />
       </body>
     </html>
   );

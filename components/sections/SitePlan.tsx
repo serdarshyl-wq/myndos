@@ -2,6 +2,7 @@ import type { Ref } from "react";
 import Image from "next/image";
 import PlotLabel from "@/components/ui/PlotLabel";
 import PlotLayer from "@/components/ui/PlotLayer";
+import { layoutSizes } from "@/lib/constants";
 import { PLAN_CROP, PLAN_IMAGE } from "@/lib/sitePlanView";
 
 type Props = {
@@ -39,7 +40,7 @@ export default function SitePlan({ ref, hover, picked, open, kept, onHover, onOp
           alt={PLAN_IMAGE.alt}
           fill
           priority
-          sizes="(width < 48rem) 145vw, 100vw"
+          sizes={layoutSizes("100vw", "145vw")}
           className="object-cover"
         />
         <PlotLayer hover={hover} picked={picked} open={open} kept={kept} onHover={onHover} onPick={onOpen} />

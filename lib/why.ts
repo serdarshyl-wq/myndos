@@ -51,14 +51,15 @@ export const WHY_CAPTION = { lead: 0.3 };
 // sizes: styles/sections/why.css.
 export const WHY_DETAIL = { width: "20vw" };
 
-// The slider on an upright phone (globals.css: the `stack` variant), on the
+// The slider in the mobile layout (globals.css: the `stack` variant), on the
 // screen the browser bar leaves free: the big card across the top, a gutter
 // from the edges; the details under it; under them, at the bottom, the small
 // cards of the slide before (left) and after (right). Cards come in from the
 // right and leave to the left. The big card takes the height the others
-// leave (lib/whySlider.ts: stackedFrame).
+// leave (lib/whySlider.ts: layOut).
 export const WHY_STACKED = {
   small: 0.28, // width, a share of the stage's; height from WHY_SLIDER.small.aspect
+  smallMax: 0.2, // their height at most, a share of the free screen's (a tablet on its side)
   gap: 1.25, // rem, above and below the details
   radius: { big: 20, small: 12 }, // px
 };

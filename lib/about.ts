@@ -1,6 +1,8 @@
 // About, part 1: a centre slider ringed by tilted photo cards. Their places
 // and sizes are in styles/sections/about.css.
 
+import { layoutSizes } from "@/lib/constants";
+
 export type Photo = { src: string; alt: string };
 // place: its box in about.css (.about-card-<place>). side: the half it belongs
 // to, and leaves to in part 2. flip: tilted the other way. sizes: its image
@@ -19,9 +21,9 @@ export const ABOUT_SLIDES: Photo[] = [
 // flip: true (the right-hand column) use the same angle the other way.
 export const CARD_ROTATE = -4.2; // deg; negative = counter-clockwise
 
-// A card's width in vw (its --w in about.css) below md and from md up.
-const cardSizes = (mobile: number, desktop: number) =>
-  `(min-width: 48rem) ${desktop}vw, ${mobile}vw`;
+// A card's width in vw (its --w in about.css) in the mobile layout and the
+// desktop one.
+const cardSizes = (mobile: number, desktop: number) => layoutSizes(`${desktop}vw`, `${mobile}vw`);
 
 export const ABOUT_CARDS: Card[] = [
   {
@@ -82,9 +84,9 @@ export const STORY_TEXT = {
     "and the long evening light.",
   ],
   note: "Each villa follows the slope it stands on: two floors stepping down to a terrace and an infinity pool that face the sea.",
-  // The slot's photo (reduced motion only): 8.9vw wide from md up, about
-  // 15vw below (2 em of the sentence).
-  slotSizes: "(min-width: 48rem) 8.9vw, 15vw",
+  // The slot's photo (reduced motion only): 8.9vw wide in the desktop layout,
+  // about 15vw in the mobile one (2 em of the sentence).
+  slotSizes: layoutSizes("8.9vw", "15vw"),
 };
 
 // Scroll story, in timeline units (the pin turns them into scroll distance).

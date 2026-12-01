@@ -36,18 +36,23 @@ export const HERO_ENTER_LINES = { duration: 1, stagger: 0.12, ease: "power4.out"
 export const LINK_LINE = { duration: 0.5, ease: "power3.inOut" };
 export const LINK_LINE_LAG = 0.15; // s the new underline starts after the old one leaves
 
-// Below Tailwind's md: the mobile layout (styles/).
-export const MOBILE = "(width < 48rem)";
+// The mobile layout (globals.css: the `mobile` variant): any screen narrower
+// than 1200 px (phones, tablets held upright, smaller tablets on their side);
+// from 1200 px (a large tablet on its side, a PC) the desktop layout.
+export const MOBILE = "(width < 75rem)";
 // gsap.matchMedia conditions for the two layouts: animations built for one
-// are built again when the screen crosses md.
-export const LAYOUTS = { mobile: MOBILE, desktop: "(width >= 48rem)" };
-// The same for a layout that stacks on an upright phone while a phone on its
+// are built again when the screen changes layout (a tablet turned).
+export const LAYOUTS = { mobile: MOBILE, desktop: "(width >= 75rem)" };
+// The same for a layout that stacks in the mobile layout while a phone on its
 // side keeps the desktop one (globals.css: the `stack` and `land` variants).
-export const STACKED = "(width < 48rem) and (orientation: portrait), (width < 48rem) and (height > 31.25rem)";
+export const STACKED = "(width < 75rem) and (orientation: portrait), (width < 75rem) and (height > 31.25rem)";
 export const STACK_LAYOUTS = {
   stacked: STACKED,
-  side: "(width >= 48rem), (orientation: landscape) and (height <= 31.25rem)",
+  side: "(width >= 75rem), (orientation: landscape) and (height <= 31.25rem)",
 };
+// An image's `sizes` for the two layouts: `desktop` where the desktop layout
+// holds, `mobile` elsewhere.
+export const layoutSizes = (desktop: string, mobile: string) => `(width >= 75rem) ${desktop}, ${mobile}`;
 
 // About entrance, replayed each time its content scrolls into view (and rewound
 // once it is fully off screen). at = seconds after the heading starts.

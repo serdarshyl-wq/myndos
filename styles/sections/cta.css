@@ -7,11 +7,17 @@
    about a third of the way down: the title just above it, the text and the
    link over the sea); no shade. Title 30 px, text 14 px, link 18 px at 375. */
 .cta-copy {
-  @apply inset-x-8 bottom-[10svh] gap-8 [--cta-col:22vw] stack:inset-x-gutter stack:top-[35%] stack:bottom-auto stack:-translate-y-1/2 stack:gap-4;
+  @apply inset-x-8 bottom-[10svh] gap-8 [--cta-col:22vw] stack:inset-x-gutter stack:top-[35%] stack:bottom-auto stack:-translate-y-1/2 stack:grid-cols-1 stack:gap-4;
 }
 
 .cta-title {
   @apply text-[8vw] stack:text-[clamp(1.75rem,8vw,3.5rem)];
+}
+
+/* The text and the link: beside the title from md up, under it in the mobile
+   layout (an upright tablet too). */
+.cta-col {
+  @apply stack:w-auto stack:max-w-md;
 }
 
 .cta-text {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import SurroundingsCard from "@/components/ui/SurroundingsCard";
 import SurroundingsStage from "@/components/ui/SurroundingsStage";
-import { SURROUNDINGS_SLIDES } from "@/lib/constants";
+import { SURROUNDINGS_SLIDES, layoutSizes } from "@/lib/constants";
 
 // Section 4. Two slides about the setting, each a text card beside a
 // photograph. Slide 1: text left, photograph right. On scroll the stage pins
@@ -48,7 +48,7 @@ export default function Surroundings() {
                 src={slide.image}
                 alt={slide.alt}
                 fill
-                sizes="(width < 48rem) and (orientation: portrait) 100vw, 50vw"
+                sizes={layoutSizes("50vw", "100vw")}
                 className="object-cover"
               />
             </div>

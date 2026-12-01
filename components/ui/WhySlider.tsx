@@ -3,7 +3,7 @@ import Image from "next/image";
 import WhyCaption from "@/components/ui/WhyCaption";
 import WhyDetails from "@/components/ui/WhyDetails";
 import WhyStage from "@/components/ui/WhyStage";
-import { WHY_SLIDES } from "@/lib/constants";
+import { WHY_SLIDES, layoutSizes } from "@/lib/constants";
 import { WHY_COLUMN_LEFT, WHY_DETAIL, WHY_SLIDER, WHY_WINDOW } from "@/lib/why";
 
 // The server places the first card full screen behind its square window and
@@ -54,7 +54,7 @@ export default function WhySlider() {
             src={slide.image}
             alt={slide.alt}
             fill
-            sizes={i === 0 ? "100vw" : `(width < 48rem) and (orientation: portrait) 100vw, ${big.width * 100}vw`}
+            sizes={i === 0 ? "100vw" : layoutSizes(`${big.width * 100}vw`, "100vw")}
             className="object-cover"
           />
         </div>

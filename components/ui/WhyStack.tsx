@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import WhyDetails from "@/components/ui/WhyDetails";
-import { WHY_SLIDES } from "@/lib/constants";
+import { WHY_SLIDES, layoutSizes } from "@/lib/constants";
 import { WHY_DETAIL, WHY_SLIDER } from "@/lib/why";
 
 // Section 5 part 2 with reduced motion: the slides one under the other, each
@@ -23,7 +23,7 @@ export default function WhyStack() {
               src={slide.image}
               alt={slide.alt}
               fill
-              sizes="(width < 48rem) and (orientation: portrait) 100vw, 45vw"
+              sizes={layoutSizes("45vw", "100vw")}
               className="object-cover"
             />
           </div>

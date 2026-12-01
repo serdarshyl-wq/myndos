@@ -4,11 +4,11 @@
    bearings. Desktop: the ink spans the screen minus 17rem a side.
    Mobile: 72vw, the share it has at 1920 px. */
 .intro-logo {
-  @apply text-[calc((100vw-34rem)/4.1678)] max-md:text-[clamp(3.45rem,17.28vw,8.28rem)];
+  @apply text-[calc((100vw-34rem)/4.1678)] mobile:text-[clamp(3.45rem,17.28vw,8.28rem)];
 }
 
 .intro-counter {
-  @apply max-md:right-gutter max-md:bottom-gutter max-md:text-[clamp(1.75rem,8.5vw,3.75rem)];
+  @apply mobile:right-gutter mobile:bottom-gutter mobile:text-[clamp(1.75rem,8.5vw,3.75rem)];
 }
 
 /* Mobile: logo and links on the sky; the logo fills the width between the
@@ -17,46 +17,46 @@
    their share of a 1080 px tall screen; the text keeps the size it has on the
    upright phone (svh on its side is vw upright). */
 .hero-head {
-  @apply max-md:top-[clamp(5rem,14svh,8.25rem)] max-md:left-gutter max-md:gap-gutter land:top-[12.2svh] land:gap-[3.7svh];
+  @apply mobile:top-[clamp(5rem,14svh,8.25rem)] mobile:left-gutter mobile:gap-gutter land:top-[12.2svh] land:gap-[3.7svh];
 }
 
 /* will-change: drawn once and only scaled on the GPU as it flies into the
    header (useHeaderEnter). Redrawn at every size, the large shadowed type
    stuttered on phones when About's photos were being drawn at the same time. */
 .hero-logo {
-  @apply will-change-transform max-md:text-[clamp(3.25rem,20.4vw,10rem)] land:text-[14.8svh];
+  @apply will-change-transform mobile:text-[clamp(3.25rem,20.4vw,10rem)] land:text-[14.8svh];
 }
 
 .hero-links {
-  @apply max-md:gap-gutter land:gap-gutter;
+  @apply mobile:gap-gutter land:gap-gutter;
 }
 
 .hero-link {
-  @apply max-md:text-[clamp(0.8125rem,3.73vw,1.125rem)] land:text-[clamp(0.8125rem,3.73svh,1.125rem)];
+  @apply mobile:text-[clamp(0.8125rem,3.73vw,1.125rem)] land:text-[clamp(0.8125rem,3.73svh,1.125rem)];
 }
 
 /* Mobile: the text wraps, and the scroll cue sits under it. On its side: one
    line each, the scroll cue at the right again. */
 .hero-foot {
-  @apply max-md:bottom-gutter max-md:flex-col max-md:items-center max-md:gap-gutter max-md:px-gutter;
+  @apply mobile:bottom-gutter mobile:flex-col mobile:items-center mobile:gap-gutter mobile:px-gutter;
 }
 
 .hero-text {
-  @apply max-md:text-[clamp(0.875rem,4vw,1.125rem)] max-md:text-balance land:text-[clamp(0.875rem,4svh,1.125rem)];
+  @apply mobile:text-[clamp(0.875rem,4vw,1.125rem)] mobile:text-balance land:text-[clamp(0.875rem,4svh,1.125rem)];
 }
 
 .hero-line {
-  @apply max-md:whitespace-normal land:whitespace-nowrap;
+  @apply mobile:whitespace-normal land:whitespace-nowrap;
 }
 
 .hero-scroll {
-  @apply max-md:static land:absolute;
+  @apply mobile:static land:absolute;
 }
 
 .scroll-cue {
-  @apply max-md:gap-[clamp(0.5rem,2.67vw,0.75rem)] max-md:text-[clamp(0.6875rem,3.2vw,0.875rem)] land:gap-[clamp(0.5rem,2.67svh,0.75rem)] land:text-[clamp(0.6875rem,3.2svh,0.875rem)];
+  @apply mobile:gap-[clamp(0.5rem,2.67vw,0.75rem)] mobile:text-[clamp(0.6875rem,3.2vw,0.875rem)] land:gap-[clamp(0.5rem,2.67svh,0.75rem)] land:text-[clamp(0.6875rem,3.2svh,0.875rem)];
 }
 
 .scroll-cue-line {
-  @apply max-md:h-[clamp(2rem,8.5vw,2.5rem)] land:h-[clamp(2rem,8.5svh,2.5rem)];
+  @apply mobile:h-[clamp(2rem,8.5vw,2.5rem)] land:h-[clamp(2rem,8.5svh,2.5rem)];
 }

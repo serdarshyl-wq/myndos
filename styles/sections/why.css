@@ -2,11 +2,11 @@
    Part 1: the small label over the sentence. Desktop: 0.75rem and 6.2vw.
    Mobile: 13 px and 32 px at 375 (two lines that fit between the margins). */
 .why-label {
-  @apply text-[0.75rem] max-md:text-[clamp(0.8125rem,3.47vw,1rem)];
+  @apply text-[0.75rem] mobile:text-[clamp(0.8125rem,3.47vw,1rem)];
 }
 
 .why-sentence {
-  @apply text-[6.2vw] max-md:text-[clamp(1.75rem,8.5vw,3.5rem)];
+  @apply text-[6.2vw] mobile:text-[clamp(1.75rem,8.5vw,3.5rem)];
 }
 
 /* Part 2's stage (components/ui/WhySlider.tsx): as tall as the screen with the
@@ -22,15 +22,15 @@
    (components/ui/WhyCaption.tsx). Desktop: 2rem from the left, 0.7rem and
    6.6vw. Mobile: a gutter from the left, 12 px and 36 px at 375. */
 .why-caption {
-  @apply bottom-[calc(10svh_+_var(--why-bar))] left-8 max-md:left-gutter;
+  @apply bottom-[calc(10svh_+_var(--why-bar))] left-8 mobile:left-gutter;
 }
 
 .why-caption-label {
-  @apply text-[0.7rem] max-md:text-[clamp(0.75rem,3.2vw,0.875rem)];
+  @apply text-[0.7rem] mobile:text-[clamp(0.75rem,3.2vw,0.875rem)];
 }
 
 .why-caption-title {
-  @apply text-[6.6vw] max-md:text-[clamp(2rem,9.6vw,4rem)];
+  @apply text-[6.6vw] mobile:text-[clamp(2rem,9.6vw,4rem)];
 }
 
 /* A slide's details (components/ui/WhyDetails.tsx): in the slider beside the

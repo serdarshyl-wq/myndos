@@ -8,51 +8,51 @@
    (on a phone on its side the two sets of chips share a row). Chips keep
    their 44 px height; their labels 13 px. */
 .villas-head {
-  @apply grid-cols-[1fr_auto] gap-12 px-8 pt-28 pb-6 max-md:grid-cols-1 max-md:gap-6 max-md:px-gutter max-md:pt-24;
+  @apply grid-cols-[1fr_auto] gap-12 px-8 pt-28 pb-6 mobile:grid-cols-1 mobile:gap-6 mobile:px-gutter mobile:pt-24;
 }
 
 .villas-title {
-  @apply text-[3.5vw] max-md:text-[clamp(2.25rem,10.67vw,3.5rem)];
+  @apply text-[3.5vw] mobile:text-[clamp(2.25rem,10.67vw,3.5rem)];
 }
 
 .villas-counts {
-  @apply gap-12 max-md:justify-between max-md:gap-2;
+  @apply gap-12 mobile:justify-between mobile:gap-2;
 }
 
 .villas-count {
-  @apply text-[2.4vw] max-md:text-[clamp(1.75rem,8vw,2.5rem)];
+  @apply text-[2.4vw] mobile:text-[clamp(1.75rem,8vw,2.5rem)];
 }
 
 .villas-status {
-  @apply gap-3 text-sm max-md:gap-2 max-md:text-[clamp(0.625rem,2.67vw,0.75rem)];
+  @apply gap-3 text-sm mobile:gap-2 mobile:text-[clamp(0.625rem,2.67vw,0.75rem)];
 }
 
 .villas-filters {
-  @apply px-8 pb-6 max-md:px-gutter;
+  @apply px-8 pb-6 mobile:px-gutter;
 }
 
 .filter-bar {
-  @apply gap-6 max-md:flex-wrap max-md:gap-3;
+  @apply gap-6 mobile:flex-wrap mobile:gap-3;
 }
 
 .filter-divider {
-  @apply max-md:hidden;
+  @apply mobile:hidden;
 }
 
 .filter-chip {
-  @apply max-md:text-[0.8125rem];
+  @apply mobile:text-[0.8125rem];
 }
 
 .filter-chip-face {
-  @apply px-5 max-md:px-4;
+  @apply px-5 mobile:px-4;
 }
 
 .filter-sort {
-  @apply ml-auto max-md:ml-0 max-md:w-full;
+  @apply ml-auto mobile:ml-0 mobile:w-full;
 }
 
 .filter-select {
-  @apply max-md:min-w-0 max-md:flex-1;
+  @apply mobile:min-w-0 mobile:flex-1;
 }
 
 /* The site plan (components/sections/SitePlan.tsx): the whole picture at 16:9.
@@ -61,15 +61,15 @@
    shifted so the crop fills the plan. Their numbers 2.2 times larger, about
    12 px at 375. */
 .site-plan {
-  @apply aspect-video max-md:aspect-[calc(16*var(--plan-w))/calc(9*var(--plan-h))];
+  @apply aspect-video mobile:aspect-[calc(16*var(--plan-w))/calc(9*var(--plan-h))];
 }
 
 .site-plan-canvas {
-  @apply max-md:inset-auto max-md:top-[calc(var(--plan-y0)/var(--plan-h)*-100%)] max-md:left-[calc(var(--plan-x0)/var(--plan-w)*-100%)] max-md:h-[calc(100%/var(--plan-h))] max-md:w-[calc(100%/var(--plan-w))];
+  @apply mobile:inset-auto mobile:top-[calc(var(--plan-y0)/var(--plan-h)*-100%)] mobile:left-[calc(var(--plan-x0)/var(--plan-w)*-100%)] mobile:h-[calc(100%/var(--plan-h))] mobile:w-[calc(100%/var(--plan-w))];
 }
 
 .site-plan [data-plot-number] {
-  @apply max-md:origin-center max-md:[transform:scale(2.2)] max-md:[transform-box:fill-box];
+  @apply mobile:origin-center mobile:[transform:scale(2.2)] mobile:[transform-box:fill-box];
 }
 
 /* The list of all villas (components/sections/VillaList.tsx).
@@ -80,59 +80,65 @@
    11 px, plot 14 px at the right); row and elevation go (the plan shows the
    rows). */
 .villa-list {
-  @apply px-8 pt-24 pb-32 max-md:px-gutter max-md:pt-16 max-md:pb-24;
+  @apply px-8 pt-24 pb-32 mobile:px-gutter mobile:pt-16 mobile:pb-24;
 }
 
 .villa-list-head {
-  @apply mb-10 flex-row items-end justify-between gap-12 max-md:mb-8 max-md:flex-col max-md:items-start max-md:gap-5;
+  @apply mb-10 flex-row items-end justify-between gap-12 mobile:mb-8 mobile:flex-col mobile:items-start mobile:gap-5;
 }
 
 .villa-list-title {
-  @apply text-[3vw] max-md:text-[clamp(1.75rem,8.5vw,3.5rem)];
+  @apply text-[3vw] mobile:text-[clamp(1.75rem,8.5vw,3.5rem)];
 }
 
 .villa-facts {
-  @apply flex gap-10 text-sm max-md:grid max-md:grid-cols-[auto_1fr] max-md:gap-x-4 max-md:gap-y-2 max-md:text-[clamp(0.8125rem,3.73vw,0.9375rem)];
+  @apply flex gap-10 text-sm mobile:grid mobile:grid-cols-[auto_1fr] mobile:gap-x-4 mobile:gap-y-2 mobile:text-[clamp(0.8125rem,3.73vw,0.9375rem)];
 }
 
 .villa-fact {
-  @apply flex gap-3 max-md:contents;
+  @apply flex gap-3 mobile:contents;
 }
 
 .villa-fact-label {
-  @apply max-md:text-[clamp(0.6875rem,2.93vw,0.8125rem)] max-md:leading-[1.6];
+  @apply mobile:text-[clamp(0.6875rem,2.93vw,0.8125rem)] mobile:leading-[1.6];
 }
 
 .villa-cols {
-  @apply grid-cols-[6rem_1.2fr_1fr_1fr_1.2fr] gap-6 px-4 max-md:grid-cols-[3.5rem_1fr_auto] max-md:gap-4 max-md:px-0;
+  @apply grid-cols-[6rem_1.2fr_1fr_1fr_1.2fr] gap-6 px-4 mobile:grid-cols-[3.5rem_1fr_auto] mobile:gap-4 mobile:px-0;
 }
 
 .villa-col-extra {
-  @apply max-md:hidden;
+  @apply mobile:hidden;
 }
 
 .villa-col-plot {
-  @apply max-md:text-right;
+  @apply mobile:text-right;
 }
 
 .villa-row {
-  @apply py-4 text-base max-md:py-3 max-md:text-[clamp(0.875rem,3.73vw,1rem)];
+  @apply py-4 text-base mobile:py-3 mobile:text-[clamp(0.875rem,3.73vw,1rem)];
 }
 
 .villa-no {
-  @apply text-3xl max-md:text-[clamp(1.5rem,7.47vw,1.875rem)];
+  @apply text-3xl mobile:text-[clamp(1.5rem,7.47vw,1.875rem)];
 }
 
 .villa-status {
-  @apply gap-3 text-sm max-md:gap-2 max-md:text-[clamp(0.6875rem,2.93vw,0.8125rem)];
+  @apply gap-3 text-sm mobile:gap-2 mobile:text-[clamp(0.6875rem,2.93vw,0.8125rem)];
 }
 
-/* The villa panel (components/ui/VillaPanel.tsx). Wide screens: the right
-   45 %, beside the plan. Narrower ones: a sheet from below, its top at a fifth
+/* The villa panel (components/ui/VillaPanel.tsx). Desktop layout: the right
+   45 %, beside the plan. Mobile layout: a sheet from below, its top at a fifth
    of the screen the browser bar leaves (it grows as the bar slides away), its
    top corners rounded; over the page above it a dark veil
    (components/sections/VillasExplorer.tsx: [data-panel-scrim]), which takes no
    swipe (the page behind stays still) and closes the panel when tapped. */
 .villa-panel {
-  @apply max-lg:top-[20svh] max-lg:rounded-t-[1.5rem];
+  @apply mobile:top-[20svh] mobile:left-0 mobile:w-auto mobile:rounded-t-[1.5rem] mobile:border-l-0;
+}
+
+/* The sheet's small plan at its top, and the veil: the mobile layout only. */
+.villa-panel-plan,
+.panel-scrim {
+  @apply hidden mobile:block;
 }

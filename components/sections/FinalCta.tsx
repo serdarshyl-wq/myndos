@@ -65,7 +65,7 @@ export default function FinalCta() {
               </h2>
               {/* Upright phone: the text and the link rise after the title's
                   lines, each out from under its own row (cta.css). */}
-              <div className="max-w-md md:w-(--cta-col) md:max-w-none">
+              <div className="cta-col max-w-md md:w-(--cta-col) md:max-w-none">
                 <div className="cta-row">
                   <p data-cta="rise" className="cta-rise cta-text font-satoshi leading-[1.6] font-medium text-bone">
                     {text}
