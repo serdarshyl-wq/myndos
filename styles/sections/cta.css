@@ -25,3 +25,19 @@
 .cta-shade {
   @apply stack:hidden;
 }
+
+/* Upright phone: the text and the link, each in a row clipped at its bottom
+   edge, start two rows down and rise one after the other after the title's
+   lines while the window opens (useCtaOpen). The link's row leaves room below
+   for its focus ring and shadow. Elsewhere they simply stand. */
+.cta-row {
+  @apply stack:[clip-path:inset(-0.5em_-0.5em_0)];
+}
+
+.cta-row-link {
+  @apply stack:[clip-path:inset(-1em_-1em_-0.75em)];
+}
+
+.cta-rise {
+  @apply stack:motion-safe:[transform:translateY(200%)];
+}

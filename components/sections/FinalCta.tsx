@@ -63,9 +63,19 @@ export default function FinalCta() {
                   </span>
                 ))}
               </h2>
+              {/* Upright phone: the text and the link rise after the title's
+                  lines, each out from under its own row (cta.css). */}
               <div className="max-w-md md:w-(--cta-col) md:max-w-none">
-                <p className="cta-text font-satoshi leading-[1.6] font-medium text-bone">{text}</p>
-                <WaveLink href={CONTACT_HREF} label={link} className={LINK_CLASS} />
+                <div className="cta-row">
+                  <p data-cta="rise" className="cta-rise cta-text font-satoshi leading-[1.6] font-medium text-bone">
+                    {text}
+                  </p>
+                </div>
+                <div className="cta-row cta-row-link">
+                  <div data-cta="rise" className="cta-rise">
+                    <WaveLink href={CONTACT_HREF} label={link} className={LINK_CLASS} />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
