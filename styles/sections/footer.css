@@ -1,0 +1,54 @@
+/* Footer (components/Footer.tsx), its content held to the bottom of the
+   screen.
+   Desktop: the title over the text at the left, the pages and the social
+   accounts in two columns at the right; along the bottom, under a line, the
+   credit, the concept note and the freelance note across three columns.
+   Upright phone: one column, a gutter from the edges: the title, the text,
+   then the two columns of links; the bottom row's three notes one under the
+   other at the left. At 375: title 40 px, text 16 px, links 22 px, notes 11 px;
+   the gaps close up on a short screen (full at 812 tall, about 60 % by 640),
+   so the title stays clear of the header.
+   A phone on its side: the desktop layout, sized by the height to fit it. */
+.footer-inner {
+  @apply gap-16 px-8 pt-32 pb-8 stack:gap-[clamp(1.5rem,10svh_-_2.5rem,2.5rem)] stack:px-gutter stack:pt-[5.5rem] stack:pb-gutter land:gap-6 land:pt-20 land:pb-6;
+}
+
+.footer-main {
+  @apply grid-cols-2 gap-8 stack:grid-cols-1 stack:gap-[clamp(1.5rem,10svh_-_2.5rem,2.5rem)];
+}
+
+.footer-title {
+  @apply mb-10 text-[7vw] stack:mb-[clamp(1rem,5svh_-_1rem,1.5rem)] stack:text-[clamp(2.25rem,10.67vw,3.5rem)] land:mb-4 land:text-[clamp(1.5rem,9svh,2.5rem)];
+}
+
+.footer-text {
+  @apply max-w-md text-lg stack:max-w-none stack:text-[clamp(1rem,4.27vw,1.125rem)] land:text-[clamp(0.75rem,3.2svh,0.875rem)];
+}
+
+.footer-nav {
+  @apply justify-self-end stack:justify-self-start;
+}
+
+.footer-links {
+  @apply gap-6 stack:gap-[clamp(0.5rem,3.5svh_-_0.875rem,0.875rem)] land:gap-2;
+}
+
+.footer-link {
+  @apply text-2xl stack:text-[clamp(1.25rem,5.87vw,1.5rem)] land:text-[clamp(0.875rem,4svh,1.125rem)];
+}
+
+.footer-bottom {
+  @apply grid-cols-3 pt-6 stack:grid-cols-1 stack:justify-items-start stack:gap-2 stack:pt-5 land:pt-4;
+}
+
+.footer-small {
+  @apply text-sm stack:text-[clamp(0.6875rem,2.93vw,0.8125rem)] stack:leading-[1.5] land:text-[0.625rem];
+}
+
+.footer-concept {
+  @apply text-center stack:text-left;
+}
+
+.footer-note {
+  @apply text-right stack:text-left;
+}
